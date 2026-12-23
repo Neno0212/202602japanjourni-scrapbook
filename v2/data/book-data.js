@@ -242,12 +242,6 @@ window.JAPAN_JOURNI_BOOK = {
           },
           "photos": [
             {
-              "src": "https://i0.hdslb.com/bfs/openplatform/e3f12eab9f3dc0e2532aec0c69d329c5fde63394.webp",
-              "alt": "浦东机场，故事开始",
-              "caption": "机场，故事开始",
-              "code": "PVG 07:30"
-            },
-            {
               "src": "https://i0.hdslb.com/bfs/openplatform/4443ef64b8c2ec18ff2443a7036850cfdd330caf.webp",
               "alt": "从飞机舷窗望向云层",
               "caption": "飞行时间大约是四个半小时",
@@ -573,8 +567,8 @@ window.JAPAN_JOURNI_BOOK = {
       "title": "雪落东京：浅草、银座、言叶之庭与秋叶原",
       "subtitle": "冻成冰沙的明治酸奶 · 浅草末吉 · 肌肉金轮抹茶 · 新宿御苑 · 伊势丹 · 广播会馆",
       "verticalJp": "雪降る東京・巡礼",
-      "coverPhoto": "https://i0.hdslb.com/bfs/openplatform/09853a1177f69046a2579b7fbcda5f799e411c4e.webp",
-      "coverCaption": "PLATE 02 — 2026.02.07 雪落东京 · 全天 8,850+ 字长篇暴走",
+      "coverPhoto": "https://i0.hdslb.com/bfs/openplatform/7e270e148a35e551ba6c9b1296b99add847c7973.webp",
+      "coverCaption": "PLATE 02 — 2026.02.07 雪落东京 · 新宿冬雪与 Docomo 大厦",
       "seal": [
         "東京初雪",
         "02.07"
@@ -1940,6 +1934,9 @@ window.JAPAN_JOURNI_BOOK = {
             "meta": "雪原列车",
             "footL": "JR 站内盐拉面回血",
             "footR": "雪之妖精出没"
+          },
+          "widget": {
+            "type": "shimaEnaga"
           }
         },
         {
@@ -2426,8 +2423,8 @@ window.JAPAN_JOURNI_BOOK = {
       "title": "后来的答案：日志、游记，与把回忆分享出去的方法",
       "subtitle": "第十章节致敬 iPhone X · 感谢听我倾诉 · 唐突出现的羊宫妃那 · 全书圣地集章总墙",
       "verticalJp": "後日談・第十章",
-      "coverPhoto": "https://i0.hdslb.com/bfs/openplatform/85369469193bc9725ac51f322d7603d5474750c1.webp",
-      "coverCaption": "PLATE X — 为了不让任何伤感出现，唐突放一点羊宫妃那",
+      "coverPhoto": "https://i0.hdslb.com/bfs/openplatform/3278b37bdc0b6d687738d22c8a478f6ee9b55d11.webp",
+      "coverCaption": "PLATE X — 把夜景留到最后 · 2026.02 旅途完结",
       "seal": [
         "旅完印",
         "DAY X"
@@ -2499,7 +2496,8 @@ window.JAPAN_JOURNI_BOOK = {
             "flapTitle": "防伤感紧急装置",
             "flapText": "“为了不让任何伤感的情绪出现，我唐突地在最后放一点羊宫妃那。”——点击掀开硫酸纸。",
             "stampId": "dayx-finish",
-            "stampLabel": "全十章\n阅读完结"
+            "stampLabel": "全十章\n阅读完结",
+            "uncropped": true
           }
         },
         {

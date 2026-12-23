@@ -46,7 +46,7 @@
     window.__v2Book.discovered = [...discovered];
     try { localStorage.setItem(STORAGE_DISC, JSON.stringify([...discovered])); } catch (_) {}
     const el = $('#discoveryCount');
-    if (el) el.textContent = `${discovered.size}/12`;
+    if (el) el.textContent = `${discovered.size}/13`;
   }
 
   function syncAllStampUI() {
@@ -80,7 +80,7 @@
     audioBtn.classList.toggle('is-playing', Boolean(playing));
     audioBtn.setAttribute('aria-pressed', String(Boolean(playing)));
     const lbl = audioBtn.querySelector('.btn-label');
-    if (lbl) lbl.textContent = playing ? '声景 ON' : '声景 OFF';
+    if (lbl) lbl.textContent = playing ? '播放中' : '音乐';
   });
 
   const quietBtn = $('#quietToggle');
@@ -88,7 +88,10 @@
     document.body.classList.toggle('quiet-mode', enabled);
     if (quietBtn) {
       quietBtn.setAttribute('aria-pressed', String(enabled));
-      quietBtn.textContent = enabled ? '互动模式' : '纯净书页';
+      const d = quietBtn.querySelector('.txt-desktop');
+      const m = quietBtn.querySelector('.txt-mobile');
+      if (d) d.textContent = enabled ? '互动模式' : '纯净书页';
+      if (m) m.textContent = enabled ? '互动' : '纯读';
     }
     try { localStorage.setItem('jp2026_quiet', enabled ? '1' : '0'); } catch (_) {}
   }
@@ -283,7 +286,7 @@
 
       case 'vellumStamp':
         return `
-          <div class="vellum-stage reveal" data-vellum-stage="${escAttr(w.id)}">
+          <div class="vellum-stage reveal ${w.uncropped ? 'is-uncropped' : ''}" data-vellum-stage="${escAttr(w.id)}">
             <div class="vellum-base">
               <img src="${escAttr(w.img)}" alt="${escAttr(w.alt)}" loading="lazy" data-zoom data-caption="${escAttr(w.alt)}">
             </div>
@@ -354,22 +357,36 @@
               <div class="photo-mount">
                 <img src="${escAttr(w.fujiImg)}" alt="孤高的富士山" loading="lazy" data-zoom data-caption="孤高的富士山 · 从六本木遥望 80 公里外">
                 <div class="viewfinder-hud vf-corners" aria-hidden="true">
-                  <div class="vf-row"><span>REC · TELEPHOTO</span><span class="vf-af-badge">AF-S · ∞ 80KM</span></div>
+                  <div class="vf-row"><span>REC · TELEPHOTO</span><span class="vf-af-badge" id="fujiAfBadge">AF-S · OUT OF FOCUS</span></div>
                   <div class="vf-reticle"></div>
-                  <div class="vf-row"><span>200mm · f/4.0 · ISO 800</span><span>MT. FUJI 3,776M</span></div>
+                  <div class="vf-row">
+                    <span>200mm · f/4.0 · ISO 800</span>
+                    <span class="vf-scale-bar"><span>12m</span><span class="vf-scale-track"><i class="vf-scale-dot"></i></span><span>∞</span></span>
+                  </div>
                 </div>
               </div>
               <figcaption>
-                <span>孤高的富士山 · 80 公里外</span>
+                <span>孤高的富士山 · 80 公里外（默认失焦）</span>
                 <button type="button" class="vf-focus-btn" id="fujiFocusBtn">半按快门对焦富士山 ◎</button>
               </figcaption>
             </figure>
 
             <div>
-              <div class="sidenote" style="margin-bottom:20px;">
-                <p class="sidenote-label">GEAR SPOTTING / 器材观察彩蛋</p>
-                <h4>Pentax 67 沉闷的“哐哐”快门</h4>
-                <button type="button" class="shutter-pill" id="pentaxShutterBtn">📷 听一声 Pentax 67 快门</button>
+              <div class="pentax-specimen" id="pentaxSpecimen">
+                <p class="sidenote-label">PENTAX 67 · 6×7 MEDIUM FORMAT</p>
+                <h4 style="margin:0;font-size:15.5px;color:var(--page-fg);">大叔的「巴祖卡」中画幅标本</h4>
+                <div class="pentax-stage">
+                  <img class="pentax-closed" src="assets/craft/pentax67-closed.webp" alt="Pentax 67 收起取景器剪纸标本">
+                  <img class="pentax-open" src="assets/craft/pentax67-open.webp" alt="Pentax 67 打开腰平取景器剪纸标本">
+                </div>
+                <div class="pentax-meta-bar">
+                  <span>WLF: <b id="pentaxWlfState">CLOSED</b></span>
+                  <span>FRAME: <b id="pentaxFrameCount">EXP 01/10</b></span>
+                </div>
+                <div class="pentax-actions">
+                  <button type="button" class="pentax-btn" id="pentaxWlfBtn" aria-pressed="false">打开腰平取景器</button>
+                  <button type="button" class="pentax-btn" id="pentaxShutterBtn">按下快门 1/15s</button>
+                </div>
               </div>
               <div class="diner-receipt" id="dinerReceipt">
                 <h4><span>McDONALD’S ROPPONGI</span><span>17:00+</span></h4>
@@ -418,16 +435,21 @@
 
       case 'omikuji':
         return `
-          <div class="omikuji-card reveal">
-            <p class="sidenote-label">SENSO-JI OMIKUJI · 100 円摇签筒</p>
-            <div class="omikuji-slip" id="omikujiSlip">
-              <div>
-                <h4 style="margin:0 0 6px;font-size:17px;" id="omikujiTitle">浅草寺御神签 · 第七十三番</h4>
-                <p style="margin:0;font-size:13px;color:#554e44;line-height:1.7;" id="omikujiDesc">同伴投 100 円抽中的原装运势：末吉。如果抽到“凶”，就可以把厄运留在浅草寺体验完整流程了。</p>
+          <div class="omikuji-card reveal" id="omikujiCard">
+            <p class="sidenote-label">SENSO-JI OMIKUJI · 100 円木制签筒</p>
+            <div class="omikuji-layout">
+              <div class="omikuji-art">
+                <img src="assets/craft/asakusa-omikuji.webp" alt="浅草寺木制签筒剪纸插画">
               </div>
-              <div class="omikuji-rank" id="omikujiRank">末吉</div>
+              <div class="omikuji-slip" id="omikujiSlip">
+                <div>
+                  <h4 style="margin:0 0 6px;font-size:17px;" id="omikujiTitle">浅草寺御神签 · 第七十三番</h4>
+                  <p style="margin:0;font-size:13px;color:#554e44;line-height:1.7;" id="omikujiDesc">同伴投 100 円抽中的原装运势：末吉。如果抽到“凶”，就可以把厄运留在浅草寺体验完整流程了。</p>
+                </div>
+                <div class="omikuji-rank" id="omikujiRank">末吉</div>
+              </div>
             </div>
-            <button type="button" class="editorial-link" id="omikujiBtn" style="border-color:#191816;color:#191816;">投 100 円再摇一签 🎲</button>
+            <button type="button" class="editorial-link" id="omikujiBtn" style="border-color:#191816;color:#191816;">投 100 円摇一摇签筒 🎲</button>
           </div>`;
 
       case 'nixieMeter':
@@ -488,6 +510,20 @@
               <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
                 <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
               </button>
+            </div>
+          </div>`;
+
+      case 'shimaEnaga':
+        return `
+          <div class="enaga-card reveal" id="enagaCard">
+            <div class="enaga-art" id="enagaTap" role="button" tabindex="0" aria-label="轻点北海道雪之妖精">
+              <img src="assets/craft/shima-enaga.webp" alt="北海道雪之妖精银喉长尾山雀剪纸插画">
+            </div>
+            <div>
+              <p class="sidenote-label">HOKKAIDO SNOW FAIRY · 银喉长尾山雀</p>
+              <h4 style="margin:0 0 8px;font-size:17px;color:var(--page-fg);">大沼雪原的毛球小精灵（シマエナガ）</h4>
+              <p id="enagaMsg" style="margin:0 0 14px;font-size:13.5px;color:var(--page-muted);line-height:1.75;">零下雪林里的北海道限定团子。点击它，听它在枝头轻轻扑棱一声雪。</p>
+              <button type="button" class="editorial-link ghost" id="enagaBtn">轻戳雪之妖精 ❄</button>
             </div>
           </div>`;
 
@@ -886,23 +922,66 @@
       stage.addEventListener('pointercancel', () => { drag = false; });
     });
 
-    // 5. Mt. Fuji Viewfinder, Pentax 67, McDonald's Dressing, Bedside Alarm
+    // 5. Mt. Fuji Optical Blur-to-Focus Viewfinder, Pentax 67 Specimen, McDonald's Dressing, Bedside Alarm
     const fujiBtn = $('#fujiFocusBtn', stageEl);
-    fujiBtn?.addEventListener('click', () => {
-      const locked = $('#fujiViewfinder', stageEl)?.classList.toggle('is-focused');
-      audio?.playPentaxShutter();
-      markDiscovered('fuji-af');
-      fujiBtn.textContent = locked ? '✓ AF LOCKED · 80KM 富士山合焦' : '半按快门对焦富士山 ◎';
-    });
+    const fujiVf = $('#fujiViewfinder', stageEl);
+    const fujiBadge = $('#fujiAfBadge', stageEl);
+    if (fujiBtn && fujiVf) {
+      let afTimer = null;
+      fujiBtn.addEventListener('click', () => {
+        clearTimeout(afTimer);
+        const alreadyLocked = fujiVf.classList.contains('is-focused');
+        if (alreadyLocked) {
+          fujiVf.classList.remove('is-focused', 'is-focusing');
+          if (fujiBadge) fujiBadge.textContent = 'AF-S · OUT OF FOCUS';
+          fujiBtn.textContent = '半按快门对焦富士山 ◎';
+          audio?.playFoldClick();
+          return;
+        }
+        fujiVf.classList.remove('is-focusing');
+        void fujiVf.offsetWidth;
+        fujiVf.classList.add('is-focusing');
+        if (fujiBadge) fujiBadge.textContent = 'AF-S · HUNTING...';
+        fujiBtn.textContent = '正在拉动 200mm 对焦环…';
+        afTimer = setTimeout(() => {
+          fujiVf.classList.remove('is-focusing');
+          fujiVf.classList.add('is-focused');
+          if (fujiBadge) fujiBadge.textContent = 'AF-S LOCKED · ∞ 80KM';
+          fujiBtn.textContent = '✓ 已合焦 · 点击重新失焦';
+          audio?.playFocusBeep();
+          markDiscovered('fuji-af');
+        }, 420);
+      });
+    }
 
+    const pentaxSpec = $('#pentaxSpecimen', stageEl);
+    const pentaxWlfBtn = $('#pentaxWlfBtn', stageEl);
+    const pentaxWlfState = $('#pentaxWlfState', stageEl);
+    const pentaxFrameCount = $('#pentaxFrameCount', stageEl);
     const pentaxBtn = $('#pentaxShutterBtn', stageEl);
-    if (pentaxBtn) {
-      let shots = 0;
-      pentaxBtn.addEventListener('click', () => {
-        shots += 1;
+    if (pentaxSpec) {
+      let wlfOpen = false;
+      let frame = 1;
+      pentaxWlfBtn?.addEventListener('click', () => {
+        wlfOpen = !wlfOpen;
+        pentaxSpec.classList.toggle('is-open', wlfOpen);
+        pentaxWlfBtn.classList.toggle('is-active', wlfOpen);
+        pentaxWlfBtn.setAttribute('aria-pressed', String(wlfOpen));
+        pentaxWlfBtn.textContent = wlfOpen ? '合上腰平取景器' : '打开腰平取景器';
+        if (pentaxWlfState) pentaxWlfState.textContent = wlfOpen ? 'OPEN · GROUND GLASS' : 'CLOSED';
+        audio?.playWlfLatch();
+        markDiscovered('pentax-wlf');
+      });
+      pentaxBtn?.addEventListener('click', () => {
+        pentaxSpec.classList.remove('is-firing');
+        void pentaxSpec.offsetWidth;
+        pentaxSpec.classList.add('is-firing');
+        setTimeout(() => pentaxSpec.classList.remove('is-firing'), 300);
         audio?.playPentaxShutter();
-        markDiscovered('pentax');
-        pentaxBtn.textContent = `📷 哐哐！Pentax 67 快门 × ${shots}`;
+        markDiscovered('pentax-shutter');
+        frame = frame >= 10 ? 1 : frame + 1;
+        if (pentaxFrameCount) pentaxFrameCount.textContent = `EXP ${String(frame).padStart(2, '0')}/10`;
+        pentaxBtn.textContent = `哐哐！快门已释放 (${frame}/10)`;
       });
     }
 
@@ -958,11 +1037,15 @@
       omikujiBtn.addEventListener('click', () => {
         fIdx = (fIdx + 1) % fortunes.length;
         const [rank, title, desc] = fortunes[fIdx];
+        const card = $('#omikujiCard', stageEl);
         const slip = $('#omikujiSlip', stageEl);
+        card?.classList.remove('is-shaking');
         slip?.classList.remove('is-shaking');
-        void slip?.offsetWidth;
+        void card?.offsetWidth;
+        card?.classList.add('is-shaking');
         slip?.classList.add('is-shaking');
-        audio?.playStampThud();
+        audio?.playOmikujiShake();
+        setTimeout(() => audio?.playStampThud(), 240);
         markDiscovered('omikuji');
         $('#omikujiRank', stageEl).textContent = rank;
         $('#omikujiTitle', stageEl).textContent = title;
@@ -1005,7 +1088,36 @@
       starBtn.textContent = on ? '隐藏五棱星测绘线 ★' : '叠加五棱星几何测绘线 ★';
     });
 
-    // 9. Day 6 Snow Miku Blind-Box Machine
+    // 9. Day 5 Hokkaido Shima Enaga (Snow Fairy)
+    const enagaCard = $('#enagaCard', stageEl);
+    const enagaBtn = $('#enagaBtn', stageEl);
+    const enagaTap = $('#enagaTap', stageEl);
+    const enagaMsg = $('#enagaMsg', stageEl);
+    if (enagaCard && (enagaBtn || enagaTap)) {
+      const lines = [
+        '啾啾！（从大沼国定公园的枯枝上抖落一小撮粉雪）',
+        '圆滚滚地歪了歪头，似乎在围观刚滑完冰回来的人类。',
+        '蓬松度 +100%！零下五度的北海道果然还是团子最抗冻。',
+        '扑棱一下翅膀，提醒你傍晚别忘了去函馆山抢百万美元夜景机位！'
+      ];
+      let eIdx = 0;
+      const pokeEnaga = () => {
+        enagaCard.classList.remove('is-hopping');
+        void enagaCard.offsetWidth;
+        enagaCard.classList.add('is-hopping');
+        audio?.playBirdChirp();
+        markDiscovered('shima-enaga');
+        if (enagaMsg) enagaMsg.textContent = lines[eIdx % lines.length];
+        eIdx += 1;
+      };
+      enagaBtn?.addEventListener('click', pokeEnaga);
+      enagaTap?.addEventListener('click', pokeEnaga);
+      enagaTap?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokeEnaga(); }
+      });
+    }
+
+    // 10. Day 6 Snow Miku Blind-Box Machine
     const mikuBtn = $('#mikuGachaBtn', stageEl);
     if (mikuBtn) {
       const mikuSection = ch.sections.find((s) => s.widget?.type === 'mikuGacha');
@@ -1140,7 +1252,7 @@
   buildTopRibbon();
   buildAccordionBookIndex();
   const discEl = $('#discoveryCount');
-  if (discEl) discEl.textContent = `${discovered.size}/12`;
+  if (discEl) discEl.textContent = `${discovered.size}/13`;
   syncAllStampUI();
 
   const initialHash = location.hash.replace('#', '');
