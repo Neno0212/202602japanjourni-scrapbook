@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f5f1e8">
-  <meta name="description" content="2026.02 Japan Journi · 序幕与 Day 01 完整未删减精修样章：和纸摄影画册 × 立体纸艺机关。">
-  <title>2026.02 Japan Journi · 序幕与 Day 01 抵达东京（精修样章）</title>
+  <meta name="description" content="2026.02 Japan Journi · 全十章完整未删减典藏版：和纸摄影画册 × 立体纸艺机关 × Anitabi 圣地巡礼。">
+  <title>2026.02 Japan Journi · 完整未删减互动手账</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,17 +19,17 @@
   <canvas class="atmosphere-canvas" id="atmosphereCanvas" aria-hidden="true"></canvas>
   <div class="reading-ribbon" aria-hidden="true"><i></i></div>
 
-  <button type="button" class="bookmark-ribbon" data-open-map title="点击拉动书签展开四折地图" aria-label="书签快捷打开折页地图">栞</button>
+  <button type="button" class="bookmark-ribbon" data-open-map title="拉动书签展开四折地图" aria-label="书签快捷打开四折行程地图">栞</button>
 
   <!-- Minimalist Book Spine Header -->
   <header class="book-header">
-    <a class="book-mark" href="#sec-cover" aria-label="回到封面">
+    <a class="book-mark" href="#prologue" aria-label="回到全书序幕">
       <span class="book-seal-mini" aria-hidden="true">旅</span>
       <span>2026.02 · JAPAN JOURNI</span>
     </a>
 
     <div class="book-chapter-pill" id="chapterPill" aria-live="polite">
-      <b>SHANGHAI</b><span>序幕 / DAY −1 ~ 0</span>
+      <b>序 · 出发以前</b><span>卷首</span>
     </div>
 
     <div class="book-controls">
@@ -39,7 +39,7 @@
         <button type="button" class="climate-chip" data-climate="twilight">蓝调</button>
         <button type="button" class="climate-chip" data-climate="snow">初雪</button>
       </div>
-      <span class="discovery-pill" id="discoveryPill" title="点击文中的纸艺机关与隐藏彩蛋">机关 <b id="discoveryCount">0/7</b></span>
+      <span class="discovery-pill" id="discoveryPill" title="触发全书各章的纸艺机关与彩蛋">机关 <b id="discoveryCount">0/12</b></span>
       <button type="button" class="book-btn" id="audioToggle" aria-pressed="false" aria-label="开启或关闭背景声景">
         <span class="audio-eq" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="btn-label">声景 OFF</span>
@@ -49,1013 +49,84 @@
     </div>
   </header>
 
-  <!-- Sticky Left Ink Route Spine (Figure 1 signature) -->
-  <aside class="route-spine" aria-label="本章行程墨线轴">
-    <div class="route-spine-track" aria-hidden="true"></div>
-    <div class="route-spine-progress" id="spineProgress" aria-hidden="true"></div>
-    <a class="route-stop is-active" href="#sec-cover" data-stop="prologue">
-      <span>序幕 &amp; −1/0<small>SHANGHAI</small></span>
-    </a>
-    <a class="route-stop" href="#sec-day1" data-stop="departure">
-      <span>01 · 浦东出发<small>05:17 · 晴</small></span>
-    </a>
-    <a class="route-stop" href="#sec-narita" data-stop="narita">
-      <span>02 · 成田 T2<small>WA2 圣地</small></span>
-    </a>
-    <a class="route-stop" href="#sec-roppongi" data-stop="roppongi">
-      <span>03 · 六本木<small>16:15 · 250m</small></span>
-    </a>
-    <a class="route-stop" href="#sec-tower" data-stop="tower">
-      <span>04 · 东京塔<small>20:00 · 150m</small></span>
-    </a>
-    <a class="route-stop" href="#sec-hotel" data-stop="hotel">
-      <span>05 · 浅草晚安<small>22:00 · KOKO</small></span>
-    </a>
-    <div class="route-spine-meta" id="spineMeta">
-      <strong>SHANGHAI</strong>
-      行前准备 · &lt;10kg
-    </div>
-  </aside>
+  <!-- Hardcover Chapter Ribbon (Seamless SPA Switching, Continuous BGM!) -->
+  <nav class="chapter-ribbon" id="chapterRibbon" aria-label="全十章书签目录"></nav>
 
+  <!-- Dynamic Sticky Left Ink Route Spine -->
+  <aside class="route-spine" id="routeSpine" aria-label="本章行程墨线轴"></aside>
+
+  <!-- Main Chapter Stage -->
   <main class="book-main">
-
-    <!-- ====================================================================
-         OPENING EDITORIAL COVER SPREAD (Figure 1 + Rich Print Craft)
-         ==================================================================== -->
-    <section class="spread cover-spread" id="sec-cover" data-scene="prologue" data-mood="day" data-weather="sunlight">
-      <!-- Delicate architectural ink watermark behind cover -->
-      <svg class="ink-watermark" style="left:-40px;bottom:10px;width:440px;" viewBox="0 0 360 220" fill="none" aria-hidden="true">
-        <path d="M18 195 Q95 140 150 112 Q188 92 215 118 Q265 162 342 195" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M150 112 L166 132 L182 124 L198 136 L215 118" stroke="currentColor" stroke-width="1"/>
-        <path d="M275 195 L292 52 L298 52 L315 195 M281 142 H309 M286 105 H304 M295 28 V52" stroke="currentColor" stroke-width="1.1"/>
-        <circle cx="96" cy="54" r="24" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4"/>
-      </svg>
-
-      <div class="cover-copy">
-        <p class="cover-kicker">UNABRIDGED EDITION · 样章 01</p>
-        <div class="cover-title-wrap">
-          <div class="cover-vertical-jp" aria-hidden="true">東京・函館冬日旅記</div>
-          <h1 class="cover-title">
-            日本旅行日志
-            <em>2026.02 · 東京 → 函館 → 札幌 → 首爾</em>
-          </h1>
-        </div>
-        <p class="cover-lead">
-          欢迎来到我的日本旅行日志。这一次不再做删减的“精选版”，也不再套用浮夸的模板——完整保留近五千字序幕与第一日原文、所有中二冷幽默与振假名注音，让纸页本身随日落入夜、随天气落雪、沿折痕展开。
-        </p>
-
-        <div style="margin-bottom:26px;">
-          <div class="postage-stamp">
-            <div class="postage-stamp-art" aria-hidden="true">晴</div>
-            <div class="postage-stamp-copy">
-              <b>AIRMAIL · 06 FEB 2026</b>
-              PVG ✈ NRT · 1,800 KM<br>
-              整趟旅程唯一完整晴天 · ¥84
-            </div>
-          </div>
-        </div>
-
-        <div class="cover-colophon-row">
-          <span>AUTHOR <b>猫🐈︎</b></span>
-          <span>CHAPTER <b>PROLOGUE + DAY 01</b></span>
-          <span>PHOTOS <b>23 PLATES</b></span>
-        </div>
-        <div class="cover-cta-row">
-          <a class="editorial-link" href="#sec-prologue">开始翻阅 →</a>
-          <button type="button" class="editorial-link ghost" data-open-map>展开四折行程地图</button>
-          <a class="editorial-link ghost" href="contact-sheet.html">136 张图床印相表 ↗</a>
-        </div>
-      </div>
-
-      <figure class="cover-plate">
-        <div class="cover-plate-frame">
-          <img
-            src="https://i0.hdslb.com/bfs/openplatform/70902d818a5f9210fed753e45555d5d7f579cc8d.webp"
-            alt="东京塔脚下仰望的冬夜写真"
-            data-zoom
-            data-caption="PLATE 00 — 东京塔脚下拍下的本文开篇写真 · 2026.02.06"
-            fetchpriority="high"
-          >
-        </div>
-        <div class="hanko-seal" aria-hidden="true">
-          <span>東京旅印<small>2026.02</small></span>
-        </div>
-        <figcaption>
-          <span><b>PLATE 00</b> — Tokyo Tower, Feb 6, 2026</span>
-          <span>CLICK PLATE TO ZOOM</span>
-        </figcaption>
-      </figure>
-    </section>
-
-    <!-- ====================================================================
-         PROLOGUE · DAY -1 · DAY 0 (100% Unabridged Original Text)
-         ==================================================================== -->
-    <section class="spread" id="sec-prologue" data-scene="prologue" data-mood="day">
-      <header class="chapter-header reveal">
-        <p class="chapter-eyebrow">PROLOGUE · DAY −1 / 0 <span>BEFORE DEPARTURE</span></p>
-        <h2>出发以前：签证、计划与不到 10kg 的行李箱</h2>
-        <p class="chapter-sub">上海 · 拖延症后期与行前夜的猫猫</p>
-      </header>
-
-      <div class="editorial-grid">
-        <div class="grid-prose prose reveal">
-          <p class="drop-cap"><mark>欢迎来到我的日本旅行日志。</mark></p>
-          <p>虽然我知道现在不是旅行中了，甚至已经过去一个多礼拜了……这就是拖延症，请不要在意。但是如此一来是否还能够被称之为“旅行日志”的确是一个问题了。就当是旅行日志好了。</p>
-          <p>本次的日本之旅是2026年年初的时候敲定的，虽然当中经历了非常非常多的波折，但是总算是有惊无险顺利完成了，可喜可贺，可喜可贺。不过还是耗费了我全部的精力，正如我每次旅行一样……所以还是决心一定要在好不容易的旅程之后记录一下——我是这么想的，之后便开始折腾Lightroom、Capture One、DaVinci，还有纠结到底用什么写旅行日志啊！什么Procreate、Goodnote、Paper全都尝试了一遍，最后还是回到我亲爱的<strong>Typora</strong>的怀抱了哈哈。</p>
-          <p class="aside-beat">……我在哈哈什么？</p>
-          <p>嘛，总之就如同上面所展现的。这次的旅行伴随着波折，后期也折磨我很久，但我还是很想要记录下这些内容。想必我的小学流水账文笔和毒德幼儿园摄影技术会对阅读和观看造成不少困扰，那就还请多多包涵！</p>
-          <p>请让我们出发吧！第一站是<mark>东京！！</mark></p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="sidenote">
-            <p class="sidenote-label">EDITOR’S ARCHIVE / 卷首档案</p>
-            <h4>从 Typora + VLOOK 到和纸交互书</h4>
-            <p>本样章完整还原 <code>2026.02-Japan-Journi</code> 原稿的每一句碎碎念与振假名梗，所有照片均直连现有图床并保留原始画幅，不做强行裁切。</p>
-            <dl>
-              <div><dt>序幕 + Day 1</dt><dd>约 4,800 汉字</dd></div>
-              <div><dt>收录原片</dt><dd>23 幅（无损灯箱）</dd></div>
-              <div><dt>纸艺机关</dt><dd>5 处实体手感交互</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-
-      <!-- DAY -1 -->
-      <div class="editorial-grid" style="margin-top: 64px;">
-        <div class="grid-prose prose reveal">
-          <p class="chapter-eyebrow" style="margin-bottom: 14px;">DAY −1 <span>VISA &amp; ITINERARY</span></p>
-          <p>孩子们第一站不是直接就到东京，得先搞定日本签证才行。签证又需要先确定好旅行的具体时间，或者起码要决定是不是真的要去旅游。对于我这样从来没有规划过旅行的人来说，光这一步就折磨了我很久。最终大概耗时20天和同伴一起决定好了在2月上旬，东京-函馆的这么一个大致行程。</p>
-          <p>紧接着我俩就开始紧锣密鼓地办理签证、订机票、敲定行程、选酒店……说实话因为这是本人第一次计划旅行，我自己都被自己吓了一大跳：我非常纠结于旅行的具体行程。本来打算的是freestyle，<ruby>マイ・ペース<rt>My Pace</rt></ruby>的旅行，也就是到地方了查xhs和Google Map应付一切的，结果却是具体到每一天每一个小时的内容都被细化了。因为我特别没主见的原因，我把每顿饭的参考选项都准备好了而不是直接敲定，很有本人的风格。到后面我开始查询每个景点的官网信息，从浅草寺的洗手顺序到东京塔的每日灯光都一一确认……还好我有确认。本来我计划的是02.07去六本木之丘展望台观赏东京塔🗼风貌的，结果当天居然是特殊的联动灯光，我完全欣赏不来，于是乎临时修改了行程，提前了六本木之丘展望台以及东京塔的行程。</p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="sidenote">
-            <p class="sidenote-label">SCHEDULE PIVOT / 极其庆幸的一次改期</p>
-            <h4>为什么把六本木提前到 02.06？</h4>
-            <p>不仅避开了 02.07 欣赏不来的联动灯光，还意外撞上了整趟旅程里<strong>唯一一个完整的晴天</strong>——否则连 80 公里外的富士山和夕阳微霞都会彻底错过。</p>
-          </div>
-        </aside>
-      </div>
-
-      <!-- DAY 0 -->
-      <div class="editorial-grid" style="margin-top: 64px;">
-        <div class="grid-prose prose reveal">
-          <p class="chapter-eyebrow" style="margin-bottom: 14px;">DAY 0 <span>PACKING NIGHT</span></p>
-          <p>旅行前夜，收拾了没多久就收拾完行李了，人生第一次收拾10kg都不到的行李箱。就是一整面的衣服，内衣内裤羽绒服还有猫猫。在整理的时候我纠结了一下是否要备一双鞋子。因为如果到<ruby>北海道<rt>函 馆</rt></ruby>，一双GORE-TEX的防水鞋子应该是必不可少吧？但是在东京可以穿更休闲舒适一些。好在我查了一下天气，东京的天气也是阴雨连绵，所以最终决定就只穿一双防水鞋了。</p>
-        </div>
-        <aside class="grid-side reveal">
-          <div class="sidenote">
-            <p class="sidenote-label">LUGGAGE CHECK / 行李清单</p>
-            <dl>
-              <div><dt>箱重</dt><dd>&lt; 10 kg（人生首次）</dd></div>
-              <div><dt>鞋履</dt><dd>1 双 GORE-TEX 防水鞋</dd></div>
-              <div><dt>羽绒服</dt><dd>折成一个球</dd></div>
-              <div><dt>监工</dt><dd>猫猫全程坐镇</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-
-      <div class="photo-duo reveal">
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/45c1425003ce1eb1eb80898252709b5441520ded.webp"
-              alt="行李箱里的猫猫"
-              loading="lazy"
-              data-zoom
-              data-caption="猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫"
-            >
-          </div>
-          <figcaption>
-            <span>猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫</span>
-            <code>FILM 002</code>
-          </figcaption>
-        </figure>
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/0e98997f83ca16e5195c29d1e9d2901963154e68.webp"
-              alt="还是猫猫，以及被折成球的羽绒服"
-              loading="lazy"
-              data-zoom
-              data-caption="还是猫猫。先把羽绒服不断对折，最后用羽绒服的帽子把折起来的衣服抱起来，收紧成球"
-            >
-          </div>
-          <figcaption>
-            <span>还是猫猫。这里我把羽绒服折成了一个球，用帽子抱起来收紧</span>
-            <code>FILM 003</code>
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- PAPER MECHANISM 1: Tearable Pop-Up Boarding Pass -->
-      <div class="boarding-stage reveal">
-        <p class="boarding-gutter-hint" id="boardingHint">点击右侧虚线撕口 · 撕票检票进入 DAY 01</p>
-        <article class="boarding-pass-card" id="boardingPassCard" aria-label="可撕开的浦东至成田登机牌">
-          <div class="pass-body">
-            <div class="pass-top">
-              <span>BOARDING PASS / 登機証</span>
-              <span>06 FEB 2026 · FLIGHT DAY 01</span>
-            </div>
-            <div class="pass-route">
-              <div class="pass-code"><strong>PVG</strong><small>SHANGHAI PUDONG</small></div>
-              <div class="pass-plane-track"><span class="pass-plane-icon" aria-hidden="true">✈</span></div>
-              <div class="pass-code" style="text-align:right;"><strong>NRT</strong><small>TOKYO NARITA T2</small></div>
-            </div>
-            <div class="pass-meta-row">
-              <div>FLIGHT TIME<b>≈ 4.5 HRS</b></div>
-              <div>DELAY<b>+20 MIN</b></div>
-              <div>WEATHER<b>唯一完整晴天</b></div>
-            </div>
-            <div class="pass-boarded-stamp" aria-hidden="true">BOARDED · 07:30</div>
-          </div>
-
-          <div class="pass-perforation" data-tear-pass role="button" tabindex="0" aria-label="沿虚线撕开登机牌"></div>
-
-          <div class="pass-stub" data-tear-pass role="button" tabindex="0" aria-label="撕下副券进入 Day 01">
-            <div>
-              <div class="pass-top" style="padding-bottom:8px;">
-                <span>STUB / 副券</span>
-                <span>01A</span>
-              </div>
-              <p style="margin:12px 0 8px;font-family:var(--mono);font-size:10px;color:#6d665c;line-height:1.6;">
-                05:17 复烤蛋挞<br>
-                07:30 一风堂发呆<br>
-                状态：感冒 + 期待
-              </p>
-            </div>
-            <div>
-              <div class="pass-barcode" aria-hidden="true"></div>
-              <div class="pass-tear-cta">沿虚线撕票登机 ✂</div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         DAY 01 · STOP 01: DEPARTURE (PVG -> NRT)
-         ==================================================================== -->
-    <section class="spread" id="sec-day1" data-scene="departure" data-mood="day">
-      <header class="chapter-header reveal">
-        <p class="chapter-eyebrow">DAY 01 · 0206 <span>CHAPTER 01 / DEPARTURE</span></p>
-        <h2>抵达东京：从五点钟的蛋挞与唯一晴天开始</h2>
-        <p class="chapter-sub">05:17 烤箱蛋挞 · 07:30 浦东机场一风堂 · 四个半小时云层之上</p>
-      </header>
-
-      <div class="editorial-grid">
-        <div class="grid-prose prose reveal">
-          <p class="drop-cap">难得5点多起床了，早上用烤箱复烤了蛋挞吃，效果非常好——挞皮酥脆，挞心如同阿威罗软蛋一样香甜、绵密、可口。太棒了，大家都去试试吧！</p>
-          <p>到达浦东机场的时间大约是在7点不到，我和同伴回合了以后迅速办理了值机、过掉了安检。差不多7：30的时候已经穿过免税店到达登机口了。因为同伴没有吃早饭的原因，我俩就近找了一风堂坐下来，对方点了一个拌面套餐。就在我看着一风堂的食客们发呆的时间，建筑物的天花板泛起了漫反射进来的阳光，天开始亮起来。古埃及的时候大家都觉得这是法老王的被动技能，实际上法老王是不是也觉得因为自己的存在，所以太阳才每天东升西落呢？</p>
-          <p>这天会是旅行中唯一一个完整的晴天。飞机延误了二十分钟。无伤大雅，结束等餐就餐后我们不紧不慢地就等在登机口。</p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="sidenote">
-            <p class="sidenote-label">MORNING LOG / 出发时刻表</p>
-            <dl>
-              <div><dt>05:17</dt><dd>烤箱复烤蛋挞</dd></div>
-              <div><dt>06:55</dt><dd>抵达浦东机场</dd></div>
-              <div><dt>07:30</dt><dd>穿免税店 · 一风堂</dd></div>
-              <div><dt>+20 min</dt><dd>轻微延误，无伤大雅</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-
-      <!-- The Boat-style dawn light sweep quote -->
-      <div class="dawn-quote-stage reveal" id="dawnQuoteStage">
-        <div class="dawn-sun-arc" aria-hidden="true"></div>
-        <blockquote>
-          “古埃及的时候大家都觉得这是法老王的被动技能，实际上法老王是不是也觉得因为自己的存在，所以太阳才每天东升西落呢？”
-        </blockquote>
-        <cite>— 07:30 浦东机场一风堂 · 看着天花板泛起漫反射阳光时</cite>
-      </div>
-
-      <!-- Flight window gentle sway -->
-      <div class="flight-window-frame reveal">
-        <div class="flight-window-inner" id="flightWindowInner">
-          <div class="photo-duo">
-            <figure class="photo-plate">
-              <div class="photo-mount">
-                <img
-                  src="https://i0.hdslb.com/bfs/openplatform/e3f12eab9f3dc0e2532aec0c69d329c5fde63394.webp"
-                  alt="浦东机场，故事开始"
-                  loading="lazy"
-                  data-zoom
-                  data-caption="机场，故事开始 · 2026.02.06"
-                >
-              </div>
-              <figcaption><span>机场，故事开始</span><code>PVG · 07:30</code></figcaption>
-            </figure>
-            <figure class="photo-plate">
-              <div class="photo-mount">
-                <img
-                  src="https://i0.hdslb.com/bfs/openplatform/4443ef64b8c2ec18ff2443a7036850cfdd330caf.webp"
-                  alt="从飞机舷窗望向云层"
-                  loading="lazy"
-                  data-zoom
-                  data-caption="飞行时间大约是四个半小时 · PVG → NRT"
-                >
-              </div>
-              <figcaption><span>飞行时间大约是四个半小时</span><code>1,800 KM</code></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         DAY 01 · STOP 02: NARITA T2 (Vellum Lift-the-Flap + Anitabi Stamp)
-         ==================================================================== -->
-    <section class="spread" id="sec-narita" data-scene="narita" data-mood="day">
-      <header class="chapter-header reveal">
-        <p class="chapter-eyebrow">STOP 01 / NARITA INTERNATIONAL AIRPORT <span>WHITE ALBUM 2 圣地巡礼</span></p>
-        <h2>成田国際空港：行色匆匆中的“世界名画”</h2>
-        <p class="chapter-sub">入境排队 · 成田 T2 四楼国际出发层 · Skyliner 与浅草三平米酒店</p>
-      </header>
-
-      <div class="editorial-grid wide-visual">
-        <div class="grid-prose prose reveal">
-          <p>由于昨天开始的感冒，整个人感觉身体带点酸痛，在飞机上坐牢感觉更加糟糕了。</p>
-          <p>好在也就差不多四个小时，熬一熬就过去了。在落地以后有很多复杂的事项。落地东京要过入境审查，还要过关？反正一大堆有的没的东西，而且都需要填写表格哦！所以我和同伴在落地处排队了得有一两个小时才最后带着行李箱顺利入境。推荐不要背太重的背包，不然落地后真挺折磨的。入境抵达的是成田机场T2的国际到达。对的，是<mark>成田机场T2</mark>，就是《白色相簿2》中<ruby>春希当着女友雪菜的面，亲吻初恋冬马<rt>世 界 名 画</rt></ruby>的地方。所以第一站自然而然就是成田机场的T2四楼：国际出发层。</p>
-          <p>实在是非常感动。同伴坐了几个小时的飞机，又排了一个多小时的队伍，居然还乐意陪我在机场里面四处寻路找到这里。因为实际上国际出发层的行人非常多的原因，很难感受到作品中的氛围。只感觉大伙都行色匆匆，有着遥远的目的地要奔赴，谁会在意<ruby>浮気<rt>出 轨</rt></ruby>的男女呢？</p>
-          <p>按照原本的行程安排，这时候我应该等待成田机场的免费巴士去往成田机场T1，感受春希亲眼看着冬马去往奥地利的飞机飞远、无能的雪菜从背后拥抱春希、大雪不合时宜地落下掩埋三角恋的肮脏与悲伤……但是时间来不及了，入境比预期多花了一个多小时，因此最重要的成田机场T1观景台只能作罢。</p>
-          <p>从成田机场到东京市中心需要乘坐Skyliner，可以在微信小程序「Triplabo旅日」中购买后到购票机去领取乘车券，大概如此，具体操作是同伴操作的。经过三刻钟的Skyliner换乘都营浅草线，就到了此次在东京下榻的酒店。</p>
-          <p>整体上就是这么个感觉吧？房间非常狭小，两张窄床占据了房间的主要面积，行李箱放在床下，床边柜可以放下随身行李，也有冰箱保险箱电视机烧水壶咖啡机一应俱全。小小的衣柜根本放不下两件羽绒服，而盥洗室是抬高的，比地板要高出抬脚的高度。总体来说麻雀虽小五脏俱全，非常的温馨紧凑，对吧？</p>
-          <p class="aside-beat">……可是我觉得很温馨紧凑啊😿！</p>
-        </div>
-
-        <div class="grid-side reveal">
-          <!-- PAPER MECHANISM 2: Translucent Vellum Lift-the-Flap -->
-          <div class="vellum-stage" id="naritaVellum">
-            <div class="vellum-base">
-              <img
-                src="https://i0.hdslb.com/bfs/openplatform/d4a615f62d24014c0a4b553f54a31a01973e2468.webp"
-                alt="世界名画出现的地点（白色相簿2 成田机场 T2）"
-                loading="lazy"
-                data-zoom
-                data-caption="世界名画出现的地点 · 成田机场 T2 四楼国际出发层"
-              >
-            </div>
-            <div class="vellum-flap" id="naritaVellumFlap" role="button" tabindex="0" aria-label="掀开硫酸纸查看白色相簿2圣地原图">
-              <div class="vellum-flap-top">
-                <span>VELLUM OVERLAY · 硫酸纸巡礼注记</span>
-                <span>35.7720° N, 140.3863° E</span>
-              </div>
-              <div class="vellum-flap-center">
-                <h4>《白色相簿2》<br>世界名画发生地</h4>
-                <p>成田机场 T2 四楼国际出发层。现实里的出发大厅行色匆匆，每个人都有遥远的目的地要奔赴——点击掀开这层半透明硫酸纸，对照作品中的那一幕。</p>
-              </div>
-              <span class="vellum-flap-corner">点击掀开硫酸纸 ↗</span>
-            </div>
-          </div>
-          <div class="vellum-controls">
-            <span>硫酸纸护页机关 · 沿顶部折痕轻轻掀起</span>
-            <button type="button" class="vellum-toggle-btn" id="naritaVellumBtn">掀开硫酸纸 ↗</button>
-          </div>
-
-          <!-- PAPER MECHANISM 3: Anitabi Pilgrimage Eki-Stamp Station -->
-          <div class="stamp-station">
-            <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 圣地集章 · ANITABI</p>
-              <h4>成田机场 T2 &amp; 未完成的 T1</h4>
-              <small>点击右侧虚线圆印「咚」一下盖上本次巡礼朱印；T1 展望台留作下次补完。</small>
-              <div class="stamp-links">
-                <a href="https://www.anitabi.cn/map?c=140.3863,35.7720&z=15" target="_blank" rel="noopener noreferrer">↗ Anitabi 成田坐标</a>
-                <a href="https://www.narita-airport.jp/zh-sc/fun/view/" target="_blank" rel="noopener noreferrer">↗ 机场展望台官网</a>
-                <a href="https://whitealbum2.jp/" target="_blank" rel="noopener noreferrer">↗ WHITE ALBUM 2</a>
-              </div>
-            </div>
-            <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="narita-t2" aria-pressed="false">
-                <span>成田 T2<br>WA2 巡礼<small>点击盖章</small></span>
-              </button>
-              <button type="button" class="eki-stamp-btn is-locked" disabled title="入境耽误了一小时，留给下次！">
-                <span>成田 T1<br>下次补完<small>NEXT TRIP</small></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="transit-ticket">
-            <div class="ticket-head">
-              <span>KEISEI SKYLINER · 指定席</span>
-              <span>TRIPLABO 旅日取票</span>
-            </div>
-            <div class="ticket-main-line">
-              <strong>成田空港 T2 → 浅草</strong>
-              <span>≈ 45 MIN</span>
-            </div>
-            <div class="ticket-foot">
-              <span>转乘都营浅草线</span>
-              <span>同伴全程代操购票</span>
-            </div>
-          </div>
-
-          <div class="margin-scribble">
-            “谁会在意浮気的男女呢？……可是浅草三平米房间我觉得真的很温馨紧凑啊😿！”
-          </div>
-
-          <div class="sidenote" style="margin-top:20px;">
-            <p class="sidenote-label">HOTEL SPEC / 浅草 KOKO HOTEL</p>
-            <h4>站立面积最多 3 平米的温馨紧凑</h4>
-            <dl>
-              <div><dt>床铺</dt><dd>两张 0.9 米窄床拼在一起</dd></div>
-              <div><dt>设施</dt><dd>冰箱 / 咖啡机 / 浴缸一应俱全</dd></div>
-              <div><dt>缺点</dt><dd>小衣柜放不下两件羽绒服</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         DAY 01 · STOP 03: ROPPONGI TOKYO CITY VIEW (Dusk -> Blue Hour Shift!)
-         ==================================================================== -->
-    <section class="spread" id="sec-roppongi" data-scene="roppongi" data-mood="dusk" data-weather="dusk">
-      <header class="chapter-header reveal">
-        <p class="chapter-eyebrow">STOP 02 / 16:15 · 250M ABOVE TOKYO <span>TOKYO CITY VIEW · 六本木ヒルズ</span></p>
-        <h2>東京シティビュー：追着夕阳进入蓝调时刻</h2>
-        <p class="chapter-sub">海拔 250 米 · 器材党大赏 · 80 公里外的孤高富士山 · 迷路后的双层虾堡</p>
-        <div class="telemetry-strip">
-          <span>TIME <b>16:15 → 18:10</b></span>
-          <span>ALT <b>250M</b></span>
-          <span>COORD <b>35.6604°N, 139.7292°E</b></span>
-          <span>SKY <b>唯一晴天 · 极佳能见度</b></span>
-        </div>
-      </header>
-
-      <div class="editorial-grid">
-        <div class="grid-prose prose reveal">
-          <p class="drop-cap">在酒店休息了一刻钟之后，我们就匆匆出发了。六本木距离浅草有段距离，我们办理入住结束就已经是15：00左右，而六本木之丘新城展望台的票我买的是16：00的票。因为担心票的使用时间，必须匆忙地赶去六本木！</p>
-          <p>虽然但是，在出了地下铁，步行去展望台的过程中，还是一改整天的高压，难得能够在路上边走边聊。面对日本的街道、路面、行人，陌生的景象带给人很强的新鲜感，有点冲刷了旅途的疲惫。展望台并不难找，只要往最高的建筑走过去，就会有不断的TOKYO CITY VIEW指路牌指引旅人方位了。16：15，我们顺利检票入内，坐着电梯到达了位于海拔250米、六本木之丘的<a href="https://tcv.roppongihills.com/jp/" target="_blank" rel="noopener noreferrer">東京シティビュー（展望台）</a>。</p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="transit-ticket accent-vermilion" style="margin-top:0;">
-            <div class="ticket-head">
-              <span>ROPPONGI HILLS · 52F</span>
-              <span>ADMISSION</span>
-            </div>
-            <div class="ticket-main-line">
-              <strong>TOKYO CITY VIEW</strong>
-              <span>16:00 场次</span>
-            </div>
-            <div class="ticket-foot">
-              <span>16:15 顺利检票入内</span>
-              <span>270° 环景</span>
-            </div>
-          </div>
-          <div class="margin-scribble">
-            “还好查了官网把行程提前到 02.06，明后两天可都是阴天落雪，看不到这般景色了。”
-          </div>
-        </aside>
-      </div>
-
-      <!-- Uncropped 250m Editorial Trio -->
-      <div class="photo-trio reveal">
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/a1d1d8613c0f6c8cb2c4801afaedcfc4b6cd1606.webp"
-              alt="展望台正对着东京塔"
-              loading="lazy"
-              data-zoom
-              data-caption="展望台正对着东京塔 · 六本木之丘 250m"
-            >
-          </div>
-          <figcaption><span>展望台正对着东京塔</span><code>ROPPONGI · 01</code></figcaption>
-        </figure>
-        <div class="photo-trio-stack">
-          <figure class="photo-plate">
-            <div class="photo-mount">
-              <img
-                src="https://i0.hdslb.com/bfs/openplatform/30e1616b90b556c918ada0e8282beedbca553c56.webp"
-                alt="从250米俯视的景色"
-                loading="lazy"
-                data-zoom
-                data-caption="从 250 米俯视东京的景色"
-              >
-            </div>
-            <figcaption><span>从 250 米俯视的景色</span><code>250M</code></figcaption>
-          </figure>
-          <figure class="photo-plate">
-            <div class="photo-mount">
-              <img
-                src="https://i0.hdslb.com/bfs/openplatform/3adbc300c438ddaacb03de4ae7a5856420ad47f6.webp"
-                alt="往右手边走还能看到其他方位的市景，总共大约270度的视野"
-                loading="lazy"
-                data-zoom
-                data-caption="往右手边走还能看到其他方位的市景，总共大约 270° 的视野"
-              >
-            </div>
-            <figcaption><span>总共大约 270° 的城市视野</span><code>270° VIEW</code></figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="editorial-grid">
-        <div class="grid-prose prose reveal">
-          <p>在展望台入口处有着一片座椅，下午四点多到的人们都零零散散坐在位置上，想必和我一样都是来等待日落🌇的。果不其然随着时间慢慢推移，人数只增不减，慢慢地座椅就坐满了，很多人席地而坐，也有不少人在窗玻璃面前坐下。早点来果然是对的，我和朋友在刚上来时候稍微沿着整层走了半圈，之后就固守在位置上养精蓄锐。</p>
-
-          <div class="editorial-note">
-            <strong>NOTE · 观景礼仪</strong>
-            在六本木之丘新城展望台玻璃前请不要霸占位置，影响其他人的观看。更加不要直接坐下不动哦！
-          </div>
-
-          <p>时间慢慢划到接近五点的时候，整个东京都开始被夕阳的微霞笼罩，淡淡的黄色蔓延到东京的街道上。不得不说晴天的视野就是好，明后两天可都是阴天，看不到这般景色了。</p>
-          <p>顺带一提的是游客主要是中日韩三国人，还有部分的欧美游客。关于器材的分布，以佳能索尼富士为主，坐在我对面的一个姐姐就用的是索尼的FE70200GM2白炮，帅气得很，她还手持Pocket 3，怎么器材这么多。有一位外国小哥用的Pentax67，非常硕大，每次按快门的时候发出沉闷的哐哐声。随着夜色降临，室内的反光变得非常明显，很多摄影者带了专门的遮光罩能够贴合玻璃面使用，我也看到有位大叔用黑色的衣服包了一圈。我个人的话就随便了，拍到反光的话那就这样了。</p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="sidenote">
-            <p class="sidenote-label">GEAR SPOTTING / 展望台器材观察</p>
-            <h4>白炮、黑衣服与 Pentax 67</h4>
-            <p>对面姐姐：Sony FE 70-200mm GM2 + Pocket 3。<br>外国小哥：中画幅巨兽 Pentax 67，每次按下快门都伴随着沉闷的反光板“哐哐”声。</p>
-            <button type="button" class="shutter-pill" id="pentaxShutterBtn">📷 听一声 Pentax 67 快门</button>
-          </div>
-        </aside>
-      </div>
-
-      <!-- PAPER MECHANISM 4: Pull-Tab Twilight Aperture -->
-      <div class="twilight-aperture-wrap reveal" data-scene="roppongi" data-mood="twilight">
-        <div class="aperture-header">
-          <div>
-            <p id="twilightMoodTag">夕阳微霞 · GOLDEN HOUR</p>
-            <h3>抽拉纸条：从夕阳微霞进入蓝调东京</h3>
-          </div>
-          <div class="aperture-clock" id="twilightClock">17:07</div>
-        </div>
-
-        <div class="aperture-stage" id="twilightAperture" style="--mix: 0.28;">
-          <img
-            class="aperture-base"
-            src="https://i0.hdslb.com/bfs/openplatform/e7a0ac9def2228ff524d89e253e2aa74fd78ee00.webp"
-            alt="夕阳微霞笼罩下的东京"
-            loading="lazy"
-          >
-          <div class="aperture-overlay">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/5dfeaccdf064f6332bd5b7e40bfdf46a1523e5f2.webp"
-              alt="蓝调时刻后的东京夜景"
-              loading="lazy"
-            >
-          </div>
-          <div class="aperture-divider" aria-hidden="true"></div>
-          <span class="aperture-badge left">18:00 · BLUE HOUR</span>
-          <span class="aperture-badge right">16:45 · SUNSET</span>
-        </div>
-
-        <div class="pull-tab-rail">
-          <span>16:45 夕阳</span>
-          <input
-            type="range"
-            class="pull-tab-input"
-            id="twilightSlider"
-            min="0"
-            max="100"
-            value="28"
-            aria-label="左右拉动抽拉纸条，从夕阳过渡到蓝调时刻"
-          >
-          <span>18:05 蓝调</span>
-        </div>
-      </div>
-
-      <!-- Mt. Fuji & Tokyo Trilogy Tribute (In Twilight Indigo Mood!) -->
-      <div class="editorial-grid" data-scene="roppongi" data-mood="twilight" style="margin-top: 56px;">
-        <div class="grid-prose prose reveal">
-          <p>实际上太阳落下、东京塔亮起landmark灯光的时候，所有的游客基本都聚集在入口的大厅，毕竟那里正对着东京塔。所以我就趁着人多的时候去欣赏下其他方向的蓝调景色。东京真的好美。东京的夜景不是灯光的堆砌，而是像繁星点点，红白暖色的东京塔像是众星捧月的中心，当然说起同样惊艳的，还有富士山。从六本木就能遥望80公里外的富士山，真是有种孤独的美感。因为它如此孤独，环绕四周再没有其他山丘，所以才得以够从多个县区都望到。</p>
-          <p>等到人群逐渐散开来一些，蓝调时间已经快要走完了，不过正好拍摄一下夜晚的东京塔好了。一会儿按照计划我们会直接去到东京塔，不过那样的话就只缘身在此山中，拍摄不到美丽的东京塔夜景了。话说到这里非常推荐各位去翻一翻中野正贵的“东京三部曲”里面有许许多多东京塔的写真，是中野正贵载着8x10的大画幅相机拍摄的，比我拍得好看多了。</p>
-          <p>在拍摄完东京塔夜景后我和同伴再欣赏了一会儿城市景观，就离开了展望台，出口处的纪念品店有贩售Suica的企鹅周边，说实话我有点动心，这只企鹅很快就要退役，离开历史舞台了。不过面对Suica企鹅图样的袜子我纠结了没多久还是放弃了，好像有点幼稚。</p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="sidenote">
-            <p class="sidenote-label">PHOTOGRAPHY REF / 书架推荐</p>
-            <h4>中野正贵《东京三部曲》</h4>
-            <p>《TOKYO NOBODY》《东京窗景》《东京浮游》——载着 8×10 大画幅相机定格的寂静东京。</p>
-          </div>
-          <div class="sidenote">
-            <p class="sidenote-label">SOUVENIR PASS / 差点剁手</p>
-            <h4>即将退役的 Suica 企鹅袜子</h4>
-            <p>纠结了没多久还是放弃了，“好像有点幼稚”。</p>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Mt. Fuji 2.5D Depth Spread + Telephoto Camera Viewfinder -->
-      <div class="fuji-spread reveal" data-scene="roppongi" data-mood="twilight" data-weather="twilight">
-        <figure class="photo-plate viewfinder-plate" id="fujiViewfinder">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/40a36375173b181bac07378755ad836a772253d2.webp"
-              alt="从六本木遥望80公里外的孤高富士山"
-              loading="lazy"
-              data-zoom
-              data-caption="孤高的富士山 · 从六本木遥望 80 公里外"
-            >
-            <div class="viewfinder-hud vf-corners" aria-hidden="true">
-              <div class="vf-row"><span>REC · TELEPHOTO</span><span class="vf-af-badge">AF-S · ∞ 80KM</span></div>
-              <div class="vf-reticle"></div>
-              <div class="vf-row"><span>200mm · f/4.0 · ISO 800</span><span>MT. FUJI 3,776M</span></div>
-            </div>
-          </div>
-          <figcaption>
-            <span>孤高的富士山 · 80 公里外的蓝调轮廓</span>
-            <button type="button" class="vf-focus-btn" id="fujiFocusBtn">半按快门对焦富士山 ◎</button>
-          </figcaption>
-        </figure>
-
-        <figure class="photo-plate fuji-parallax" id="fujiParallax">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/94d372c68198e4e626da438ae4bb12355ae59222.webp"
-              alt="尝试着把富士山放到海报中"
-              loading="lazy"
-              data-zoom
-              data-caption="尝试着把富士山放到海报构图中"
-            >
-          </div>
-          <figcaption><span>尝试着把富士山放到海报中</span><code>POSTER FRAME</code></figcaption>
-        </figure>
-      </div>
-
-      <!-- Dinner: Roppongi McDonald's Double Ebi Filet-O + Salad Dressing Accident -->
-      <div class="editorial-grid" data-scene="roppongi" data-mood="twilight" style="margin-top: 64px;">
-        <div class="grid-prose prose reveal">
-          <p class="chapter-eyebrow" style="margin-bottom: 14px;">DINNER / ROPPONGI <span>迷路后的双层虾堡</span></p>
-          <p>晚饭是在六本木的麦当劳解决的，非常搞笑的是这个麦当劳虽然距离展望台地面距离大概就百来米，但是我和同伴的iPhone可能都晕机了，指针完全是各指各的，我俩的Google Map路线就相悖，所以秉持着公平公正的原则我们把两条路线都走了一遍，但是总是会遇到死胡同。好在错误的路线永远会把我们带回原地，实际上这也意味着目的地离我们很近。最后在迷路的过程中我们直接看到了巨大的麦当劳招牌。</p>
-          <p>麦当劳依旧是全球除了Big Mac没有任何统一的汉堡。在日本这边有好些新奇的汉堡，我挑了一个17：00后菜单中才会出现的双层虾堡。味道可以说是非常的<ruby>哦依C<rt>美味しい</rt></ruby>。比中国KFC最新复刻的虾堡更加甜美可口，里面的虾肉不是虾仁，而是传统的日式鲜虾可乐饼，双层吃着更过瘾。价格是1000日元不到，我觉得完美了。可惜我把套餐里的薯条换成了色拉，这个色拉酱的包装我是第一次见到，不会使用，就和日本人吃便利店饭团一样整了一个令人迷惑的包装。再加上当晚色拉酱的包装本身质量也有一点问题，略微施力之后就溅了我一身色拉油……所以说日本餐厅不用普通餐巾纸，而是都用吸油纸是个好文明。我就这么狼狈地擦拭到处都是的色拉油。</p>
-          <p>总体来说，这个双层虾堡+色拉+美汁源的套餐我可以给到一个<strong>顶级</strong>。</p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="diner-receipt" id="dinerReceipt">
-            <h4><span>McDONALD’S ROPPONGI</span><span>17:00+</span></h4>
-            <ul>
-              <li><span>倍えびフィレオ（双层虾堡）</span><span>¥500+</span></li>
-              <li><span>サイドサラダ（替换薯条）</span><span>事故源</span></li>
-              <li><span>ミニッツメイド（美汁源）</span><span>SET</span></li>
-              <li><span>总价</span><span>&lt; ¥1,000</span></li>
-            </ul>
-            <div class="receipt-verdict">
-              <span>总体评价</span>
-              <strong>顶 级</strong>
-            </div>
-            <button type="button" class="dressing-btn" id="dressingBtn">挤压一次令人迷惑的色拉酱包</button>
-          </div>
-        </aside>
-      </div>
-
-      <div class="photo-duo reveal" data-scene="roppongi" data-mood="twilight">
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/b74a5888224d8cd8cd890e6101d52d6d7fc506f3.webp"
-              alt="日本麦当劳的双层虾堡"
-              loading="lazy"
-              data-zoom
-              data-caption="日本麦当劳 17:00 后限定 · 双层虾堡（倍えびフィレオ）"
-            >
-          </div>
-          <figcaption><span>日本麦当劳的双层虾堡 1</span><code>EBI · 01</code></figcaption>
-        </figure>
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/f6b3a8aa78886bbf0691b9ede3ea09ecd8157b19.webp"
-              alt="双层虾堡剖面"
-              loading="lazy"
-              data-zoom
-              data-caption="日式鲜虾可乐饼，双层吃着更过瘾"
-            >
-          </div>
-          <figcaption><span>双层鲜虾可乐饼剖面 · 哦依C</span><code>EBI · 02</code></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         DAY 01 · STOP 04: TOKYO TOWER 150M (Twilight Indigo Night Walk)
-         ==================================================================== -->
-    <section class="spread" id="sec-tower" data-scene="tower" data-mood="twilight">
-      <header class="chapter-header reveal">
-        <p class="chapter-eyebrow">STOP 03 / TOKYO TOWER · 20:00 <span>150M MAIN DECK</span></p>
-        <h2>東京タワー：步行一个半小时与“真的蛮无聊”</h2>
-        <p class="chapter-sub">MEVIUS 香烟支线 · 150 米 Main Deck · 柯南肘击琴酒考据 · 误入夜色墓地</p>
-      </header>
-
-      <div class="editorial-grid">
-        <div class="grid-prose prose reveal">
-          <p class="drop-cap">吃饱喝足后我俩踏上了前往东京塔的路途。Google Map显示大约半个小时的路程，我们一走就走了一个半小时。路上手机指南针依旧抽风，有次把我们拐进民宅的死胡同里面去了。同伴此时也领取了支线任务：帮他表哥买香烟。经过全家或者喜士多的时候同伴就进去刺探一下情报，最后成功在便利店买到了一条MEVIUS one香烟。收银的小哥是个外国人，他很热心地找到了两条符合要求的MEVIUS香烟，一条叫one一条叫one 100%，两者的香烟长度有区别，价格都是一样的，我同伴就有点懵了，微信等表哥决策后买了one。据他哥说免税店和便利店的同一牌子香烟味道也会有差别，颇有讲究。</p>
-          <p>虽然一开始有迷路，中间也为了买烟消耗不少时间，但是由于东京塔很醒目，顺着大马路走就到了，所以最终还是在晚八点出头抵达了东京塔，我在东京塔脚下拍下了本文开头的写真。</p>
-          <p>东京塔内部……真的很无聊。这次我购买的是50rmb左右的main deck门票，游客执此门票可以抵达150米高的<ruby>两层观景台<rt>Main Deck</rt></ruby>，两层的区别就是没有区别，有一层会有冰淇淋店，还有一层有售卖纪念币这样子。构造都是一致的，两层的面积很小，比起六本木之丘新城展望台完全是不够看的程度。而且在东京塔欣赏不到包含东京塔的东京夜景。可能也是考虑到游客也不会在这里拍摄，室内有大量的灯源，四处的反光打消了摄影的念想。没有了摄影者，大部分的游客都是三两而行，走走聊聊。我和同伴也就在main deck的这两层边走边看，消遣今日最后的行程。</p>
-          <p>走完两层楼，多少还是会有点绷不住。按照剧情设计来说，柯南剧场版《漆黑的追踪者》中主角团一行人被反派放倒在了东京塔的高层，并且小兰也是在这里上演了躲子弹名场面，比黑客帝国还要柯幻。之后柯南和反派两人一追一赶跑到更上层，并且狠狠肘击了琴酒的直升机。我寻思着这么小的main deck层估计很难真的进行警匪搏斗，更别提柯南还在这里躲猫猫了。</p>
-          <p>除了柯南，我在《幽灵线：东京》也曾经到达过东京塔，在这里有boss战的演出场景，我印象中也没觉得有这么小，可能是因为晚上关灯了的原因，显得室内空间比较小？</p>
-          <p>两层的内容被走马观花完，我觉得也还行。作为东京的标志，东京塔的确值得到此一游。至于main deck 150m之上还有一个更豪华的250米观景台，需要大约120rmb/人的价格，我个人是不感兴趣了。就算上去应该也没有同为250米高的六本木之丘展望台视野好，况且我也不肘击琴酒，没有必要上去了。</p>
-          <p>结束东京塔的观光，还有最后一站，那就是顺路去一下芝公园。夜里的芝公园根本找不着入口，我和同伴不慎进入了一片墓地，希望没有打扰到谁。因为都是黑灯瞎火的，感觉也不会有什么有趣的东西，穿出公园不远就能找到地下铁站点，便一路坐回了浅草。</p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="elevation-card">
-            <p class="sidenote-label">HEIGHT COMPARISON / 观景高度档案</p>
-            <h4 style="margin:0 0 6px;font-size:15px;">为什么不上 250m Top Deck？</h4>
-            <p style="margin:0;font-size:12.5px;color:var(--page-muted);line-height:1.65;">
-              在东京塔里看不到东京塔，且“我也不肘击琴酒”。
-            </p>
-            <div class="elevation-bars" aria-label="观景高度对比">
-              <div class="elev-col">
-                <span>150m</span>
-                <div class="elev-bar is-visited" style="height: 60%;"></div>
-                <small>Main Deck<br>¥50 · 已登</small>
-              </div>
-              <div class="elev-col">
-                <span>250m</span>
-                <div class="elev-bar is-skipped" style="height: 100%;"></div>
-                <small>Top Deck<br>¥120 · 跳过</small>
-              </div>
-              <div class="elev-col">
-                <span>250m</span>
-                <div class="elev-bar is-visited" style="height: 100%;"></div>
-                <small>六本木 TCV<br>含塔夜景</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="stamp-station" style="margin-top:20px;grid-template-columns:1fr;">
-            <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 巡礼印章</p>
-              <h4>东京塔 · 柯南 &amp; 幽灵线</h4>
-              <small>虽无聊，但作为东京标志的确值得到此一游。</small>
-              <div class="stamp-links">
-                <a href="https://www.anitabi.cn/map?c=139.7454,35.6586&z=16" target="_blank" rel="noopener noreferrer">↗ Anitabi 东京塔</a>
-                <a href="https://www.tokyotower.co.jp/lightup/" target="_blank" rel="noopener noreferrer">↗ 官方灯光档案</a>
-              </div>
-            </div>
-            <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="tokyo-tower" aria-pressed="false">
-                <span>東京タワー<br>150M 打卡<small>点击盖章</small></span>
-              </button>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Uncropped Tokyo Tower Photo Gallery -->
-      <div class="photo-duo reveal">
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/bc12902a3ce9018ca6663065e171cb381d5e73c0.webp"
-              alt="沿着街道终于快到东京塔"
-              loading="lazy"
-              data-zoom
-              data-caption="走了将近一个半小时，沿着大马路终于快到东京塔"
-            >
-          </div>
-          <figcaption><span>终于快到东京塔</span><code>20:00</code></figcaption>
-        </figure>
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/86d21c63f0addb81ef94aa5894371305b6542069.webp"
-              alt="东京塔下的影像"
-              loading="lazy"
-              data-zoom
-              data-caption="20:00 · 东京塔下"
-            >
-          </div>
-          <figcaption><span>20:00 · 塔下光影</span><code>TOWER BASE</code></figcaption>
-        </figure>
-      </div>
-
-      <div class="photo-strip reveal">
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/a5eb07218d944e427ce2e0de98c485d89ab4a82c.webp"
-              alt="便利店买到的 MEVIUS 香烟"
-              loading="lazy"
-              data-zoom
-              data-caption="途中支线任务：便利店的 MEVIUS one 香烟"
-            >
-          </div>
-          <figcaption><span>便利店的 MEVIUS 香烟</span><code>SIDE QUEST</code></figcaption>
-        </figure>
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/90d9b660ce5b683a2d4450e7eeee99b757dac47d.webp"
-              alt="东京塔的联动灯光"
-              loading="lazy"
-              data-zoom
-              data-caption="东京塔有着不少联动，这个似乎是第五人格"
-            >
-          </div>
-          <figcaption><span>东京塔联动</span><code>COLLAB</code></figcaption>
-        </figure>
-        <figure class="photo-plate glass-floor-card" id="glassFloorCard">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/17bdb955f25cf8ea1f37167e573ba2acab8863d7.webp"
-              alt="治疗恐高症的玻璃地板"
-              loading="lazy"
-              data-zoom
-              data-caption="Main Deck 治疗恐高症的玻璃地板"
-            >
-          </div>
-          <figcaption><span>治疗恐高症的玻璃地板</span><code>150M FLOOR</code></figcaption>
-          <button type="button" class="glass-floor-btn" id="glassFloorBtn">踩上去往下看 150m ↓</button>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         DAY 01 · STOP 05: KOKO HOTEL GOODNIGHT (Warm Bedside Lamp Mood)
-         ==================================================================== -->
-    <section class="spread" id="sec-hotel" data-scene="hotel" data-mood="lamp" data-weather="lamp">
-      <header class="chapter-header reveal">
-        <p class="chapter-eyebrow">22:00 · ASAKUSA <span>KOKO HOTEL · 晚安浅草</span></p>
-        <h2>浴缸、全家夜宵，与丰收的喜悦</h2>
-        <p class="chapter-sub">距离雷门两个街区 · 明治无糖酸奶与担担面 · 明天是下雪的东京</p>
-      </header>
-
-      <div class="editorial-grid">
-        <div class="grid-prose prose reveal">
-          <p class="drop-cap">回到浅草已经是十点前后。因为小小的房间却提供了浴缸，我是必定要享受一番的。坐落于浅草的酒店距离雷门大概只有两个街区的距离，晴空塔也在目之可及的位置，全家更是附近一大堆，可以说非常便捷。回酒店之前我们就在酒店对面的全家采购了夜宵和明早的零食。我买了一盒酸奶、一杯担担面、一个溏心蛋两颗卤蛋，还有一瓶<ruby>朝日<rt>Asahi</rt></ruby>的葡萄汁汽水。酒店的日用品是在楼底下自取的，各种各样的东西应有尽有，我就全都拿了个遍，虽然有很多不知道是啥，不过有种丰收的喜悦。</p>
-          <p>就这样，第一天我感冒还有点重，连轴转了很久身体也确实累了。泡完澡后脑子都轻飘飘的，感觉枕头好软要坠下去了。</p>
-          <p>呼。就这样睡吧。诶！定一下<mark>7：00的</mark>闹钟先。其实我长期晚睡晚起习惯了，真担心自己起不来。</p>
-          <p>OK，那这下可以睡了。</p>
-        </div>
-
-        <aside class="grid-side reveal">
-          <div class="sidenote">
-            <p class="sidenote-label">FAMILYMART HAUL / 全家采购</p>
-            <dl>
-              <div><dt>主食</dt><dd>杯装担担面 × 1</dd></div>
-              <div><dt>蛋类</dt><dd>溏心蛋 × 1 · 卤蛋 × 2</dd></div>
-              <div><dt>乳品</dt><dd>明治无糖保加利亚酸奶</dd></div>
-              <div><dt>饮品</dt><dd>Asahi 葡萄汁汽水</dd></div>
-            </dl>
-          </div>
-          <div class="margin-scribble">
-            “明早的明治无糖酸奶会被小冰箱刚好冻成奶昔冰沙——这是今晚埋下的伏笔。”
-          </div>
-        </aside>
-      </div>
-
-      <div class="photo-strip reveal">
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/e1959ed6ba962844f22e92fc5e75c05c103366d7.webp"
-              alt="酒店还有剃须刀"
-              loading="lazy"
-              data-zoom
-              data-caption="酒店楼下自取的剃须刀"
-            >
-          </div>
-          <figcaption><span>酒店还有剃须刀</span><code>AMENITY 01</code></figcaption>
-        </figure>
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/3867eee90c98a9b20a4691d40e36729c4e154f32.webp"
-              alt="各种日用品，丰收的喜悦"
-              loading="lazy"
-              data-zoom
-              data-caption="各种日用品全都拿了个遍，有种丰收的喜悦"
-            >
-          </div>
-          <figcaption><span>各种日用品 · 丰收的喜悦</span><code>AMENITY 02</code></figcaption>
-        </figure>
-        <figure class="photo-plate">
-          <div class="photo-mount">
-            <img
-              src="https://i0.hdslb.com/bfs/openplatform/b111b6630215a5c6aa7c095e01a433d6cf551063.webp"
-              alt="酸奶和鸡蛋夜宵"
-              loading="lazy"
-              data-zoom
-              data-caption="全家采购的酸奶和鸡蛋（酸奶明早会意外冻成神级冰沙）"
-            >
-          </div>
-          <figcaption><span>酸奶和鸡蛋（明早的伏笔）</span><code>SUPPER</code></figcaption>
-        </figure>
-      </div>
-
-      <!-- Interactive Bedside Alarm Easter Egg -->
-      <div class="bedside-card reveal">
-        <div class="bedside-clock" id="alarmReadout">
-          22:40
-          <small>泡完澡轻飘飘 · 还没定明早闹钟</small>
-        </div>
-        <button type="button" class="editorial-link" id="alarmToggleBtn" aria-pressed="false">定一下 07:00 闹钟先</button>
-      </div>
-
-      <p class="goodnight-signoff reveal">(～﹃～)~zZ</p>
-
-      <!-- Next Chapter Snowfall Preview Banner (Auto-triggers 3-depth physical snowfall!) -->
-      <div class="snow-teaser-banner reveal" id="sec-snow-teaser" data-scene="hotel" data-mood="twilight" data-weather="snow">
-        <div>
-          <p>NEXT CHAPTER · 0207 · 3-DEPTH SNOWFALL ENGINE ACTIVE ❄</p>
-          <h3>DAY 02 · 雪落东京（初雪实景渲染预告）</h3>
-          <span>滚到这里自动切入全新 3 层景深物理飘雪（远景雪雾 + 六角晶体 + 近景焦外大雪片，鼠标拂过带气流扰动）。下一章将迎来：浅草寺抽末吉 · 肌肉金轮抹茶 · 新宿御苑《言叶之庭》· 伊势丹 · 秋叶原《命运石之门》。</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;">
-          <a class="editorial-link" href="contact-sheet.html">查看 136 张图床印相表 →</a>
-          <button type="button" class="editorial-link" data-open-map>打开四折行程地图</button>
-        </div>
-      </div>
-    </section>
+    <div id="chapterStage" class="chapter-stage"></div>
   </main>
 
-  <!-- ======================================================================
-       PAPER MECHANISM 5: 4-Panel 3D Accordion Fold-Out Map Modal
-       ====================================================================== -->
-  <div class="map-backdrop" id="mapBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="四折行程地图与圣地集章册">
+  <!-- 4-Panel 3D Accordion Fold-Out Map Modal -->
+  <div class="map-backdrop" id="mapBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="四折行程地图与全书目录">
     <div class="accordion-shell">
       <div class="accordion-topbar">
-        <span>ACCORDION FIELD MAP · 四折手风琴实体地图（2026.02）</span>
+        <span>ACCORDION FIELD MAP · 全十章四折手风琴实体地图（2026.02）</span>
         <button type="button" class="accordion-close" id="closeMapBtn">合上折页 ×</button>
       </div>
 
       <div class="accordion-panels">
-        <!-- Panel 1: Flight Arc -->
+        <!-- Fold 1: Full Japan Route SVG -->
         <section class="map-panel">
           <div>
-            <p class="map-panel-no">FOLD 01 / 04 · FLIGHT</p>
-            <h4>跨海航线 PVG → NRT</h4>
-            <svg viewBox="0 0 220 180" width="100%" style="margin:8px 0;" aria-label="上海到东京航线简图">
-              <rect width="220" height="180" fill="none" stroke="rgba(25,24,22,0.12)" stroke-dasharray="3 3"/>
-              <path d="M 28 134 Q 112 36 188 74" fill="none" stroke="#c83e2b" stroke-width="1.8" stroke-dasharray="4 4"/>
-              <circle cx="28" cy="134" r="4.5" fill="#191816"/>
-              <circle cx="188" cy="74" r="5" fill="#c83e2b"/>
-              <text x="18" y="154" font-family="monospace" font-size="10" fill="#191816">PVG 上海浦东</text>
-              <text x="128" y="60" font-family="monospace" font-size="10" fill="#c83e2b">NRT 成田 T2</text>
-              <text x="72" y="108" font-family="monospace" font-size="9.5" fill="#767066">1,800 KM · 4.5H</text>
+            <p class="map-panel-no">FOLD 01 / 04 · ROUTE</p>
+            <h4>东亚跨海北上轨迹</h4>
+            <svg viewBox="0 0 220 220" width="100%" style="margin:6px 0;" aria-label="上海东京函馆新千岁仁川全程航线">
+              <rect width="220" height="220" fill="none" stroke="rgba(25,24,22,0.12)" stroke-dasharray="3 3"/>
+              <path d="M 24 176 Q 92 128 150 156" fill="none" stroke="#c83e2b" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <path d="M 150 156 C 154 126, 144 96, 138 66 C 138 48, 152 34, 166 24" fill="none" stroke="#191816" stroke-width="1.8"/>
+              <path d="M 166 24 Q 90 48 48 112 Q 34 142 24 176" fill="none" stroke="#767066" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <circle cx="24" cy="176" r="4" fill="#191816"/>
+              <circle cx="150" cy="156" r="5" fill="#c83e2b"/>
+              <circle cx="138" cy="66" r="4.5" fill="#c83e2b"/>
+              <circle cx="166" cy="24" r="4" fill="#1b7e78"/>
+              <circle cx="48" cy="112" r="4" fill="#767066"/>
+              <text x="14" y="194" font-family="monospace" font-size="9.5" fill="#191816">上海 PVG</text>
+              <text x="158" y="160" font-family="monospace" font-size="9.5" fill="#c83e2b">東京 D1-3</text>
+              <text x="146" y="70" font-family="monospace" font-size="9.5" fill="#c83e2b">函館 D3-5</text>
+              <text x="114" y="24" font-family="monospace" font-size="9.5" fill="#1b7e78">新千歳 D6</text>
+              <text x="12" y="106" font-family="monospace" font-size="9.5" fill="#767066">仁川 D6-7</text>
             </svg>
           </div>
           <p style="margin:0;font-size:12px;color:#6d665c;line-height:1.6;">
-            02.06 唯一完整晴天。轻微延误 20 分钟，下午顺利降落东京成田 T2。
+            02.06 – 02.12 · 跨越 2 国 4 城，从唯一晴天到函馆暴雪与百万美元夜景。
           </p>
         </section>
 
-        <!-- Panel 2: Day 1 Tokyo Interactive Jump Stations -->
+        <!-- Fold 2: All 10 Chapters Book Index -->
         <section class="map-panel">
           <div>
-            <p class="map-panel-no">FOLD 02 / 04 · DAY 01 TOKYO</p>
-            <h4>第一日 · 都内动线</h4>
-            <ul class="map-station-list">
-              <li><button type="button" data-jump="#sec-prologue"><span>序幕 / Day −1 &amp; 0</span><small>SHANGHAI</small></button></li>
-              <li><button type="button" data-jump="#sec-day1"><span>浦东机场 · 一风堂</span><small>07:30</small></button></li>
-              <li><button type="button" data-jump="#sec-narita"><span>成田 T2 · WA2 巡礼</span><small>13:30</small></button></li>
-              <li><button type="button" data-jump="#sec-roppongi"><span>六本木 TCV · 250m</span><small>16:15</small></button></li>
-              <li><button type="button" data-jump="#sec-tower"><span>东京塔 · 150m</span><small>20:00</small></button></li>
-              <li><button type="button" data-jump="#sec-hotel"><span>浅草 KOKO HOTEL</span><small>22:00</small></button></li>
-            </ul>
+            <p class="map-panel-no">FOLD 02 / 04 · CHAPTERS</p>
+            <h4>全十章目录</h4>
+            <ul class="map-station-list" id="mapChapterList"></ul>
           </div>
-          <p style="margin:12px 0 0;font-family:var(--mono);font-size:10px;color:#c83e2b;">点击任意站点直接跳转正文 ↗</p>
+          <p style="margin:10px 0 0;font-family:var(--mono);font-size:10px;color:#c83e2b;">切章不断声景 · 支持锚点分享</p>
         </section>
 
-        <!-- Panel 3: Full Northern Trajectory -->
+        <!-- Fold 3: Current Chapter Waypoints -->
         <section class="map-panel">
           <div>
-            <p class="map-panel-no">FOLD 03 / 04 · FULL JOURNEY</p>
-            <h4>全程北上轨迹</h4>
-            <svg viewBox="0 0 220 220" width="100%" style="margin:6px 0;" aria-label="全程东京函馆新千岁首尔轨迹">
-              <path d="M 142 182 C 148 145, 134 118, 128 86 C 126 68, 138 52, 152 36" fill="none" stroke="#191816" stroke-width="1.6"/>
-              <path d="M 152 36 Q 82 54 34 128" fill="none" stroke="#767066" stroke-width="1.2" stroke-dasharray="3 3"/>
-              <circle cx="142" cy="182" r="5" fill="#c83e2b"/>
-              <circle cx="128" cy="86" r="4" fill="#191816"/>
-              <circle cx="152" cy="36" r="4" fill="#191816"/>
-              <circle cx="34" cy="128" r="4" fill="#767066"/>
-              <text x="152" y="186" font-family="monospace" font-size="10" fill="#c83e2b">東京 D1-3</text>
-              <text x="138" y="90" font-family="monospace" font-size="10" fill="#191816">函館 D3-5</text>
-              <text x="160" y="40" font-family="monospace" font-size="10" fill="#191816">新千歳 D6</text>
-              <text x="14" y="148" font-family="monospace" font-size="10" fill="#767066">仁川 D6-7</text>
-            </svg>
+            <p class="map-panel-no">FOLD 03 / 04 · THIS CHAPTER</p>
+            <h4>本章场景速跳</h4>
+            <ul class="map-station-list" id="mapCurrentStops"></ul>
           </div>
-          <p style="margin:0;font-size:12px;color:#6d665c;line-height:1.6;">
-            全书共 10 章、约 3.3 万字原稿与 136 张托管摄影，本样章为首卷精修预览。
-          </p>
+          <a href="contact-sheet.html" style="font-family:var(--mono);font-size:10.5px;color:#191816;text-decoration:none;border-bottom:1px solid #191816;align-self:flex-start;">
+            ↗ 136 张托管照片接触印相表
+          </a>
         </section>
 
-        <!-- Panel 4: Anitabi Pilgrimage Stamp Album -->
+        <!-- Fold 4: Anitabi Pilgrimage Atlas -->
         <section class="map-panel">
           <div>
-            <p class="map-panel-no">FOLD 04 / 04 · ANITABI STAMPS</p>
-            <h4>圣地巡礼集章册</h4>
-            <p style="margin:0 0 12px;font-family:var(--mono);font-size:11px;color:#c83e2b;" id="stampCountReadout">0 / 2 枚（本章）</p>
-            <ul class="map-station-list">
-              <li><button type="button" data-jump="#sec-narita"><span>成田 T2 · 白色相簿2</span><small>DAY 01</small></button></li>
-              <li><button type="button" data-jump="#sec-tower"><span>东京塔 · 柯南 / 幽灵线</span><small>DAY 01</small></button></li>
-              <li><button type="button" disabled style="opacity:0.45;"><span>新宿御苑 · 言叶之庭</span><small>DAY 02</small></button></li>
-              <li><button type="button" disabled style="opacity:0.45;"><span>广播会馆 · 命运石之门</span><small>DAY 02</small></button></li>
-              <li><button type="button" disabled style="opacity:0.45;"><span>五棱郭 · 百万美元五棱星</span><small>DAY 04</small></button></li>
-              <li><button type="button" disabled style="opacity:0.45;"><span>雪未来 Sky Town</span><small>DAY 06</small></button></li>
-            </ul>
+            <p class="map-panel-no">FOLD 04 / 04 · ANITABI ATLAS</p>
+            <h4>圣地巡礼总集章</h4>
+            <p style="margin:0 0 10px;font-family:var(--mono);font-size:11px;color:#c83e2b;" id="stampCountReadout">已盖 0 / 10 枚巡礼朱印</p>
+            <p style="margin:0 0 12px;font-size:12.5px;color:#5b544c;line-height:1.65;">
+              涵盖《白色相簿2》《言叶之庭》《命运石之门》《女神异闻录5》《名侦探柯南：百万美元的五棱星》与《雪未来》。在各章点亮印章后，可前往 Day X 查看完整总墙。
+            </p>
           </div>
           <a href="https://www.anitabi.cn/map" target="_blank" rel="noopener noreferrer" style="font-family:var(--mono);font-size:10.5px;color:#c83e2b;text-decoration:none;border-bottom:1px solid #c83e2b;align-self:flex-start;">
             ↗ 打开 Anitabi 巡礼总图
@@ -1065,7 +136,7 @@
     </div>
   </div>
 
-  <!-- Uncropped Gallery Lightbox -->
+  <!-- Uncropped Fullscreen Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="无损查看摄影原片" hidden>
     <div class="lightbox-top">
       <span id="lightboxCounter">01 / 20</span>
@@ -1079,6 +150,7 @@
     <div class="lightbox-bottom" id="lightboxCaption"></div>
   </div>
 
+  <script src="data/book-data.js" defer></script>
   <script src="scripts/audio-engine.js" defer></script>
   <script src="scripts/atmosphere.js" defer></script>
   <script src="scripts/book.js" defer></script>

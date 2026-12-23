@@ -2600,13 +2600,23 @@ body.mood-twilight .margin-scribble {
   padding: 6px 12px;
   border: 1px solid var(--paper-border);
   background: transparent;
+  color: var(--page-fg);
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
 
 .vf-focus-btn:hover {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: #fff;
+}
+
+body.mood-twilight .vf-focus-btn:hover,
+body.mood-cyber .vf-focus-btn:hover {
   border-color: var(--twilight-gold);
+  background: transparent;
   color: var(--twilight-gold);
 }
 
@@ -2697,4 +2707,408 @@ body.mood-twilight .margin-scribble {
   .snow-teaser-banner {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   v3 FULL 10-CHAPTER HARDCOVER EDITION & CHAPTER-BESPOKE MECHANISMS
+   ========================================================================== */
+
+body.mood-cyber {
+  --page-bg: #0d0e1a;
+  --page-fg: #ebe6f4;
+  --page-muted: #a19bb8;
+  --paper-card: #151729;
+  --paper-border: rgba(235, 230, 244, 0.14);
+}
+
+body.mood-miku {
+  --page-bg: #eef6f5;
+  --page-fg: #152b2c;
+  --page-muted: #527374;
+  --paper-card: #f7fcfb;
+  --paper-border: rgba(21, 43, 44, 0.13);
+}
+
+body.mood-dawn {
+  --page-bg: #f6ede4;
+  --page-fg: #261e1a;
+  --page-muted: #7c685e;
+  --paper-card: #fcf7f1;
+}
+
+/* Subtle Hardcover Folio Paper Edge Framing */
+.book-main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 250;
+  box-shadow: inset 0 0 85px rgba(25, 20, 14, 0.055);
+}
+
+/* Chapter Switcher Ribbon directly under Header */
+.chapter-ribbon {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  z-index: 340;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px clamp(16px, 4vw, 48px);
+  background: color-mix(in srgb, var(--page-bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--paper-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: background-color 0.6s var(--ease-paper), border-color 0.6s var(--ease-paper);
+}
+
+.chapter-ribbon::-webkit-scrollbar {
+  display: none;
+}
+
+.chapter-tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--page-muted);
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+}
+
+.chapter-tab b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.chapter-tab:hover {
+  color: var(--page-fg);
+  border-color: var(--paper-border);
+}
+
+.chapter-tab.is-active {
+  color: #fff;
+  background: var(--seal);
+  border-color: var(--seal);
+}
+
+/* Adjust cover top padding to clear the two-tier slim spine header + chapter ribbon */
+.cover-spread {
+  padding-top: clamp(128px, 14vh, 168px);
+}
+
+/* Gentle Paper-Leaf Turn Transition when switching chapters */
+.chapter-stage {
+  animation: leafTurnIn 0.55s var(--ease-paper);
+}
+
+@keyframes leafTurnIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Embossed Ghost Kanji Chapter Numeral on Chapter Cover */
+.cover-kanji-ghost {
+  position: absolute;
+  right: 2%;
+  top: 96px;
+  font-family: var(--serif);
+  font-size: clamp(140px, 18vw, 240px);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--page-fg);
+  opacity: 0.04;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Bilibili Cinema Video Plate */
+.video-plate {
+  margin: 34px 0;
+  padding: 10px;
+  background: var(--paper-card);
+  border: 1px solid var(--paper-border);
+  box-shadow: 0 18px 42px rgba(20, 18, 14, 0.14);
+}
+
+.video-plate-frame {
+  position: relative;
+  padding-top: 56.25%;
+  background: #0b0d14;
+}
+
+.video-plate-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-plate figcaption {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--page-muted);
+}
+
+/* DAY 02: Asakusa 100-Yen Omikuji Fortune Cylinder Widget */
+.omikuji-card {
+  margin-top: 22px;
+  padding: 22px 20px;
+  border: 1px solid var(--paper-border);
+  background: linear-gradient(160deg, #fbf7ec 0%, #f1e6d2 100%);
+  color: #191816;
+  box-shadow: 0 14px 32px rgba(25, 20, 14, 0.1);
+}
+
+.omikuji-slip {
+  margin: 14px 0;
+  padding: 16px 18px;
+  border: 1.5px double var(--seal);
+  background: #fffdf7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.45s var(--ease-stamp);
+}
+
+.omikuji-slip.is-shaking {
+  animation: omikujiShake 0.42s ease-in-out;
+}
+
+@keyframes omikujiShake {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-6px) rotate(-3deg); }
+  55% { transform: translateY(4px) rotate(3deg); }
+  80% { transform: translateY(-3px) rotate(-1.5deg); }
+}
+
+.omikuji-rank {
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--seal);
+  padding-left: 12px;
+  border-left: 1px solid rgba(200, 62, 43, 0.35);
+}
+
+/* DAY 02: Akihabara Steins;Gate Nixie-Tube Divergence Meter */
+.nixie-stage {
+  margin: 26px 0;
+  padding: 22px 24px;
+  background: linear-gradient(180deg, #16141e 0%, #0d0c13 100%);
+  border: 1px solid rgba(240, 152, 66, 0.35);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), inset 0 0 32px rgba(240, 130, 44, 0.08);
+  color: #f3e4d0;
+}
+
+.nixie-tubes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 18px;
+  flex-wrap: wrap;
+}
+
+.nixie-digit {
+  width: 44px;
+  height: 66px;
+  border-radius: 18px 18px 6px 6px;
+  border: 1px solid rgba(255, 196, 132, 0.24);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 138, 42, 0.22), rgba(14, 11, 10, 0.92) 72%);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: #ff9c42;
+  text-shadow: 0 0 12px rgba(255, 132, 34, 0.95), 0 0 26px rgba(255, 86, 20, 0.65);
+  box-shadow: inset 0 2px 10px rgba(255, 180, 100, 0.14);
+}
+
+.nixie-digit.is-dot {
+  width: 24px;
+  font-size: 28px;
+}
+
+/* DAY 04: Goryokaku Star Fortress Geometric Blueprint Overlay */
+.star-overlay-wrap {
+  position: relative;
+}
+
+.star-blueprint-svg {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s var(--ease-paper);
+}
+
+.star-overlay-wrap.show-star .star-blueprint-svg {
+  opacity: 0.92;
+}
+
+/* DAY 06: Snow Miku Washi Blind-Box Machine */
+.miku-gacha {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid rgba(56, 166, 158, 0.35);
+  background: linear-gradient(135deg, #f3fbfa 0%, #eaf3f9 100%);
+  color: #163335;
+  box-shadow: 0 14px 32px rgba(20, 62, 66, 0.1);
+}
+
+.miku-gacha-window {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #dceeed;
+  border: 1px solid rgba(22, 51, 53, 0.14);
+  margin: 12px 0;
+}
+
+.miku-gacha-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease-paper);
+}
+
+.miku-gacha.is-rolling .miku-gacha-window img {
+  transform: scale(1.06);
+  filter: brightness(1.12);
+}
+
+/* DAY X: Full 8-Stamp Anitabi Pilgrimage Wall & Journey Colophon */
+.colophon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 36px 0;
+}
+
+.colophon-stat {
+  padding: 22px 18px;
+  border: 1px solid var(--paper-border);
+  background: var(--paper-card);
+  text-align: center;
+}
+
+.colophon-stat strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(24px, 3vw, 34px);
+  color: var(--seal);
+  line-height: 1.15;
+}
+
+.colophon-stat span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--page-muted);
+}
+
+.stamp-atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 28px 0 42px;
+}
+
+.stamp-atlas-card {
+  padding: 18px 16px;
+  border: 1px solid var(--paper-border);
+  background: var(--paper-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.stamp-atlas-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--page-muted);
+  line-height: 1.5;
+}
+
+.chapter-pager {
+  margin-top: 64px;
+  padding: 28px clamp(20px, 3.5vw, 40px);
+  border: 1px solid var(--paper-border);
+  background: var(--paper-card);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.chapter-pager-next {
+  text-align: right;
+  margin-left: auto;
+}
+
+@media (max-width: 820px) {
+  .colophon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapter-ribbon {
+    justify-content: flex-start;
+  }
+}
+
+/* High-contrast hover states for chapter-specific action buttons */
+.miku-roll-btn {
+  border-color: #1b7e78;
+  color: #1b7e78;
+}
+
+.miku-roll-btn:hover {
+  border-color: #1b7e78;
+  background: #1b7e78;
+  color: #ffffff;
+}
+
+.nixie-switch-btn {
+  border-color: #ff9c42;
+  color: #ff9c42;
+}
+
+.nixie-switch-btn:hover {
+  border-color: #ff9c42;
+  background: #ff9c42;
+  color: #14100d;
 }

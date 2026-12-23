@@ -3,27 +3,85 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-  const clamp = (val, min = 0, max = 1) => Math.min(max, Math.max(min, val));
+  const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
   const audio = window.BookAudio;
+  const BOOK = window.JAPAN_JOURNI_BOOK;
+  const CHAPTERS = BOOK?.chapters || [];
 
-  window.__v2Book = { ready: false, errors: [], stamps: {} };
+  window.__v2Book = { ready: false, errors: [], chapterId: null, stamps: {}, discovered: [] };
   window.addEventListener('error', (e) => {
     window.__v2Book.errors.push(e.message || String(e.error));
   });
 
   /* ------------------------------------------------------------------------
-     1. Top Spine Controls: Audio Toggle, Quiet Book Mode, Accordion Map
+     Global Persistent State: Pilgrimage Stamps & Mechanism Discovery
      ------------------------------------------------------------------------ */
-  const audioBtn = $('#audioToggle');
-  if (audioBtn && audio) {
-    audioBtn.addEventListener('click', async () => {
-      const playing = await audio.toggleBgm();
-      audioBtn.classList.toggle('is-playing', playing);
-      audioBtn.setAttribute('aria-pressed', String(playing));
-      const label = audioBtn.querySelector('.btn-label');
-      if (label) label.textContent = playing ? '声景 ON' : '声景 OFF';
-    });
+  const STAMP_CATALOG = [
+    { id: 'narita-t2', chapter: 'day1', label: '成田 T2', work: '白色相簿2', anitabi: 'https://www.anitabi.cn/map?c=140.3863,35.7720&z=15' },
+    { id: 'tokyo-tower', chapter: 'day1', label: '东京塔 150m', work: '柯南 / 幽灵线', anitabi: 'https://www.anitabi.cn/map?c=139.7454,35.6586&z=16' },
+    { id: 'shinjuku-gyoen', chapter: 'day2', label: '新宿御苑', work: '言叶之庭', anitabi: 'https://www.anitabi.cn/map?bangumiId=58949&pid=04b689c6&c=139.7081,35.6848&z=22' },
+    { id: 'shinjuku-isetan', chapter: 'day2', label: '伊势丹本店', work: '白色相簿2', anitabi: 'https://www.anitabi.cn/map?c=139.7046,35.6916&z=17' },
+    { id: 'akiba-radio', chapter: 'day2', label: 'ラジオ会館', work: '命运石之门', anitabi: 'https://www.anitabi.cn/map?c=139.7719,35.6980&z=17' },
+    { id: 'shibuya-p5', chapter: 'day3', label: '涩谷 A8 口', work: '女神异闻录5', anitabi: 'https://www.anitabi.cn/map?c=139.7006,35.6590&z=17' },
+    { id: 'goryokaku-conan', chapter: 'day4', label: '五棱郭塔', work: '百万美元的五棱星', anitabi: 'https://www.anitabi.cn/map?c=140.7569,41.7969&z=16' },
+    { id: 'hakodate-mt', chapter: 'day5', label: '函馆山夜景', work: '一期一会 / 柯南', anitabi: 'https://www.anitabi.cn/map?c=140.7042,41.7595&z=15' },
+    { id: 'snow-miku', chapter: 'day6', label: '雪ミク Sky Town', work: '初音未来', anitabi: 'https://www.anitabi.cn/map?c=141.6923,42.7752&z=15' },
+    { id: 'dayx-finish', chapter: 'dayx', label: '全十章完结', work: '2026.02 旅完', anitabi: 'https://www.anitabi.cn/map' }
+  ];
+
+  const STORAGE_STAMPS = 'jp2026_stamps_v3';
+  const STORAGE_DISC = 'jp2026_disc_v3';
+  let collected = {};
+  let discovered = new Set();
+  try { collected = JSON.parse(localStorage.getItem(STORAGE_STAMPS) || '{}'); } catch (_) {}
+  try { discovered = new Set(JSON.parse(localStorage.getItem(STORAGE_DISC) || '[]')); } catch (_) {}
+
+  function saveStamps() {
+    window.__v2Book.stamps = { ...collected };
+    try { localStorage.setItem(STORAGE_STAMPS, JSON.stringify(collected)); } catch (_) {}
   }
+
+  function markDiscovered(id) {
+    discovered.add(id);
+    window.__v2Book.discovered = [...discovered];
+    try { localStorage.setItem(STORAGE_DISC, JSON.stringify([...discovered])); } catch (_) {}
+    const el = $('#discoveryCount');
+    if (el) el.textContent = `${discovered.size}/12`;
+  }
+
+  function syncAllStampUI() {
+    saveStamps();
+    const count = STAMP_CATALOG.filter((s) => collected[s.id]).length;
+    $$('[data-stamp-id]').forEach((btn) => {
+      const id = btn.dataset.stampId;
+      if (btn.classList.contains('is-locked')) return;
+      const done = Boolean(collected[id]);
+      btn.classList.toggle('is-stamped', done);
+      btn.setAttribute('aria-pressed', String(done));
+      const hint = btn.querySelector('small');
+      if (hint) hint.textContent = done ? '2026.02 已盖' : '点击盖章';
+    });
+    const mapReadout = $('#stampCountReadout');
+    if (mapReadout) mapReadout.textContent = `已盖 ${count} / ${STAMP_CATALOG.length} 枚巡礼朱印`;
+    const atlasCount = $('#atlasStampCount');
+    if (atlasCount) atlasCount.textContent = `${count} / ${STAMP_CATALOG.length}`;
+  }
+
+  /* ------------------------------------------------------------------------
+     Atmosphere Engine & Top Spine Controls
+     ------------------------------------------------------------------------ */
+  const atmosCanvas = $('#atmosphereCanvas');
+  const atmos = atmosCanvas && window.AtmosphereEngine ? new window.AtmosphereEngine(atmosCanvas) : null;
+  window.__v2Book.atmosphere = atmos;
+
+  const audioBtn = $('#audioToggle');
+  audioBtn?.addEventListener('click', async () => {
+    const playing = await audio?.toggleBgm();
+    audioBtn.classList.toggle('is-playing', Boolean(playing));
+    audioBtn.setAttribute('aria-pressed', String(Boolean(playing)));
+    const lbl = audioBtn.querySelector('.btn-label');
+    if (lbl) lbl.textContent = playing ? '声景 ON' : '声景 OFF';
+  });
 
   const quietBtn = $('#quietToggle');
   function setQuietMode(enabled) {
@@ -35,499 +93,18 @@
     try { localStorage.setItem('jp2026_quiet', enabled ? '1' : '0'); } catch (_) {}
   }
   if (quietBtn) {
-    const savedQuiet = (() => {
-      try { return localStorage.getItem('jp2026_quiet') === '1'; } catch (_) { return false; }
-    })();
-    if (savedQuiet || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setQuietMode(true);
-    }
-    quietBtn.addEventListener('click', () => {
-      setQuietMode(!document.body.classList.contains('quiet-mode'));
-    });
+    let savedQuiet = false;
+    try { savedQuiet = localStorage.getItem('jp2026_quiet') === '1'; } catch (_) {}
+    if (savedQuiet || matchMedia('(prefers-reduced-motion: reduce)').matches) setQuietMode(true);
+    quietBtn.addEventListener('click', () => setQuietMode(!document.body.classList.contains('quiet-mode')));
   }
-
-  /* ------------------------------------------------------------------------
-     2. 4-Panel 3D Accordion Fold-Out Map
-     ------------------------------------------------------------------------ */
-  const mapBackdrop = $('#mapBackdrop');
-  const openMapBtns = $$('[data-open-map]');
-  const closeMapBtn = $('#closeMapBtn');
-
-  function openMap() {
-    if (!mapBackdrop) return;
-    mapBackdrop.classList.add('is-open');
-    mapBackdrop.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    audio?.playFoldClick();
-  }
-
-  function closeMap() {
-    if (!mapBackdrop) return;
-    mapBackdrop.classList.remove('is-open');
-    mapBackdrop.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  openMapBtns.forEach((btn) => btn.addEventListener('click', openMap));
-  closeMapBtn?.addEventListener('click', closeMap);
-  mapBackdrop?.addEventListener('click', (e) => {
-    if (e.target === mapBackdrop) closeMap();
-  });
-
-  $$('[data-jump]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = document.querySelector(btn.dataset.jump);
-      closeMap();
-      if (target) {
-        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
-      }
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     3. Tearable Pop-Up Boarding Pass (Day 0 -> Day 1 Threshold)
-     ------------------------------------------------------------------------ */
-  const boardingCard = $('#boardingPassCard');
-  const tearTriggers = $$('[data-tear-pass]');
-  const tearHint = $('#boardingHint');
-
-  function tearBoardingPass() {
-    if (!boardingCard) return;
-    const alreadyTorn = boardingCard.classList.contains('is-torn');
-    if (alreadyTorn) {
-      const day1 = $('#sec-day1');
-      day1?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    boardingCard.classList.add('is-torn');
-    audio?.playPaperRip();
-    if (tearHint) tearHint.textContent = '已检票登机 · 06 FEB 2026 · 唯一完整晴天';
-    const cta = boardingCard.querySelector('.pass-tear-cta');
-    if (cta) cta.textContent = '已登机 · 进入 DAY 01 ↓';
-    setTimeout(() => {
-      audio?.playStampThud();
-    }, 240);
-  }
-
-  tearTriggers.forEach((el) => {
-    el.addEventListener('click', tearBoardingPass);
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        tearBoardingPass();
-      }
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     4. Translucent Vellum Lift-the-Flap (Narita T2 White Album 2)
-     ------------------------------------------------------------------------ */
-  const vellumStage = $('#naritaVellum');
-  const vellumToggle = $('#naritaVellumBtn');
-  const vellumFlap = $('#naritaVellumFlap');
-
-  function toggleVellum() {
-    if (!vellumStage) return;
-    const lifted = vellumStage.classList.toggle('is-lifted');
-    audio?.playVellumFlip();
-    if (vellumToggle) {
-      vellumToggle.textContent = lifted ? '合上硫酸纸 ↩' : '掀开硫酸纸 ↗';
-    }
-  }
-
-  vellumFlap?.addEventListener('click', toggleVellum);
-  vellumToggle?.addEventListener('click', toggleVellum);
-
-  /* ------------------------------------------------------------------------
-     5. Anitabi Pilgrimage Eki-Stamp Collector (localStorage persisted)
-     ------------------------------------------------------------------------ */
-  const STORAGE_STAMPS = 'jp2026_pilgrimage_stamps_v2';
-  let collected = {};
-  try {
-    collected = JSON.parse(localStorage.getItem(STORAGE_STAMPS) || '{}');
-  } catch (_) {
-    collected = {};
-  }
-
-  function syncStampUI() {
-    window.__v2Book.stamps = { ...collected };
-    $$('[data-stamp-id]').forEach((btn) => {
-      const id = btn.dataset.stampId;
-      const done = Boolean(collected[id]);
-      btn.classList.toggle('is-stamped', done);
-      btn.setAttribute('aria-pressed', String(done));
-      const hint = btn.querySelector('small');
-      if (hint && !btn.classList.contains('is-locked')) {
-        hint.textContent = done ? '2026.02.06 已盖' : '点击盖章';
-      }
-    });
-    const count = Object.values(collected).filter(Boolean).length;
-    const badge = $('#stampCountReadout');
-    if (badge) badge.textContent = `${count} / 2 枚（本章）`;
-  }
-
-  $$('[data-stamp-id]').forEach((btn) => {
-    if (btn.classList.contains('is-locked')) return;
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.stampId;
-      collected[id] = !collected[id];
-      try { localStorage.setItem(STORAGE_STAMPS, JSON.stringify(collected)); } catch (_) {}
-      if (collected[id]) audio?.playStampThud();
-      syncStampUI();
-    });
-  });
-  syncStampUI();
-
-  /* ------------------------------------------------------------------------
-     6. Pull-Tab Twilight Aperture (Roppongi 16:15 Sunset -> 18:00 Blue Hour)
-     ------------------------------------------------------------------------ */
-  const apertureStage = $('#twilightAperture');
-  const pullInput = $('#twilightSlider');
-  const clockReadout = $('#twilightClock');
-  const moodTag = $('#twilightMoodTag');
-
-  function setTwilightMix(ratio, userDriven = false) {
-    const t = clamp(ratio, 0, 1);
-    if (apertureStage) apertureStage.style.setProperty('--mix', t.toFixed(4));
-    if (pullInput && !userDriven) pullInput.value = String(Math.round(t * 100));
-
-    // Interpolate 16:45 (1005 min) -> 18:05 (1085 min)
-    const totalMins = Math.round(1005 + t * 80);
-    const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
-    const mm = String(totalMins % 60).padStart(2, '0');
-    if (clockReadout) clockReadout.textContent = `${hh}:${mm}`;
-    if (moodTag) {
-      moodTag.textContent = t < 0.35 ? '夕阳微霞 · GOLDEN HOUR'
-        : t < 0.72 ? '日落交界 · TWILIGHT'
-        : '蓝调入夜 · BLUE HOUR';
-    }
-    if (userDriven && !document.body.classList.contains('quiet-mode')) {
-      document.body.classList.toggle('mood-twilight', t > 0.52);
-      document.body.classList.toggle('mood-dusk', t <= 0.52);
-    }
-  }
-
-  if (pullInput) {
-    pullInput.addEventListener('input', () => {
-      setTwilightMix(Number(pullInput.value) / 100, true);
-    });
-  }
-
-  // Allow direct horizontal drag right on the photo stage too!
-  if (apertureStage) {
-    let dragging = false;
-    const updateFromPointer = (clientX) => {
-      const rect = apertureStage.getBoundingClientRect();
-      const ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
-      if (pullInput) pullInput.value = String(Math.round(ratio * 100));
-      setTwilightMix(ratio, true);
-    };
-    apertureStage.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      apertureStage.setPointerCapture?.(e.pointerId);
-      updateFromPointer(e.clientX);
-    });
-    apertureStage.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      updateFromPointer(e.clientX);
-    });
-    const endDrag = () => { dragging = false; };
-    apertureStage.addEventListener('pointerup', endDrag);
-    apertureStage.addEventListener('pointercancel', endDrag);
-  }
-  setTwilightMix(0.28, false);
-
-  /* ------------------------------------------------------------------------
-     7. Author-Faithful Micro-Easter Eggs:
-        - Pentax 67 shutter clunk
-        - McDonald's salad dressing splatter on receipt
-        - KOKO Hotel 07:00 bedtime alarm toggle
-     ------------------------------------------------------------------------ */
-  const pentaxBtn = $('#pentaxShutterBtn');
-  if (pentaxBtn) {
-    let shots = 0;
-    pentaxBtn.addEventListener('click', () => {
-      shots += 1;
-      audio?.playPentaxShutter();
-      pentaxBtn.textContent = `📷 哐哐！Pentax 67 快门 × ${shots}`;
-    });
-  }
-
-  const dressingBtn = $('#dressingBtn');
-  const dinerReceipt = $('#dinerReceipt');
-  if (dressingBtn && dinerReceipt) {
-    let splats = 0;
-    dressingBtn.addEventListener('click', () => {
-      splats += 1;
-      const spot = document.createElement('span');
-      spot.className = 'oil-spot';
-      const size = 28 + Math.random() * 44;
-      spot.style.width = `${size}px`;
-      spot.style.height = `${size * (0.8 + Math.random() * 0.4)}px`;
-      spot.style.left = `${12 + Math.random() * 72}%`;
-      spot.style.top = `${16 + Math.random() * 64}%`;
-      dinerReceipt.appendChild(spot);
-      audio?.playStampThud();
-      dressingBtn.textContent = splats === 1
-        ? '糟糕，溅了一身色拉油…（再挤一下）'
-        : `色拉油事故 × ${splats} · 还好日本给吸油纸`;
-    });
-  }
-
-  const alarmBtn = $('#alarmToggleBtn');
-  const alarmReadout = $('#alarmReadout');
-  if (alarmBtn && alarmReadout) {
-    let armed = false;
-    alarmBtn.addEventListener('click', () => {
-      armed = !armed;
-      alarmBtn.setAttribute('aria-pressed', String(armed));
-      if (armed) {
-        audio?.playAlarmChime();
-        alarmReadout.innerHTML = '07:00 <small>闹钟已定 · 实际上明早 06:30 第一个响</small>';
-        alarmBtn.textContent = '✓ 已定好 07:00 闹钟';
-      } else {
-        alarmReadout.innerHTML = '22:40 <small>泡完澡轻飘飘 · 还没定明早闹钟</small>';
-        alarmBtn.textContent = '定一下 07:00 闹钟先';
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     8. Scroll Choreography:
-        - Top reading ribbon
-        - Left Ink Route Spine active waypoint & altitude/weather meta
-        - The Boat-style dawn light, flight sway, Fuji depth
-        - Atmospheric Paper Mood (day -> dusk -> blue-hour indigo -> bedside lamp)
-     ------------------------------------------------------------------------ */
-  const ribbonBar = $('.reading-ribbon i');
-  const spineProgress = $('#spineProgress');
-  const spineStops = $$('.route-stop');
-  const spineMeta = $('#spineMeta');
-  const chapterPill = $('#chapterPill');
-  const sections = $$('[data-scene]');
-  const dawnStage = $('#dawnQuoteStage');
-  const flightInner = $('#flightWindowInner');
-  const fujiParallax = $('#fujiParallax');
-
-  const sceneMetaMap = {
-    prologue: { pill: '序幕 / DAY −1 ~ 0', loc: 'SHANGHAI', weather: '行前准备 · <10kg' },
-    departure: { pill: '01 / 浦东出发', loc: 'PVG → NRT', weather: '05:17 · 唯一晴天' },
-    narita: { pill: '02 / 成田 T2', loc: 'NARITA T2 4F', weather: '入境 · WA2 巡礼' },
-    roppongi: { pill: '03 / 六本木 250M', loc: 'ROPPONGI 250M', weather: '16:15 → 18:00 蓝调' },
-    tower: { pill: '04 / 东京塔 150M', loc: 'TOKYO TOWER', weather: '20:00 · 晴夜微寒' },
-    hotel: { pill: '05 / 浅草晚安', loc: 'ASAKUSA KOKO', weather: '22:00 · 泡澡入眠' }
-  };
 
   function applyMood(mood) {
     if (document.body.classList.contains('quiet-mode')) return;
-    document.body.classList.remove('mood-dusk', 'mood-twilight', 'mood-lamp');
-    if (mood === 'dusk') document.body.classList.add('mood-dusk');
-    else if (mood === 'twilight') document.body.classList.add('mood-twilight');
-    else if (mood === 'lamp') document.body.classList.add('mood-lamp');
+    document.body.classList.remove('mood-dusk', 'mood-twilight', 'mood-lamp', 'mood-cyber', 'mood-miku', 'mood-dawn');
+    if (mood && mood !== 'day') document.body.classList.add(`mood-${mood}`);
   }
 
-  let scrollTicking = false;
-  function onScroll() {
-    scrollTicking = false;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const ratio = clamp(scrollY / maxScroll, 0, 1);
-    if (ribbonBar) ribbonBar.style.transform = `scaleX(${ratio})`;
-    if (spineProgress) spineProgress.style.height = `${(ratio * 100).toFixed(1)}%`;
-
-    // Active section & mood detection using true document Y coordinates
-    const probeY = scrollY + innerHeight * 0.42;
-    let activeId = sections[0]?.dataset.scene || 'prologue';
-    let activeMood = sections[0]?.dataset.mood || 'day';
-
-    sections.forEach((sec) => {
-      const top = sec.getBoundingClientRect().top + scrollY;
-      if (probeY >= top) {
-        activeId = sec.dataset.scene;
-        activeMood = sec.dataset.mood || 'day';
-      }
-    });
-
-    applyMood(activeMood);
-
-    let activeIndex = 0;
-    spineStops.forEach((stop, idx) => {
-      if (stop.dataset.stop === activeId) activeIndex = idx;
-    });
-    spineStops.forEach((stop, idx) => {
-      stop.classList.toggle('is-active', idx === activeIndex);
-      stop.classList.toggle('is-passed', idx < activeIndex);
-    });
-
-    const meta = sceneMetaMap[activeId];
-    if (meta) {
-      if (chapterPill) chapterPill.innerHTML = `<b>${meta.loc}</b><span>${meta.pill}</span>`;
-      if (spineMeta) spineMeta.innerHTML = `<strong>${meta.loc}</strong>${meta.weather}`;
-    }
-
-    // Subtle The-Boat-inspired kinetic micro-choreography
-    if (!document.body.classList.contains('quiet-mode')) {
-      if (dawnStage) {
-        const r = dawnStage.getBoundingClientRect();
-        const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
-        dawnStage.style.setProperty('--dawn-p', p.toFixed(3));
-      }
-      if (flightInner) {
-        const r = flightInner.getBoundingClientRect();
-        const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
-        flightInner.style.setProperty('--flight-p', p.toFixed(3));
-      }
-      if (fujiParallax) {
-        const r = fujiParallax.getBoundingClientRect();
-        const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
-        fujiParallax.style.setProperty('--fuji-p', p.toFixed(3));
-      }
-    }
-  }
-
-  function scheduleScroll() {
-    if (!scrollTicking) {
-      scrollTicking = true;
-      requestAnimationFrame(onScroll);
-    }
-  }
-
-  addEventListener('scroll', scheduleScroll, { passive: true });
-  addEventListener('resize', scheduleScroll, { passive: true });
-  onScroll();
-
-  /* ------------------------------------------------------------------------
-     9. Intersection Reveal
-     ------------------------------------------------------------------------ */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal').forEach((el) => observer.observe(el));
-
-  /* ------------------------------------------------------------------------
-     10. Uncropped Gallery Lightbox (Keyboard & Clickable Navigation)
-     ------------------------------------------------------------------------ */
-  const lightbox = $('#lightbox');
-  const lbImg = $('#lightboxImg');
-  const lbCaption = $('#lightboxCaption');
-  const lbCounter = $('#lightboxCounter');
-  const lbClose = $('#lightboxClose');
-  const lbPrev = $('#lightboxPrev');
-  const lbNext = $('#lightboxNext');
-
-  const zoomableImgs = $$('[data-zoom]');
-  let currentIdx = 0;
-
-  function renderLightbox(idx) {
-    if (!zoomableImgs.length || !lbImg) return;
-    currentIdx = (idx + zoomableImgs.length) % zoomableImgs.length;
-    const target = zoomableImgs[currentIdx];
-    lbImg.src = target.currentSrc || target.src;
-    lbImg.alt = target.alt || '';
-    if (lbCaption) lbCaption.textContent = target.dataset.caption || target.alt || '';
-    if (lbCounter) lbCounter.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(zoomableImgs.length).padStart(2, '0')}`;
-  }
-
-  function openLightbox(idx) {
-    if (!lightbox) return;
-    renderLightbox(idx);
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    lbClose?.focus();
-  }
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    if (lbImg) lbImg.src = '';
-    document.body.style.overflow = '';
-  }
-
-  zoomableImgs.forEach((img, idx) => {
-    img.tabIndex = 0;
-    img.setAttribute('role', 'button');
-    img.addEventListener('click', () => openLightbox(idx));
-    img.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightbox(idx);
-      }
-    });
-  });
-
-  lbClose?.addEventListener('click', closeLightbox);
-  lbPrev?.addEventListener('click', () => renderLightbox(currentIdx - 1));
-  lbNext?.addEventListener('click', () => renderLightbox(currentIdx + 1));
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (lightbox && !lightbox.hidden) closeLightbox();
-      else if (mapBackdrop?.classList.contains('is-open')) closeMap();
-    } else if (lightbox && !lightbox.hidden) {
-      if (e.key === 'ArrowLeft') renderLightbox(currentIdx - 1);
-      if (e.key === 'ArrowRight') renderLightbox(currentIdx + 1);
-    }
-  });
-
-  /* ------------------------------------------------------------------------
-     11. v2.1 Atmosphere Engine, Climate Switcher, 3D Photo Sheen & Discovery
-     ------------------------------------------------------------------------ */
-  const atmosCanvas = $('#atmosphereCanvas');
-  const atmos = atmosCanvas && window.AtmosphereEngine ? new window.AtmosphereEngine(atmosCanvas) : null;
-  window.__v2Book.atmosphere = atmos;
-
-  // Discovery tracker (7 tactile mechanisms in this prototype chapter)
-  const discovered = new Set();
-  const discoveryCountEl = $('#discoveryCount');
-  function markDiscovered(id) {
-    discovered.add(id);
-    if (discoveryCountEl) discoveryCountEl.textContent = `${discovered.size}/7`;
-  }
-
-  // Hook existing interactions into discovery counter
-  boardingCard?.addEventListener('click', () => markDiscovered('boarding'));
-  vellumFlap?.addEventListener('click', () => markDiscovered('vellum'));
-  vellumToggle?.addEventListener('click', () => markDiscovered('vellum'));
-  $$('[data-stamp-id]').forEach((b) => {
-    if (!b.classList.contains('is-locked')) b.addEventListener('click', () => markDiscovered('stamp'));
-  });
-  pentaxBtn?.addEventListener('click', () => markDiscovered('pentax'));
-  pullInput?.addEventListener('input', () => markDiscovered('twilight'));
-  apertureStage?.addEventListener('pointerdown', () => markDiscovered('twilight'));
-  dressingBtn?.addEventListener('click', () => markDiscovered('dressing'));
-
-  // Mt. Fuji Telephoto Viewfinder Focus Lock
-  const fujiVF = $('#fujiViewfinder');
-  const fujiFocusBtn = $('#fujiFocusBtn');
-  if (fujiVF && fujiFocusBtn) {
-    fujiFocusBtn.addEventListener('click', () => {
-      const locked = fujiVF.classList.toggle('is-focused');
-      audio?.playPentaxShutter();
-      markDiscovered('fuji-af');
-      fujiFocusBtn.textContent = locked ? '✓ AF LOCKED · 80KM 富士山合焦' : '半按快门对焦富士山 ◎';
-    });
-  }
-
-  // Tokyo Tower 150m Glass Floor Vertigo Micro-Interaction
-  const glassCard = $('#glassFloorCard');
-  const glassBtn = $('#glassFloorBtn');
-  if (glassCard && glassBtn) {
-    glassBtn.addEventListener('click', () => {
-      const active = glassCard.classList.toggle('is-vertigo');
-      audio?.playStampThud();
-      markDiscovered('glass-floor');
-      glassBtn.textContent = active ? '脚软了… 离开玻璃地板 ↑' : '踩上去往下看 150m ↓';
-    });
-  }
-
-  // Climate Preview Switcher (Auto / Sunlight / Twilight Bokeh / 3-Depth Snow)
   const climateChips = $$('[data-climate]');
   climateChips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -536,66 +113,1038 @@
       const mode = chip.dataset.climate;
       if (mode === 'auto') {
         atmos?.setManualMode(null);
-        onScroll();
+        handleScroll();
       } else {
         atmos?.setManualMode(mode);
-        if (mode === 'twilight' || mode === 'snow') {
-          if (!document.body.classList.contains('quiet-mode') && mode === 'twilight') {
-            applyMood('twilight');
-          }
-        } else if (mode === 'sunlight') {
-          applyMood('day');
-        }
+        if (mode === 'twilight') applyMood('twilight');
+        else if (mode === 'sunlight') applyMood('day');
       }
       audio?.playFoldClick();
     });
   });
 
-  // Sync AtmosphereEngine with scroll section weather when in auto mode
-  const origOnScroll = onScroll;
-  window.addEventListener('scroll', () => {
-    if (!atmos || atmos.manualOverride) return;
-    const probeY = scrollY + innerHeight * 0.48;
-    let activeWeather = 'sunlight';
-    sections.forEach((sec) => {
-      const top = sec.getBoundingClientRect().top + scrollY;
-      if (probeY >= top && sec.dataset.weather) {
-        activeWeather = sec.dataset.weather;
-      }
-    });
-    // Check bottom snow teaser banner explicitly
-    const snowTeaser = $('#sec-snow-teaser');
-    if (snowTeaser) {
-      const r = snowTeaser.getBoundingClientRect();
-      if (r.top < innerHeight * 0.88) activeWeather = 'snow';
+  /* ------------------------------------------------------------------------
+     4-Panel 3D Accordion Map
+     ------------------------------------------------------------------------ */
+  const mapBackdrop = $('#mapBackdrop');
+  function openMap() {
+    if (!mapBackdrop) return;
+    mapBackdrop.classList.add('is-open');
+    mapBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    audio?.playFoldClick();
+  }
+  function closeMap() {
+    if (!mapBackdrop) return;
+    mapBackdrop.classList.remove('is-open');
+    mapBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  $$('[data-open-map]').forEach((b) => b.addEventListener('click', openMap));
+  $('#closeMapBtn')?.addEventListener('click', closeMap);
+  mapBackdrop?.addEventListener('click', (e) => { if (e.target === mapBackdrop) closeMap(); });
+
+  /* ------------------------------------------------------------------------
+     Uncropped Gallery Lightbox
+     ------------------------------------------------------------------------ */
+  const lightbox = $('#lightbox');
+  const lbImg = $('#lightboxImg');
+  const lbCaption = $('#lightboxCaption');
+  const lbCounter = $('#lightboxCounter');
+  let zoomableImgs = [];
+  let lbIdx = 0;
+
+  function renderLightbox(idx) {
+    if (!zoomableImgs.length || !lbImg) return;
+    lbIdx = (idx + zoomableImgs.length) % zoomableImgs.length;
+    const t = zoomableImgs[lbIdx];
+    lbImg.src = t.currentSrc || t.src;
+    lbImg.alt = t.alt || '';
+    if (lbCaption) lbCaption.textContent = t.dataset.caption || t.alt || '';
+    if (lbCounter) lbCounter.textContent = `${String(lbIdx + 1).padStart(2, '0')} / ${String(zoomableImgs.length).padStart(2, '0')}`;
+  }
+  function openLightbox(idx) {
+    renderLightbox(idx);
+    if (lightbox) lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#lightboxClose')?.focus();
+  }
+  function closeLightbox() {
+    if (lightbox) lightbox.hidden = true;
+    if (lbImg) lbImg.src = '';
+    document.body.style.overflow = '';
+  }
+  $('#lightboxClose')?.addEventListener('click', closeLightbox);
+  $('#lightboxPrev')?.addEventListener('click', () => renderLightbox(lbIdx - 1));
+  $('#lightboxNext')?.addEventListener('click', () => renderLightbox(lbIdx + 1));
+  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (lightbox && !lightbox.hidden) closeLightbox();
+      else if (mapBackdrop?.classList.contains('is-open')) closeMap();
+    } else if (lightbox && !lightbox.hidden) {
+      if (e.key === 'ArrowLeft') renderLightbox(lbIdx - 1);
+      if (e.key === 'ArrowRight') renderLightbox(lbIdx + 1);
     }
-    atmos.setAutoMode(activeWeather);
-  }, { passive: true });
-  void origOnScroll;
+  });
 
-  // 3D Tactile Specular Paper Sheen & Micro-Tilt on Photo Mounts (fine pointers only)
-  if (matchMedia('(pointer: fine)').matches) {
-    $$('.photo-mount').forEach((mount) => {
-      const sheen = document.createElement('span');
-      sheen.className = 'paper-sheen';
-      sheen.setAttribute('aria-hidden', 'true');
-      mount.appendChild(sheen);
+  /* ------------------------------------------------------------------------
+     HTML Template Builders for Sections, Galleries & 11 Bespoke Widgets
+     ------------------------------------------------------------------------ */
+  function escAttr(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
 
-      mount.addEventListener('pointermove', (e) => {
-        if (document.body.classList.contains('quiet-mode')) return;
-        const rect = mount.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width;
-        const ny = (e.clientY - rect.top) / rect.height;
-        const rx = (0.5 - ny) * 4.5;
-        const ry = (nx - 0.5) * 4.5;
-        mount.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
-        mount.style.setProperty('--sheen-x', nx.toFixed(3));
-      });
-      mount.addEventListener('pointerleave', () => {
-        mount.style.transform = '';
+  function renderPhotoPlate(p, extraClass = '') {
+    return `
+      <figure class="photo-plate reveal ${extraClass}">
+        <div class="photo-mount">
+          <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
+        </div>
+        <figcaption><span>${escAttr(p.caption || p.alt)}</span><code>${escAttr(p.code || 'PLATE')}</code></figcaption>
+      </figure>`;
+  }
+
+  function renderPhotoGroup(photos) {
+    if (!photos || !photos.length) return '';
+    if (photos.length === 1) return `<div style="margin:34px 0;">${renderPhotoPlate(photos[0])}</div>`;
+    if (photos.length === 2) return `<div class="photo-duo">${photos.map((p) => renderPhotoPlate(p)).join('')}</div>`;
+    if (photos.length === 3) return `<div class="photo-strip">${photos.map((p) => renderPhotoPlate(p)).join('')}</div>`;
+    // For 4+ photos, chunk cleanly into alternating duo / strip editorial rhythms
+    let html = '';
+    let i = 0;
+    while (i < photos.length) {
+      const rem = photos.length - i;
+      if (rem === 4 || rem === 2) {
+        html += `<div class="photo-duo">${photos.slice(i, i + 2).map((p) => renderPhotoPlate(p)).join('')}</div>`;
+        i += 2;
+      } else if (rem === 1) {
+        html += `<div style="margin:34px 0;">${renderPhotoPlate(photos[i])}</div>`;
+        i += 1;
+      } else {
+        html += `<div class="photo-strip">${photos.slice(i, i + 3).map((p) => renderPhotoPlate(p)).join('')}</div>`;
+        i += 3;
+      }
+    }
+    return html;
+  }
+
+  function renderBlocks(blocks) {
+    if (!blocks || !blocks.length) return '';
+    return blocks.map((b, idx) => {
+      if (b.type === 'note') {
+        return `<div class="editorial-note"><strong>NOTE · 旅途备忘</strong>${b.html}</div>`;
+      }
+      if (b.type === 'aside') {
+        return `<p class="aside-beat">${b.html}</p>`;
+      }
+      return `<p class="${idx === 0 ? 'drop-cap' : ''}">${b.html}</p>`;
+    }).join('');
+  }
+
+  function renderTicket(t) {
+    if (!t) return '';
+    return `
+      <div class="transit-ticket ${t.accent === 'vermilion' ? 'accent-vermilion' : ''}">
+        <div class="ticket-head"><span>${escAttr(t.head)}</span><span>${escAttr(t.sub)}</span></div>
+        <div class="ticket-main-line"><strong>${escAttr(t.route)}</strong><span>${escAttr(t.meta)}</span></div>
+        <div class="ticket-foot"><span>${escAttr(t.footL)}</span><span>${escAttr(t.footR)}</span></div>
+      </div>`;
+  }
+
+  function renderWidget(w) {
+    if (!w) return '';
+    switch (w.type) {
+      case 'boardingPass':
+        return `
+          <div class="boarding-stage reveal">
+            <p class="boarding-gutter-hint" data-pass-hint>点击右侧虚线撕口 · 撕票检票</p>
+            <article class="boarding-pass-card" data-boarding-card="${escAttr(w.id)}" data-next-ch="${escAttr(w.nextChapter || '')}">
+              <div class="pass-body">
+                <div class="pass-top"><span>BOARDING PASS / 登機証</span><span>${escAttr(w.date)}</span></div>
+                <div class="pass-route">
+                  <div class="pass-code"><strong>${escAttr(w.from)}</strong><small>${escAttr(w.fromSub)}</small></div>
+                  <div class="pass-plane-track"><span class="pass-plane-icon" aria-hidden="true">✈</span></div>
+                  <div class="pass-code" style="text-align:right;"><strong>${escAttr(w.to)}</strong><small>${escAttr(w.toSub)}</small></div>
+                </div>
+                <div class="pass-meta-row">${w.meta.map(([k, v]) => `<div>${escAttr(k)}<b>${escAttr(v)}</b></div>`).join('')}</div>
+                <div class="pass-boarded-stamp" aria-hidden="true">${escAttr(w.stampText)}</div>
+              </div>
+              <div class="pass-perforation" data-tear-trigger role="button" tabindex="0" aria-label="沿虚线撕票"></div>
+              <div class="pass-stub" data-tear-trigger role="button" tabindex="0" aria-label="撕下副券">
+                <div>
+                  <div class="pass-top" style="padding-bottom:8px;"><span>STUB / 副券</span><span>01A</span></div>
+                  <p style="margin:12px 0 8px;font-family:var(--mono);font-size:10px;color:#6d665c;line-height:1.6;">${w.stubLines.map(escAttr).join('<br>')}</p>
+                </div>
+                <div><div class="pass-barcode" aria-hidden="true"></div><div class="pass-tear-cta">沿虚线撕票登机 ✂</div></div>
+              </div>
+            </article>
+          </div>`;
+
+      case 'vellumStamp':
+        return `
+          <div class="vellum-stage reveal" data-vellum-stage="${escAttr(w.id)}">
+            <div class="vellum-base">
+              <img src="${escAttr(w.img)}" alt="${escAttr(w.alt)}" loading="lazy" data-zoom data-caption="${escAttr(w.alt)}">
+            </div>
+            <div class="vellum-flap" data-vellum-toggle role="button" tabindex="0" aria-label="掀起半透明硫酸纸护页">
+              <div class="vellum-flap-top"><span>VELLUM OVERLAY · 硫酸纸护页</span><span>${escAttr(w.coord)}</span></div>
+              <div class="vellum-flap-center"><h4>${escAttr(w.flapTitle)}</h4><p>${escAttr(w.flapText)}</p></div>
+              <span class="vellum-flap-corner">点击沿顶部掀起硫酸纸 ↗</span>
+            </div>
+          </div>
+          <div class="vellum-controls">
+            <span>硫酸纸护页机关 · 沿顶部折痕轻轻掀起</span>
+            <button type="button" class="vellum-toggle-btn" data-vellum-btn="${escAttr(w.id)}">掀开硫酸纸 ↗</button>
+          </div>
+          <div class="stamp-station reveal">
+            <div class="stamp-station-info">
+              <p>PILGRIMAGE STAMP / 圣地巡礼 · ANITABI</p>
+              <h4>${escAttr(w.flapTitle)}</h4>
+              <small>点击右侧虚线圆印「咚」一下盖下朱红印章，同步收入全书集章册。</small>
+              ${w.anitabi ? `<div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ 打开 Anitabi 精准坐标</a></div>` : ''}
+            </div>
+            <div class="eki-stamp-pad">
+              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
+                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
+              </button>
+              ${w.lockedLabel ? `<button type="button" class="eki-stamp-btn is-locked" disabled><span>${escAttr(w.lockedLabel).replace(/\n/g, '<br>')}<small>NEXT TRIP</small></span></button>` : ''}
+            </div>
+          </div>`;
+
+      case 'singleStamp':
+        return `
+          <div class="stamp-station reveal">
+            <div class="stamp-station-info">
+              <p>PILGRIMAGE STAMP / 圣地巡礼 · ANITABI</p>
+              <h4>${escAttr(w.title)}</h4>
+              <small>${escAttr(w.desc)}</small>
+              <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 圣地坐标</a></div>
+            </div>
+            <div class="eki-stamp-pad">
+              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
+                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
+              </button>
+            </div>
+          </div>`;
+
+      case 'twilightBundle':
+        return `
+          <div class="twilight-aperture-wrap reveal" data-scene="d1-roppongi" data-mood="twilight" data-weather="twilight">
+            <div class="aperture-header">
+              <div><p data-ap-mood>夕阳微霞 · GOLDEN HOUR</p><h3>${escAttr(w.title)}</h3></div>
+              <div class="aperture-clock" data-ap-clock>17:07</div>
+            </div>
+            <div class="aperture-stage" data-ap-stage style="--mix: 0.28;">
+              <img class="aperture-base" src="${escAttr(w.dayImg)}" alt="夕阳下的东京" loading="lazy">
+              <div class="aperture-overlay"><img src="${escAttr(w.nightImg)}" alt="蓝调时刻的东京" loading="lazy"></div>
+              <div class="aperture-divider" aria-hidden="true"></div>
+              <span class="aperture-badge left">${escAttr(w.labelLeft)}</span>
+              <span class="aperture-badge right">${escAttr(w.labelRight)}</span>
+            </div>
+            <div class="pull-tab-rail">
+              <span>16:45 夕阳</span>
+              <input type="range" class="pull-tab-input" data-ap-slider min="0" max="100" value="28" aria-label="拉动纸条切换夕阳与蓝调">
+              <span>18:05 蓝调</span>
+            </div>
+          </div>
+
+          <div class="fuji-spread reveal" data-scene="d1-roppongi" data-mood="twilight" data-weather="twilight">
+            <figure class="photo-plate viewfinder-plate" id="fujiViewfinder">
+              <div class="photo-mount">
+                <img src="${escAttr(w.fujiImg)}" alt="孤高的富士山" loading="lazy" data-zoom data-caption="孤高的富士山 · 从六本木遥望 80 公里外">
+                <div class="viewfinder-hud vf-corners" aria-hidden="true">
+                  <div class="vf-row"><span>REC · TELEPHOTO</span><span class="vf-af-badge">AF-S · ∞ 80KM</span></div>
+                  <div class="vf-reticle"></div>
+                  <div class="vf-row"><span>200mm · f/4.0 · ISO 800</span><span>MT. FUJI 3,776M</span></div>
+                </div>
+              </div>
+              <figcaption>
+                <span>孤高的富士山 · 80 公里外</span>
+                <button type="button" class="vf-focus-btn" id="fujiFocusBtn">半按快门对焦富士山 ◎</button>
+              </figcaption>
+            </figure>
+
+            <div>
+              <div class="sidenote" style="margin-bottom:20px;">
+                <p class="sidenote-label">GEAR SPOTTING / 器材观察彩蛋</p>
+                <h4>Pentax 67 沉闷的“哐哐”快门</h4>
+                <button type="button" class="shutter-pill" id="pentaxShutterBtn">📷 听一声 Pentax 67 快门</button>
+              </div>
+              <div class="diner-receipt" id="dinerReceipt">
+                <h4><span>McDONALD’S ROPPONGI</span><span>17:00+</span></h4>
+                <ul>
+                  <li><span>倍えびフィレオ（双层虾堡）</span><span>¥500+</span></li>
+                  <li><span>サイドサラダ（替换薯条）</span><span>事故源</span></li>
+                  <li><span>总价</span><span>&lt; ¥1,000</span></li>
+                </ul>
+                <div class="receipt-verdict"><span>总体评价</span><strong>顶 级</strong></div>
+                <button type="button" class="dressing-btn" id="dressingBtn">挤压一次令人迷惑的色拉酱包</button>
+              </div>
+            </div>
+          </div>`;
+
+      case 'towerStamp':
+        return `
+          <div class="elevation-card reveal" style="margin-top:26px;">
+            <p class="sidenote-label">HEIGHT COMPARISON / 为什么不上 250m Top Deck？</p>
+            <p style="margin:0;font-size:13px;color:var(--page-muted);">在东京塔里看不到东京塔，况且“我也不肘击琴酒”。</p>
+            <div class="elevation-bars">
+              <div class="elev-col"><span>150m</span><div class="elev-bar is-visited" style="height:60%;"></div><small>Main Deck · 已登</small></div>
+              <div class="elev-col"><span>250m</span><div class="elev-bar is-skipped" style="height:100%;"></div><small>Top Deck · 跳过</small></div>
+              <div class="elev-col"><span>250m</span><div class="elev-bar is-visited" style="height:100%;"></div><small>六本木 TCV · 含塔</small></div>
+            </div>
+          </div>
+          <div class="stamp-station reveal">
+            <div class="stamp-station-info">
+              <p>PILGRIMAGE STAMP / 东京塔</p>
+              <h4>《漆黑的追踪者》&amp;《幽灵线：东京》</h4>
+              <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 东京塔坐标</a></div>
+            </div>
+            <div class="eki-stamp-pad">
+              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
+                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
+              </button>
+            </div>
+          </div>`;
+
+      case 'bedsideAlarm':
+        return `
+          <div class="bedside-card reveal">
+            <div class="bedside-clock" id="alarmReadout">22:40<small>泡完澡轻飘飘 · 还没定明早闹钟</small></div>
+            <button type="button" class="editorial-link" id="alarmToggleBtn" aria-pressed="false">定一下 07:00 闹钟先</button>
+          </div>
+          <p class="goodnight-signoff reveal">(～﹃～)~zZ</p>`;
+
+      case 'omikuji':
+        return `
+          <div class="omikuji-card reveal">
+            <p class="sidenote-label">SENSO-JI OMIKUJI · 100 円摇签筒</p>
+            <div class="omikuji-slip" id="omikujiSlip">
+              <div>
+                <h4 style="margin:0 0 6px;font-size:17px;" id="omikujiTitle">浅草寺御神签 · 第七十三番</h4>
+                <p style="margin:0;font-size:13px;color:#554e44;line-height:1.7;" id="omikujiDesc">同伴投 100 円抽中的原装运势：末吉。如果抽到“凶”，就可以把厄运留在浅草寺体验完整流程了。</p>
+              </div>
+              <div class="omikuji-rank" id="omikujiRank">末吉</div>
+            </div>
+            <button type="button" class="editorial-link" id="omikujiBtn" style="border-color:#191816;color:#191816;">投 100 円再摇一签 🎲</button>
+          </div>`;
+
+      case 'nixieMeter':
+        return `
+          <div class="nixie-stage reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;color:#d6a97a;">
+              <span>DIVERGENCE METER · 世界线变动率探测仪</span>
+              <span id="nixieLineLabel">β WORLDLINE · 秋叶原之夜</span>
+            </div>
+            <div class="nixie-tubes" id="nixieTubes" aria-live="polite">
+              <span class="nixie-digit">1</span><span class="nixie-digit is-dot">.</span>
+              <span class="nixie-digit">1</span><span class="nixie-digit">3</span>
+              <span class="nixie-digit">0</span><span class="nixie-digit">4</span>
+              <span class="nixie-digit">2</span><span class="nixie-digit">6</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <button type="button" class="editorial-link nixie-switch-btn" id="nixieSwitchBtn">发动 Reading Steiner · 切换 α / β 世界线 ⚡</button>
+              <a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer" style="font-family:var(--mono);font-size:11px;color:#8ad4e0;">↗ Anitabi 广播会馆坐标</a>
+            </div>
+          </div>
+          <div class="stamp-station reveal">
+            <div class="stamp-station-info">
+              <p>PILGRIMAGE STAMP / 秋葉原</p>
+              <h4>ラジオ会館 · 《命运石之门》</h4>
+              <small>时空机器砸落楼顶、改变世界的地方。</small>
+            </div>
+            <div class="eki-stamp-pad">
+              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
+                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
+              </button>
+            </div>
+          </div>`;
+
+      case 'starFortress':
+        return `
+          <div class="star-overlay-wrap reveal" id="starOverlayWrap" style="margin:28px 0;">
+            <figure class="photo-plate">
+              <div class="photo-mount">
+                <img src="${escAttr(w.img)}" alt="五棱郭俯瞰相机原片" loading="lazy" data-zoom data-caption="五棱郭塔俯瞰纯白星形要塞 · 相机原片">
+                <svg class="star-blueprint-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                  <polygon points="100,14 123,72 186,74 136,112 154,174 100,138 46,174 64,112 14,74 77,72" stroke="#c83e2b" stroke-width="1.6" stroke-dasharray="5 3"/>
+                  <circle cx="100" cy="100" r="88" stroke="rgba(200,62,43,0.45)" stroke-width="0.9" stroke-dasharray="2 4"/>
+                </svg>
+              </div>
+              <figcaption>
+                <span>五棱郭俯瞰 · 相机原片</span>
+                <button type="button" class="vf-focus-btn" id="starToggleBtn">叠加五棱星几何测绘线 ★</button>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="stamp-station reveal">
+            <div class="stamp-station-info">
+              <p>PILGRIMAGE STAMP / 函馆五棱郭</p>
+              <h4>《名侦探柯南：百万美元的五棱星》</h4>
+              <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 五棱郭坐标</a></div>
+            </div>
+            <div class="eki-stamp-pad">
+              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
+                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
+              </button>
+            </div>
+          </div>`;
+
+      case 'hakodateAperture':
+        return `
+          <div class="twilight-aperture-wrap reveal" data-scene="d5-mt" data-mood="twilight" data-weather="twilight">
+            <div class="aperture-header">
+              <div><p>MILLION DOLLAR VIEW · 函馆山暗房拉条</p><h3>拨开人山人海，点亮百万美元夜景</h3></div>
+              <div class="aperture-clock" data-ap-clock>17:45</div>
+            </div>
+            <div class="aperture-stage" data-ap-stage style="--mix: 0.35;">
+              <img class="aperture-base" src="${escAttr(w.crowdImg)}" alt="等待函馆山夜景的人潮" loading="lazy">
+              <div class="aperture-overlay"><img src="${escAttr(w.nightImg)}" alt="函馆山百万美元夜景相机原片" loading="lazy"></div>
+              <div class="aperture-divider" aria-hidden="true"></div>
+              <span class="aperture-badge left">百万美元夜景真片</span>
+              <span class="aperture-badge right">人人人人 · 观景人潮</span>
+            </div>
+            <div class="pull-tab-rail">
+              <span>人潮之中</span>
+              <input type="range" class="pull-tab-input" data-ap-slider min="0" max="100" value="35" aria-label="拨开人潮查看函馆山百万美元夜景">
+              <span>百万夜景</span>
+            </div>
+          </div>
+          <div class="stamp-station reveal">
+            <div class="stamp-station-info">
+              <p>PILGRIMAGE STAMP / 函馆山</p>
+              <h4>世界三大夜景 · 一期一会</h4>
+              <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 函馆山坐标</a></div>
+            </div>
+            <div class="eki-stamp-pad">
+              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
+                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
+              </button>
+            </div>
+          </div>`;
+
+      case 'mikuGacha':
+        return `
+          <div class="miku-gacha reveal" id="mikuGacha">
+            <p class="sidenote-label" style="color:#1b7e78;">NEW CHITOSE 4F · 诚实的雪未来盲盒机</p>
+            <div class="miku-gacha-window">
+              <img id="mikuGachaImg" src="${escAttr(w.images[0] || '')}" alt="雪未来盲盒当前结果">
+            </div>
+            <p id="mikuGachaResult" style="margin:8px 0 12px;font-family:var(--mono);font-size:12px;">本次结果：没有开出雪未来，望周知。</p>
+            <button type="button" class="editorial-link miku-roll-btn" id="mikuGachaBtn">再抽一发盲盒 / BLIND BOX ❄</button>
+          </div>
+          <div class="stamp-station reveal">
+            <div class="stamp-station-info">
+              <p>PILGRIMAGE STAMP / 新千歳空港 4F</p>
+              <h4>雪ミク スカイタウン</h4>
+              <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 新千岁坐标</a></div>
+            </div>
+            <div class="eki-stamp-pad">
+              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
+                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
+              </button>
+            </div>
+          </div>`;
+
+      case 'colophonAtlas':
+        return `
+          <div class="colophon-grid reveal">
+            <div class="colophon-stat"><strong>31,000+</strong><span>完整原稿汉字</span></div>
+            <div class="colophon-stat"><strong>136</strong><span>托管图床原片</span></div>
+            <div class="colophon-stat"><strong id="atlasStampCount">0 / 10</strong><span>已盖巡礼朱印</span></div>
+            <div class="colophon-stat"><strong>¥0</strong><span>纯静态零费用托管</span></div>
+          </div>
+          <div class="stamp-atlas-grid reveal">
+            ${STAMP_CATALOG.map((s) => `
+              <div class="stamp-atlas-card">
+                <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(s.id)}" aria-pressed="false">
+                  <span>${escAttr(s.label)}<small>点击盖章</small></span>
+                </button>
+                <p><strong>${escAttr(s.work)}</strong><br><a href="${escAttr(s.anitabi)}" target="_blank" rel="noopener noreferrer">Anitabi ↗</a></p>
+              </div>`).join('')}
+            <div class="stamp-atlas-card">
+              <button type="button" class="eki-stamp-btn is-locked" disabled><span>成田 T1<br>下次补完<small>NEXT TRIP</small></span></button>
+              <p><strong>白色相簿2 展望台</strong><br>入境延误留下的约定</p>
+            </div>
+            <div class="stamp-atlas-card">
+              <button type="button" class="eki-stamp-btn is-locked" disabled><span>池袋<br>下次补完<small>NEXT TRIP</small></span></button>
+              <p><strong>MyGO!!!!! 圣地</strong><br>下一次东京必去</p>
+            </div>
+          </div>`;
+
+      default:
+        return '';
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Render Any Chapter Seamlessly into #chapterStage (Continuous BGM!)
+     ------------------------------------------------------------------------ */
+  const stageEl = $('#chapterStage');
+  const spineEl = $('#routeSpine');
+  const chapterRibbon = $('#chapterRibbon');
+  let activeSections = [];
+  let activeSpineStops = [];
+  let revealObserver = null;
+
+  function buildTopRibbon() {
+    if (!chapterRibbon) return;
+    chapterRibbon.innerHTML = CHAPTERS.map((ch) => `
+      <button type="button" class="chapter-tab" data-ch-btn="${escAttr(ch.id)}">
+        <b>${escAttr(ch.tabNum)}</b><span>${escAttr(ch.shortTitle)}</span>
+      </button>`).join('');
+    $$('[data-ch-btn]', chapterRibbon).forEach((btn) => {
+      btn.addEventListener('click', () => loadChapter(btn.dataset.chBtn, true));
+    });
+  }
+
+  function buildAccordionBookIndex() {
+    const list = $('#mapChapterList');
+    if (!list) return;
+    list.innerHTML = CHAPTERS.map((ch) => `
+      <li><button type="button" data-map-ch="${escAttr(ch.id)}">
+        <span><b>${escAttr(ch.tabNum)}</b> · ${escAttr(ch.shortTitle)}</span>
+        <small>${escAttr(ch.seal[1])}</small>
+      </button></li>`).join('');
+    $$('[data-map-ch]', list).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        closeMap();
+        loadChapter(btn.dataset.mapCh, true);
       });
     });
   }
 
+  function renderChapter(chIdx) {
+    const ch = CHAPTERS[chIdx];
+    if (!ch || !stageEl) return;
+    window.__v2Book.chapterId = ch.id;
+
+    // Highlight chapter tab
+    $$('[data-ch-btn]').forEach((b) => b.classList.toggle('is-active', b.dataset.chBtn === ch.id));
+    $('.chapter-tab.is-active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+    // Build Left Ink Route Spine for this chapter
+    if (spineEl) {
+      spineEl.innerHTML = `
+        <div class="route-spine-track" aria-hidden="true"></div>
+        <div class="route-spine-progress" id="spineProgress" aria-hidden="true"></div>
+        <a class="route-stop is-active" href="#ch-cover" data-stop="cover">
+          <span>${escAttr(ch.tabNum)} · 扉页<small>${escAttr(ch.shortTitle)}</small></span>
+        </a>
+        ${ch.sections.map((s) => `
+          <a class="route-stop" href="#${escAttr(s.id)}" data-stop="${escAttr(s.id)}">
+            <span>${escAttr(s.stopLabel)}<small>${escAttr(s.stopSub)}</small></span>
+          </a>`).join('')}
+        <div class="route-spine-meta" id="spineMeta">
+          <strong>${escAttr(ch.shortTitle)}</strong>
+          ${escAttr(ch.seal[1])}
+        </div>`;
+    }
+
+    // Populate Fold 03 of Accordion Map with current chapter's stops
+    const stopList = $('#mapCurrentStops');
+    if (stopList) {
+      stopList.innerHTML = ch.sections.map((s) => `
+        <li><button type="button" data-jump="#${escAttr(s.id)}">
+          <span>${escAttr(s.stopLabel)}</span><small>${escAttr(s.stopSub)}</small>
+        </button></li>`).join('');
+      $$('[data-jump]', stopList).forEach((b) => {
+        b.addEventListener('click', () => {
+          const target = document.querySelector(b.dataset.jump);
+          closeMap();
+          if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 160);
+        });
+      });
+    }
+
+    const prevCh = CHAPTERS[chIdx - 1];
+    const nextCh = CHAPTERS[chIdx + 1];
+
+    // Assemble chapter HTML
+    const coverHtml = `
+      <section class="spread cover-spread" id="ch-cover" data-scene="cover" data-mood="${escAttr(ch.mood)}" data-weather="${escAttr(ch.weather)}">
+        <div class="cover-kanji-ghost" aria-hidden="true">${escAttr(ch.kanji)}</div>
+        <svg class="ink-watermark" style="left:-36px;bottom:8px;width:420px;" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+          <path d="M18 195 Q95 140 150 112 Q188 92 215 118 Q265 162 342 195" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M275 195 L292 52 L298 52 L315 195 M281 142 H309 M286 105 H304 M295 28 V52" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="96" cy="54" r="24" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4"/>
+        </svg>
+
+        <div class="cover-copy">
+          <p class="cover-kicker">${escAttr(ch.eyebrow)}</p>
+          <div class="cover-title-wrap">
+            <div class="cover-vertical-jp" aria-hidden="true">${escAttr(ch.verticalJp)}</div>
+            <h1 class="cover-title">
+              ${escAttr(ch.shortTitle)}
+              <em>${escAttr(ch.subtitle)}</em>
+            </h1>
+          </div>
+          <p class="cover-lead">${escAttr(ch.title)}</p>
+          <div style="margin-bottom:24px;">
+            <div class="postage-stamp">
+              <div class="postage-stamp-art" aria-hidden="true">${escAttr(ch.stamp.char)}</div>
+              <div class="postage-stamp-copy">
+                <b>${escAttr(ch.stamp.head)}</b>
+                ${escAttr(ch.stamp.line1)}<br>${escAttr(ch.stamp.line2)}
+              </div>
+            </div>
+          </div>
+          <div class="cover-colophon-row">
+            ${ch.telemetry.map(([k, v]) => `<span>${escAttr(k)} <b>${escAttr(v)}</b></span>`).join('')}
+          </div>
+          <div class="cover-cta-row">
+            <a class="editorial-link" href="#${escAttr(ch.sections[0]?.id || 'ch-cover')}">开始阅读本章 →</a>
+            <button type="button" class="editorial-link ghost" data-open-map>四折行程地图</button>
+            <a class="editorial-link ghost" href="contact-sheet.html">136 张印相表 ↗</a>
+          </div>
+        </div>
+
+        <figure class="cover-plate">
+          <div class="cover-plate-frame">
+            <img src="${escAttr(ch.coverPhoto)}" alt="${escAttr(ch.shortTitle)}" data-zoom data-caption="${escAttr(ch.coverCaption)}" fetchpriority="high">
+          </div>
+          <div class="hanko-seal" aria-hidden="true"><span>${escAttr(ch.seal[0])}<small>${escAttr(ch.seal[1])}</small></span></div>
+          <figcaption><span><b>${escAttr(ch.coverCaption)}</b></span><span>CLICK TO ZOOM</span></figcaption>
+        </figure>
+      </section>`;
+
+    const sectionsHtml = ch.sections.map((s) => {
+      const hasSidebar = Boolean(s.sidenote || s.ticket || s.scribble);
+      const videosHtml = (s.videos || []).map((vUrl) => `
+        <figure class="video-plate reveal">
+          <div class="video-plate-frame">
+            <iframe src="${escAttr(vUrl)}" allowfullscreen loading="lazy" scrolling="no" title="旅途实拍视频"></iframe>
+          </div>
+          <figcaption><span>旅途实拍影像 · BILIBILI ARCHIVE</span><span>16:9</span></figcaption>
+        </figure>`).join('');
+
+      return `
+        <section class="spread" id="${escAttr(s.id)}" data-scene="${escAttr(s.id)}" data-mood="${escAttr(s.mood || ch.mood)}" data-weather="${escAttr(s.weather || ch.weather)}">
+          <header class="chapter-header reveal">
+            <p class="chapter-eyebrow">${escAttr(s.eyebrow)}</p>
+            <h2>${escAttr(s.title)}</h2>
+            <p class="chapter-sub">${escAttr(s.sub)}</p>
+          </header>
+
+          ${hasSidebar ? `
+            <div class="editorial-grid">
+              <div class="grid-prose prose reveal">${renderBlocks(s.blocks)}</div>
+              <aside class="grid-side reveal">
+                ${s.ticket ? renderTicket(s.ticket) : ''}
+                ${s.sidenote ? `<div class="sidenote" style="margin-top:${s.ticket ? '20px' : '0'};"><p class="sidenote-label">${escAttr(s.sidenote.label)}</p><h4>${escAttr(s.sidenote.title)}</h4><p>${escAttr(s.sidenote.text)}</p></div>` : ''}
+                ${s.scribble ? `<div class="margin-scribble">${escAttr(s.scribble)}</div>` : ''}
+              </aside>
+            </div>` : `
+            <div class="prose reveal" style="max-width:680px;">${renderBlocks(s.blocks)}</div>`}
+
+          ${s.quote ? `
+            <div class="dawn-quote-stage reveal" id="dawnQuoteStage">
+              <div class="dawn-sun-arc" aria-hidden="true"></div>
+              <blockquote>${escAttr(s.quote.text)}</blockquote>
+              <cite>${escAttr(s.quote.cite)}</cite>
+            </div>` : ''}
+
+          ${renderWidget(s.widget)}
+          ${videosHtml}
+          ${renderPhotoGroup(s.photos)}
+        </section>`;
+    }).join('');
+
+    const pagerHtml = `
+      <nav class="chapter-pager reveal" aria-label="章节翻页">
+        ${prevCh ? `<button type="button" class="editorial-link ghost" data-flip-ch="${escAttr(prevCh.id)}">← 上一章：${escAttr(prevCh.tabNum)} · ${escAttr(prevCh.shortTitle)}</button>` : `<a class="editorial-link ghost" href="contact-sheet.html">查看 136 张图床印相表 ↗</a>`}
+        ${nextCh ? `<button type="button" class="editorial-link chapter-pager-next" data-flip-ch="${escAttr(nextCh.id)}">翻至下一章：${escAttr(nextCh.tabNum)} · ${escAttr(nextCh.shortTitle)} →</button>` : `<button type="button" class="editorial-link chapter-pager-next" data-flip-ch="prologue">合卷重读：回到序幕 ↺</button>`}
+      </nav>`;
+
+    stageEl.classList.remove('chapter-stage');
+    void stageEl.offsetWidth;
+    stageEl.innerHTML = coverHtml + sectionsHtml + pagerHtml;
+    stageEl.classList.add('chapter-stage');
+
+    bindDynamicInteractions(ch);
+  }
+
+  function bindDynamicInteractions(ch) {
+    // Re-bind open-map & chapter flip buttons
+    $$('[data-open-map]', stageEl).forEach((b) => b.addEventListener('click', openMap));
+    $$('[data-flip-ch]', stageEl).forEach((b) => {
+      b.addEventListener('click', () => loadChapter(b.dataset.flipCh, true));
+    });
+
+    // Re-bind Lightbox images & 3D specular sheen
+    zoomableImgs = $$('[data-zoom]', stageEl);
+    zoomableImgs.forEach((img, idx) => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.addEventListener('click', () => openLightbox(idx));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(idx); }
+      });
+    });
+
+    if (matchMedia('(pointer: fine)').matches) {
+      $$('.photo-mount', stageEl).forEach((mount) => {
+        const sheen = document.createElement('span');
+        sheen.className = 'paper-sheen';
+        sheen.setAttribute('aria-hidden', 'true');
+        mount.appendChild(sheen);
+        mount.addEventListener('pointermove', (e) => {
+          if (document.body.classList.contains('quiet-mode')) return;
+          const r = mount.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width;
+          const ny = (e.clientY - r.top) / r.height;
+          mount.style.transform = `perspective(950px) rotateX(${((0.5 - ny) * 4.2).toFixed(2)}deg) rotateY(${((nx - 0.5) * 4.2).toFixed(2)}deg) translateY(-3px)`;
+          mount.style.setProperty('--sheen-x', nx.toFixed(3));
+        });
+        mount.addEventListener('pointerleave', () => { mount.style.transform = ''; });
+      });
+    }
+
+    // 1. Boarding passes
+    $$('[data-boarding-card]', stageEl).forEach((card) => {
+      const nextCh = card.dataset.nextCh;
+      const hint = card.parentElement.querySelector('[data-pass-hint]');
+      const tear = () => {
+        if (card.classList.contains('is-torn')) {
+          if (nextCh) loadChapter(nextCh, true);
+          return;
+        }
+        card.classList.add('is-torn');
+        audio?.playPaperRip();
+        markDiscovered(card.dataset.boardingCard);
+        if (hint) hint.textContent = nextCh ? '已检票撕票 · 再点一次登机进入下一章 ↓' : '已检票撕票 · 保持松弛候机中';
+        const cta = card.querySelector('.pass-tear-cta');
+        if (cta && nextCh) cta.textContent = '已登机 · 进入 DAY 01 →';
+        setTimeout(() => audio?.playStampThud(), 220);
+      };
+      $$('[data-tear-trigger]', card).forEach((el) => el.addEventListener('click', tear));
+    });
+
+    // 2. Vellum guard sheets
+    $$('[data-vellum-stage]', stageEl).forEach((vs) => {
+      const id = vs.dataset.vellumStage;
+      const btn = $(`[data-vellum-btn="${id}"]`, stageEl);
+      const toggle = () => {
+        const lifted = vs.classList.toggle('is-lifted');
+        audio?.playVellumFlip();
+        markDiscovered(`vellum-${id}`);
+        if (btn) btn.textContent = lifted ? '合上硫酸纸 ↩' : '掀开硫酸纸 ↗';
+      };
+      $('[data-vellum-toggle]', vs)?.addEventListener('click', toggle);
+      btn?.addEventListener('click', toggle);
+    });
+
+    // 3. Stamps (in current chapter & Day X Atlas)
+    $$('[data-stamp-id]', stageEl).forEach((btn) => {
+      if (btn.classList.contains('is-locked')) return;
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.stampId;
+        collected[id] = !collected[id];
+        if (collected[id]) {
+          audio?.playStampThud();
+          markDiscovered(`stamp-${id}`);
+        }
+        syncAllStampUI();
+      });
+    });
+    syncAllStampUI();
+
+    // 4. Pull-Tab Apertures (Day 1 Roppongi & Day 5 Hakodate Mountain)
+    $$('[data-ap-stage]', stageEl).forEach((stage) => {
+      const wrap = stage.closest('.twilight-aperture-wrap');
+      const slider = wrap?.querySelector('[data-ap-slider]');
+      const clock = wrap?.querySelector('[data-ap-clock]');
+      const moodTag = wrap?.querySelector('[data-ap-mood]');
+      const setMix = (ratio, user = false) => {
+        const t = clamp(ratio, 0, 1);
+        stage.style.setProperty('--mix', t.toFixed(4));
+        if (slider && !user) slider.value = String(Math.round(t * 100));
+        if (clock) {
+          const mins = Math.round(1005 + t * 80);
+          clock.textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+        }
+        if (moodTag) {
+          moodTag.textContent = t < 0.35 ? '夕阳微霞 · GOLDEN HOUR' : t < 0.72 ? '日落交界 · TWILIGHT' : '蓝调入夜 · BLUE HOUR';
+        }
+        if (user) {
+          markDiscovered(`aperture-${ch.id}`);
+          applyMood(t > 0.45 ? 'twilight' : 'dusk');
+        }
+      };
+      slider?.addEventListener('input', () => setMix(Number(slider.value) / 100, true));
+      let drag = false;
+      const move = (cx) => {
+        const r = stage.getBoundingClientRect();
+        const ratio = clamp((cx - r.left) / r.width, 0, 1);
+        if (slider) slider.value = String(Math.round(ratio * 100));
+        setMix(ratio, true);
+      };
+      stage.addEventListener('pointerdown', (e) => { drag = true; stage.setPointerCapture?.(e.pointerId); move(e.clientX); });
+      stage.addEventListener('pointermove', (e) => { if (drag) move(e.clientX); });
+      stage.addEventListener('pointerup', () => { drag = false; });
+      stage.addEventListener('pointercancel', () => { drag = false; });
+    });
+
+    // 5. Mt. Fuji Viewfinder, Pentax 67, McDonald's Dressing, Bedside Alarm
+    const fujiBtn = $('#fujiFocusBtn', stageEl);
+    fujiBtn?.addEventListener('click', () => {
+      const locked = $('#fujiViewfinder', stageEl)?.classList.toggle('is-focused');
+      audio?.playPentaxShutter();
+      markDiscovered('fuji-af');
+      fujiBtn.textContent = locked ? '✓ AF LOCKED · 80KM 富士山合焦' : '半按快门对焦富士山 ◎';
+    });
+
+    const pentaxBtn = $('#pentaxShutterBtn', stageEl);
+    if (pentaxBtn) {
+      let shots = 0;
+      pentaxBtn.addEventListener('click', () => {
+        shots += 1;
+        audio?.playPentaxShutter();
+        markDiscovered('pentax');
+        pentaxBtn.textContent = `📷 哐哐！Pentax 67 快门 × ${shots}`;
+      });
+    }
+
+    const dressingBtn = $('#dressingBtn', stageEl);
+    const dinerReceipt = $('#dinerReceipt', stageEl);
+    if (dressingBtn && dinerReceipt) {
+      let n = 0;
+      dressingBtn.addEventListener('click', () => {
+        n += 1;
+        const s = document.createElement('span');
+        s.className = 'oil-spot';
+        const sz = 28 + Math.random() * 44;
+        s.style.width = `${sz}px`;
+        s.style.height = `${sz * 0.9}px`;
+        s.style.left = `${12 + Math.random() * 72}%`;
+        s.style.top = `${16 + Math.random() * 64}%`;
+        dinerReceipt.appendChild(s);
+        audio?.playStampThud();
+        markDiscovered('dressing');
+        dressingBtn.textContent = n === 1 ? '糟糕，溅了一身色拉油…（再挤）' : `色拉油事故 × ${n} · 感谢吸油纸`;
+      });
+    }
+
+    const alarmBtn = $('#alarmToggleBtn', stageEl);
+    const alarmReadout = $('#alarmReadout', stageEl);
+    if (alarmBtn && alarmReadout) {
+      let armed = false;
+      alarmBtn.addEventListener('click', () => {
+        armed = !armed;
+        alarmBtn.setAttribute('aria-pressed', String(armed));
+        if (armed) {
+          audio?.playAlarmChime();
+          markDiscovered('alarm');
+          alarmReadout.innerHTML = '07:00 <small>闹钟已定 · 实际上明早 06:30 第一个响</small>';
+          alarmBtn.textContent = '✓ 已定好 07:00 闹钟';
+        } else {
+          alarmReadout.innerHTML = '22:40 <small>泡完澡轻飘飘 · 还没定明早闹钟</small>';
+          alarmBtn.textContent = '定一下 07:00 闹钟先';
+        }
+      });
+    }
+
+    // 6. Day 2 Asakusa Omikuji Cylinder
+    const omikujiBtn = $('#omikujiBtn', stageEl);
+    if (omikujiBtn) {
+      const fortunes = [
+        ['末吉', '同伴同款运势：末吉', '平平淡淡才是真，今天会看到银座飘雪与秋叶原霓虹。'],
+        ['凶', '恭喜解锁完整流程：凶！', '按规矩把签系在浅草寺架子上，消除业障，今天一定能买到便宜二手盘！'],
+        ['小吉', '小吉 · 顺遂平安', '今日宜在新宿御苑找凉亭、不宜在银座十点前逛 Loft。'],
+        ['大吉', '大吉 · 欧皇附体', '浅草寺超级稀有的大吉——但明天去新千岁雪未来盲盒依然玄学。']
+      ];
+      let fIdx = 0;
+      omikujiBtn.addEventListener('click', () => {
+        fIdx = (fIdx + 1) % fortunes.length;
+        const [rank, title, desc] = fortunes[fIdx];
+        const slip = $('#omikujiSlip', stageEl);
+        slip?.classList.remove('is-shaking');
+        void slip?.offsetWidth;
+        slip?.classList.add('is-shaking');
+        audio?.playStampThud();
+        markDiscovered('omikuji');
+        $('#omikujiRank', stageEl).textContent = rank;
+        $('#omikujiTitle', stageEl).textContent = title;
+        $('#omikujiDesc', stageEl).textContent = desc;
+      });
+    }
+
+    // 7. Day 2 Akihabara Nixie Divergence Meter
+    const nixieBtn = $('#nixieSwitchBtn', stageEl);
+    if (nixieBtn) {
+      let isAlpha = false;
+      nixieBtn.addEventListener('click', () => {
+        isAlpha = !isAlpha;
+        const target = isAlpha ? '1.048596' : '1.130426';
+        const tubes = $$('.nixie-digit', stageEl);
+        audio?.playPentaxShutter();
+        markDiscovered('nixie');
+        let ticks = 0;
+        const timer = setInterval(() => {
+          ticks += 1;
+          tubes.forEach((el, i) => {
+            if (target[i] === '.') { el.textContent = '.'; return; }
+            el.textContent = ticks < 8 ? String(Math.floor(Math.random() * 10)) : target[i];
+          });
+          if (ticks >= 8) {
+            clearInterval(timer);
+            const lbl = $('#nixieLineLabel', stageEl);
+            if (lbl) lbl.textContent = isAlpha ? 'α WORLDLINE · STEINS;GATE' : 'β WORLDLINE · 秋叶原之夜';
+          }
+        }, 48);
+      });
+    }
+
+    // 8. Day 4 Goryokaku Star Blueprint Overlay
+    const starBtn = $('#starToggleBtn', stageEl);
+    starBtn?.addEventListener('click', () => {
+      const on = $('#starOverlayWrap', stageEl)?.classList.toggle('show-star');
+      audio?.playFoldClick();
+      markDiscovered('star-fort');
+      starBtn.textContent = on ? '隐藏五棱星测绘线 ★' : '叠加五棱星几何测绘线 ★';
+    });
+
+    // 9. Day 6 Snow Miku Blind-Box Machine
+    const mikuBtn = $('#mikuGachaBtn', stageEl);
+    if (mikuBtn) {
+      const mikuSection = ch.sections.find((s) => s.widget?.type === 'mikuGacha');
+      const imgs = mikuSection?.widget?.images || [];
+      const outcomes = ['钥匙扣一枚（无雪未来）', 'CD 一张（无雪未来）', '北海道限定徽章（仍无雪未来）', '1:1 雪未来（只能看不能带走）'];
+      mikuBtn.addEventListener('click', () => {
+        if (!imgs.length || mikuBtn.disabled) return;
+        mikuBtn.disabled = true;
+        const box = $('#mikuGacha', stageEl);
+        const imgEl = $('#mikuGachaImg', stageEl);
+        const resEl = $('#mikuGachaResult', stageEl);
+        box?.classList.add('is-rolling');
+        audio?.playFoldClick();
+        markDiscovered('miku-gacha');
+        let step = 0;
+        const t = setInterval(() => {
+          imgEl.src = imgs[step % imgs.length];
+          step += 1;
+          if (step >= 9) {
+            clearInterval(t);
+            const pick = Math.floor(Math.random() * imgs.length);
+            imgEl.src = imgs[pick];
+            resEl.textContent = `本次结果：${outcomes[pick % outcomes.length]}。`;
+            box?.classList.remove('is-rolling');
+            mikuBtn.disabled = false;
+            audio?.playStampThud();
+          }
+        }, 70);
+      });
+    }
+
+    // Setup scroll sections & reveal observer for new chapter DOM
+    activeSections = $$('[data-scene]', stageEl);
+    activeSpineStops = $$('.route-stop', spineEl || document);
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          revealObserver.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+    $$('.reveal', stageEl).forEach((el) => revealObserver.observe(el));
+
+    // Apply initial chapter mood & weather cleanly
+    applyMood(ch.mood);
+    atmos?.setAutoMode(ch.weather);
+    handleScroll();
+  }
+
+  function loadChapter(chapterId, pushHash = false) {
+    let idx = CHAPTERS.findIndex((c) => c.id === chapterId);
+    if (idx < 0) idx = 0;
+    renderChapter(idx);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (pushHash) {
+      try { history.replaceState(null, '', `#${CHAPTERS[idx].id}`); } catch (_) {}
+    }
+    const ch = CHAPTERS[idx];
+    document.title = `${ch.tabNum} · ${ch.shortTitle} — 2026.02 Japan Journi`;
+    audio?.playFoldClick();
+  }
+
+  /* ------------------------------------------------------------------------
+     Scroll Sync: Ribbon, Left Spine, Mood, Weather & Dawn Quote
+     ------------------------------------------------------------------------ */
+  const ribbonBar = $('.reading-ribbon i');
+  const chapterPill = $('#chapterPill');
+  let scrollQueued = false;
+
+  function handleScroll() {
+    scrollQueued = false;
+    const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const ratio = clamp(scrollY / maxS, 0, 1);
+    if (ribbonBar) ribbonBar.style.transform = `scaleX(${ratio})`;
+    const spProg = $('#spineProgress');
+    if (spProg) spProg.style.height = `${(ratio * 100).toFixed(1)}%`;
+
+    if (!activeSections.length) return;
+    const probeY = scrollY + innerHeight * 0.42;
+    let curSec = activeSections[0];
+    for (const sec of activeSections) {
+      const top = sec.getBoundingClientRect().top + scrollY;
+      if (probeY >= top) curSec = sec;
+    }
+
+    const activeId = curSec.dataset.scene;
+    const activeMood = curSec.dataset.mood || 'day';
+    const activeWeather = curSec.dataset.weather || 'sunlight';
+
+    if (!atmos?.manualOverride) {
+      applyMood(activeMood);
+      atmos?.setAutoMode(activeWeather);
+    }
+
+    let stopIdx = 0;
+    activeSpineStops.forEach((s, i) => { if (s.dataset.stop === activeId) stopIdx = i; });
+    activeSpineStops.forEach((s, i) => {
+      s.classList.toggle('is-active', i === stopIdx);
+      s.classList.toggle('is-passed', i < stopIdx);
+    });
+
+    const curCh = CHAPTERS.find((c) => c.id === window.__v2Book.chapterId);
+    const stopEl = activeSpineStops[stopIdx];
+    if (chapterPill && curCh) {
+      const stopTitle = stopEl?.querySelector('span')?.childNodes[0]?.textContent?.trim() || curCh.shortTitle;
+      chapterPill.innerHTML = `<b>${curCh.tabNum} · ${curCh.shortTitle}</b><span>${stopTitle}</span>`;
+    }
+
+    const dawn = $('#dawnQuoteStage');
+    if (dawn && !document.body.classList.contains('quiet-mode')) {
+      const r = dawn.getBoundingClientRect();
+      dawn.style.setProperty('--dawn-p', clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1).toFixed(3));
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(handleScroll); }
+  }, { passive: true });
+  window.addEventListener('resize', () => requestAnimationFrame(handleScroll), { passive: true });
+  window.addEventListener('hashchange', () => {
+    const hashId = location.hash.replace('#', '');
+    if (hashId && hashId !== window.__v2Book.chapterId && CHAPTERS.some((c) => c.id === hashId)) {
+      loadChapter(hashId, false);
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     Boot Full Book
+     ------------------------------------------------------------------------ */
+  buildTopRibbon();
+  buildAccordionBookIndex();
+  const discEl = $('#discoveryCount');
+  if (discEl) discEl.textContent = `${discovered.size}/12`;
+  syncAllStampUI();
+
+  const initialHash = location.hash.replace('#', '');
+  const startId = CHAPTERS.some((c) => c.id === initialHash) ? initialHash : 'prologue';
+  loadChapter(startId, false);
   window.__v2Book.ready = true;
 })();
