@@ -41,8 +41,39 @@
         <button type="button" class="climate-chip" data-climate="snow">初雪</button>
       </div>
       <span class="discovery-pill" id="discoveryPill" title="触发全书各章的纸艺机关与彩蛋">机关 <b id="discoveryCount">0/11</b></span>
+
+      <!-- Kinetic Sun <-> Crescent Moon + Clouds + Stars Sky Toggle -->
+      <button type="button" class="sky-toggle" id="skyToggle" role="switch" aria-checked="false" aria-label="切换晴光和纸与蓝调夜色" title="点击丝滑切换 晴光和纸 / 蓝调暗房">
+        <span class="sky-track" aria-hidden="true">
+          <span class="sky-stars">
+            <svg viewBox="0 0 64 32" fill="none">
+              <path class="s-star s1" d="M13 7 L14 9.5 L16.5 10.5 L14 11.5 L13 14 L12 11.5 L9.5 10.5 L12 9.5 Z" fill="#fff7dc"/>
+              <path class="s-star s2" d="M24 17 L24.7 18.8 L26.5 19.5 L24.7 20.2 L24 22 L23.3 20.2 L21.5 19.5 L23.3 18.8 Z" fill="#dbeafe"/>
+              <circle class="s-star s3" cx="20" cy="9" r="1.1" fill="#ffffff"/>
+              <circle class="s-star s4" cx="11" cy="21" r="0.9" fill="#fde68a"/>
+            </svg>
+          </span>
+          <span class="sky-clouds">
+            <svg viewBox="0 0 64 32" fill="none">
+              <circle cx="46" cy="25" r="7" fill="rgba(255,255,255,0.88)"/>
+              <circle cx="53" cy="26" r="5.5" fill="rgba(255,255,255,0.82)"/>
+              <circle cx="38" cy="27" r="5" fill="rgba(255,255,255,0.72)"/>
+            </svg>
+          </span>
+          <span class="sky-orb">
+            <span class="orb-halo"></span>
+            <span class="orb-sun-rays"></span>
+            <span class="orb-body">
+              <span class="moon-crater c1"></span>
+              <span class="moon-crater c2"></span>
+              <span class="moon-crater c3"></span>
+            </span>
+          </span>
+        </span>
+      </button>
+
       <button type="button" class="book-btn" id="audioToggle" aria-pressed="false" aria-label="开启或关闭背景音乐">
-        <span class="audio-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="vinyl-disc" aria-hidden="true"></span>
         <span class="btn-label">音乐</span>
       </button>
       <button type="button" class="book-btn" data-open-map aria-label="展开四折行程地图">
@@ -169,6 +200,7 @@
   <script src="data/book-data.js" defer></script>
   <script src="scripts/audio-engine.js" defer></script>
   <script src="scripts/atmosphere.js" defer></script>
+  <script src="scripts/liquid-glass.js" defer></script>
   <script src="scripts/book.js" defer></script>
 </body>
 </html>

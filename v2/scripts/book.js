@@ -102,17 +102,41 @@
     quietBtn.addEventListener('click', () => setQuietMode(!document.body.classList.contains('quiet-mode')));
   }
 
+  const skyToggle = $('#skyToggle');
+  function syncSkyToggle(isDark) {
+    if (skyToggle) skyToggle.setAttribute('aria-checked', String(Boolean(isDark)));
+  }
+
   function applyMood(mood) {
-    if (document.body.classList.contains('quiet-mode')) return;
+    if (document.body.classList.contains('quiet-mode')) {
+      syncSkyToggle(false);
+      return;
+    }
     document.body.classList.remove('mood-dusk', 'mood-twilight', 'mood-lamp', 'mood-cyber', 'mood-miku', 'mood-dawn');
     if (mood && mood !== 'day') document.body.classList.add(`mood-${mood}`);
+    const isDark = mood === 'twilight' || mood === 'lamp' || mood === 'cyber';
+    syncSkyToggle(isDark);
   }
 
   const climateChips = $$('[data-climate]');
+  function setClimateChipActive(mode) {
+    climateChips.forEach((c) => c.classList.toggle('is-active', c.dataset.climate === mode));
+  }
+
+  skyToggle?.addEventListener('click', () => {
+    if (document.body.classList.contains('quiet-mode')) setQuietMode(false);
+    const currentlyDark = skyToggle.getAttribute('aria-checked') === 'true';
+    const nextDark = !currentlyDark;
+    const mode = nextDark ? 'twilight' : 'sunlight';
+    setClimateChipActive(mode);
+    atmos?.setManualMode(mode);
+    applyMood(nextDark ? 'twilight' : 'day');
+    audio?.playFoldClick();
+  });
+
   climateChips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      climateChips.forEach((c) => c.classList.remove('is-active'));
-      chip.classList.add('is-active');
+      setClimateChipActive(chip.dataset.climate);
       const mode = chip.dataset.climate;
       if (mode === 'auto') {
         atmos?.setManualMode(null);
@@ -249,10 +273,16 @@
     return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   }
 
-  function renderPhotoPlate(p, figNo, extraClass = '') {
+  const TAPE_CYCLE = ['tape-ecru', 'tape-vermilion', 'tape-indigo', 'tape-ecru tape-corner'];
+
+  function renderPhotoPlate(p, figNo, extraClass = '', tapeStyle = '') {
     const figLabel = figNo ? `<span class="plate-fig-no">FIG.${String(figNo).padStart(2, '0')}</span>` : '';
+    const tapedClass = tapeStyle ? 'is-taped' : '';
+    const tilt = tapeStyle ? ((figNo % 2 === 0 ? 0.55 : -0.55) + 'deg') : '0deg';
+    const tapeHtml = tapeStyle ? `<span class="washi-tape ${tapeStyle}" aria-hidden="true"></span>` : '';
     return `
-      <figure class="photo-plate reveal ${extraClass}">
+      <figure class="photo-plate reveal ${extraClass} ${tapedClass}" ${tapeStyle ? `style="--plate-tilt:${tilt};"` : ''}>
+        ${tapeHtml}
         <div class="photo-mount">
           <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
         </div>
@@ -286,22 +316,29 @@
   function renderPhotoGroup(photos, counter = { n: 0, pairFlip: false }) {
     if (!photos || !photos.length) return '';
     const nextFig = () => { counter.n += 1; return counter.n; };
+    const pickTape = (n) => TAPE_CYCLE[(n - 1) % TAPE_CYCLE.length];
 
     if (photos.length === 1) {
-      return `<div class="photo-hero-spread">${renderPhotoPlate(photos[0], nextFig())}</div>`;
+      const f = nextFig();
+      return `<div class="photo-hero-spread">${renderPhotoPlate(photos[0], f, '', pickTape(f))}</div>`;
     }
     if (photos.length === 2) {
       const flip = counter.pairFlip ? 'is-flip' : '';
       counter.pairFlip = !counter.pairFlip;
-      return `<div class="photo-asymmetric ${flip}">${photos.map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>`;
+      const f1 = nextFig();
+      const f2 = nextFig();
+      return `<div class="photo-asymmetric ${flip}">${renderPhotoPlate(photos[0], f1, '', pickTape(f1))}${renderPhotoPlate(photos[1], f2)}</div>`;
     }
     if (photos.length === 3) {
+      const f1 = nextFig();
+      const f2 = nextFig();
+      const f3 = nextFig();
       return `
         <div class="photo-trio-editorial">
-          ${renderPhotoPlate(photos[0], nextFig())}
+          ${renderPhotoPlate(photos[0], f1, '', pickTape(f1))}
           <div class="photo-trio-editorial-side">
-            ${renderPhotoPlate(photos[1], nextFig())}
-            ${renderPhotoPlate(photos[2], nextFig())}
+            ${renderPhotoPlate(photos[1], f2)}
+            ${renderPhotoPlate(photos[2], f3, '', pickTape(f3))}
           </div>
         </div>`;
     }
@@ -309,9 +346,10 @@
       const flip1 = counter.pairFlip ? 'is-flip' : '';
       const flip2 = counter.pairFlip ? '' : 'is-flip';
       counter.pairFlip = !counter.pairFlip;
+      const f1 = nextFig(), f2 = nextFig(), f3 = nextFig(), f4 = nextFig();
       return `
-        <div class="photo-asymmetric ${flip1}">${photos.slice(0, 2).map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>
-        <div class="photo-asymmetric ${flip2}">${photos.slice(2, 4).map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>`;
+        <div class="photo-asymmetric ${flip1}">${renderPhotoPlate(photos[0], f1, '', pickTape(f1))}${renderPhotoPlate(photos[1], f2)}</div>
+        <div class="photo-asymmetric ${flip2}">${renderPhotoPlate(photos[2], f3)}${renderPhotoPlate(photos[3], f4, '', pickTape(f4))}</div>`;
     }
 
     // 5+ photos: curate into alternating editorial spreads and swipeable 35mm contact filmstrips
@@ -728,15 +766,40 @@
   let activeSpineStops = [];
   let revealObserver = null;
 
+  const CHAPTER_STICKERS = {
+    prologue: ['✈', 'PVG PRE-FLIGHT', '#28456c', '-2.4deg'],
+    day1: ['🗼', 'TOKYO 250M · 02.06', '#b83c2a', '2.6deg'],
+    day2: ['☃', 'SNOW IN TOKYO', '#335275', '-3.1deg'],
+    day3: ['✦', 'SHIBUYA → HAKODATE', '#4a3d66', '2.2deg'],
+    day4: ['★', 'GORYOKAKU FORT', '#9d3629', '-2.5deg'],
+    day5: ['✦', '1,000,000$ NIGHT', '#1f365c', '3.0deg'],
+    day6: ['❄', 'SNOW MIKU 4F', '#1b726d', '-2.2deg'],
+    day7: ['✈', 'ICN → PVG HOME', '#5c5346', '2.1deg'],
+    dayx: ['♥', '2026.02 ARCHIVE', '#b83c2a', '-2.0deg']
+  };
+
+  let chapterGlider = null;
+  function syncChapterGlider() {
+    if (!chapterRibbon || !chapterGlider) return;
+    const active = $('.chapter-tab.is-active', chapterRibbon);
+    if (!active) return;
+    chapterGlider.style.width = `${active.offsetWidth}px`;
+    chapterGlider.style.transform = `translateX(${active.offsetLeft}px)`;
+    chapterGlider.style.opacity = '1';
+  }
+
   function buildTopRibbon() {
     if (!chapterRibbon) return;
-    chapterRibbon.innerHTML = CHAPTERS.map((ch) => `
+    chapterRibbon.classList.add('has-glider');
+    chapterRibbon.innerHTML = `<span class="chapter-glass-glider" aria-hidden="true"></span>` + CHAPTERS.map((ch) => `
       <button type="button" class="chapter-tab" data-ch-btn="${escAttr(ch.id)}">
         <b>${escAttr(ch.tabNum)}</b><span>${escAttr(ch.shortTitle)}</span>
       </button>`).join('');
+    chapterGlider = $('.chapter-glass-glider', chapterRibbon);
     $$('[data-ch-btn]', chapterRibbon).forEach((btn) => {
       btn.addEventListener('click', () => loadChapter(btn.dataset.chBtn, true));
     });
+    window.addEventListener('resize', () => requestAnimationFrame(syncChapterGlider), { passive: true });
   }
 
   function buildAccordionBookIndex() {
@@ -760,9 +823,10 @@
     if (!ch || !stageEl) return;
     window.__v2Book.chapterId = ch.id;
 
-    // Highlight chapter tab
+    // Highlight chapter tab & glide Liquid Glass droplet smoothly
     $$('[data-ch-btn]').forEach((b) => b.classList.toggle('is-active', b.dataset.chBtn === ch.id));
     $('.chapter-tab.is-active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    requestAnimationFrame(syncChapterGlider);
 
     // Build Left Ink Route Spine for this chapter
     if (spineEl) {
@@ -800,6 +864,7 @@
 
     const prevCh = CHAPTERS[chIdx - 1];
     const nextCh = CHAPTERS[chIdx + 1];
+    const sticker = CHAPTER_STICKERS[ch.id] || ['✦', 'JAPAN JOURNI', '#28456c', '2deg'];
 
     // Assemble chapter HTML
     const coverHtml = `
@@ -821,7 +886,7 @@
             </h1>
           </div>
           <p class="cover-lead">${escAttr(ch.title)}</p>
-          <div style="margin-bottom:24px;">
+          <div class="techo-sticker-row">
             <div class="postage-stamp">
               <div class="postage-stamp-art" aria-hidden="true">${escAttr(ch.stamp.char)}</div>
               <div class="postage-stamp-copy">
@@ -829,6 +894,9 @@
                 ${escAttr(ch.stamp.line1)}<br>${escAttr(ch.stamp.line2)}
               </div>
             </div>
+            <span class="techo-sticker" style="--sticker-bg:${sticker[2]};--sticker-rot:${sticker[3]};">
+              <i>${sticker[0]}</i>${escAttr(sticker[1])}
+            </span>
           </div>
           <div class="cover-colophon-row">
             ${ch.telemetry.map(([k, v]) => `<span>${escAttr(k)} <b>${escAttr(v)}</b></span>`).join('')}
