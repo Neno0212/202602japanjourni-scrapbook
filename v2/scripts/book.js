@@ -103,8 +103,10 @@
   }
 
   const skyToggle = $('#skyToggle');
+  const skyLabel = $('#skyLabel');
   function syncSkyToggle(isDark) {
     if (skyToggle) skyToggle.setAttribute('aria-checked', String(Boolean(isDark)));
+    if (skyLabel) skyLabel.textContent = isDark ? '夜' : '昼';
   }
 
   function applyMood(mood) {
@@ -273,20 +275,14 @@
     return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   }
 
-  const TAPE_CYCLE = ['tape-ecru', 'tape-vermilion', 'tape-indigo', 'tape-ecru tape-corner'];
-
-  function renderPhotoPlate(p, figNo, extraClass = '', tapeStyle = '') {
-    const figLabel = figNo ? `<span class="plate-fig-no">FIG.${String(figNo).padStart(2, '0')}</span>` : '';
-    const tapedClass = tapeStyle ? 'is-taped' : '';
-    const tilt = tapeStyle ? ((figNo % 2 === 0 ? 0.55 : -0.55) + 'deg') : '0deg';
-    const tapeHtml = tapeStyle ? `<span class="washi-tape ${tapeStyle}" aria-hidden="true"></span>` : '';
+  function renderPhotoPlate(p, figNo, extraClass = '') {
+    const figLabel = figNo ? `<span class="plate-fig-no">PLATE ${String(figNo).padStart(2, '0')}</span>` : '';
     return `
-      <figure class="photo-plate reveal ${extraClass} ${tapedClass}" ${tapeStyle ? `style="--plate-tilt:${tilt};"` : ''}>
-        ${tapeHtml}
+      <figure class="photo-plate reveal ${extraClass}">
         <div class="photo-mount">
           <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
         </div>
-        <figcaption><span>${figLabel}${escAttr(p.caption || p.alt)}</span><code>${escAttr(p.code || 'PLATE')}</code></figcaption>
+        <figcaption><span>${figLabel} — ${escAttr(p.caption || p.alt)}</span><code>${escAttr(p.code || 'ARCHIVE')}</code></figcaption>
       </figure>`;
   }
 
@@ -298,14 +294,14 @@
       const frame = `${String(counter.n).padStart(2, '0')}A`;
       return `
         <div class="film-contact-card">
-          <div class="film-frame-code"><span>▸ ${frame}</span><span>35MM ARCHIVE</span></div>
+          <div class="film-frame-code"><span>▸ ${frame}</span><span>35MM CONTACT</span></div>
           ${renderPhotoPlate(p, counter.n)}
         </div>`;
     }).join('');
     return `
       <div class="film-contact-wrap reveal">
         <div class="film-contact-head">
-          <span><b>35MM ROLL</b> · FIG.${String(startNo).padStart(2, '0')}–${String(endNo).padStart(2, '0')}（${photos.length} 帧）</span>
+          <span><b>35MM ROLL</b> · PLATE ${String(startNo).padStart(2, '0')}–${String(endNo).padStart(2, '0')}（${photos.length} 帧）</span>
           <span>左右滑动 →</span>
         </div>
         <div class="film-sprockets" aria-hidden="true"></div>
@@ -316,29 +312,22 @@
   function renderPhotoGroup(photos, counter = { n: 0, pairFlip: false }) {
     if (!photos || !photos.length) return '';
     const nextFig = () => { counter.n += 1; return counter.n; };
-    const pickTape = (n) => TAPE_CYCLE[(n - 1) % TAPE_CYCLE.length];
 
     if (photos.length === 1) {
-      const f = nextFig();
-      return `<div class="photo-hero-spread">${renderPhotoPlate(photos[0], f, '', pickTape(f))}</div>`;
+      return `<div class="photo-hero-spread">${renderPhotoPlate(photos[0], nextFig())}</div>`;
     }
     if (photos.length === 2) {
       const flip = counter.pairFlip ? 'is-flip' : '';
       counter.pairFlip = !counter.pairFlip;
-      const f1 = nextFig();
-      const f2 = nextFig();
-      return `<div class="photo-asymmetric ${flip}">${renderPhotoPlate(photos[0], f1, '', pickTape(f1))}${renderPhotoPlate(photos[1], f2)}</div>`;
+      return `<div class="photo-asymmetric ${flip}">${renderPhotoPlate(photos[0], nextFig())}${renderPhotoPlate(photos[1], nextFig())}</div>`;
     }
     if (photos.length === 3) {
-      const f1 = nextFig();
-      const f2 = nextFig();
-      const f3 = nextFig();
       return `
         <div class="photo-trio-editorial">
-          ${renderPhotoPlate(photos[0], f1, '', pickTape(f1))}
+          ${renderPhotoPlate(photos[0], nextFig())}
           <div class="photo-trio-editorial-side">
-            ${renderPhotoPlate(photos[1], f2)}
-            ${renderPhotoPlate(photos[2], f3, '', pickTape(f3))}
+            ${renderPhotoPlate(photos[1], nextFig())}
+            ${renderPhotoPlate(photos[2], nextFig())}
           </div>
         </div>`;
     }
@@ -346,10 +335,9 @@
       const flip1 = counter.pairFlip ? 'is-flip' : '';
       const flip2 = counter.pairFlip ? '' : 'is-flip';
       counter.pairFlip = !counter.pairFlip;
-      const f1 = nextFig(), f2 = nextFig(), f3 = nextFig(), f4 = nextFig();
       return `
-        <div class="photo-asymmetric ${flip1}">${renderPhotoPlate(photos[0], f1, '', pickTape(f1))}${renderPhotoPlate(photos[1], f2)}</div>
-        <div class="photo-asymmetric ${flip2}">${renderPhotoPlate(photos[2], f3)}${renderPhotoPlate(photos[3], f4, '', pickTape(f4))}</div>`;
+        <div class="photo-asymmetric ${flip1}">${renderPhotoPlate(photos[0], nextFig())}${renderPhotoPlate(photos[1], nextFig())}</div>
+        <div class="photo-asymmetric ${flip2}">${renderPhotoPlate(photos[2], nextFig())}${renderPhotoPlate(photos[3], nextFig())}</div>`;
     }
 
     // 5+ photos: curate into alternating editorial spreads and swipeable 35mm contact filmstrips
@@ -1005,24 +993,6 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(idx); }
       });
     });
-
-    if (matchMedia('(pointer: fine)').matches) {
-      $$('.photo-mount', stageEl).forEach((mount) => {
-        const sheen = document.createElement('span');
-        sheen.className = 'paper-sheen';
-        sheen.setAttribute('aria-hidden', 'true');
-        mount.appendChild(sheen);
-        mount.addEventListener('pointermove', (e) => {
-          if (document.body.classList.contains('quiet-mode')) return;
-          const r = mount.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width;
-          const ny = (e.clientY - r.top) / r.height;
-          mount.style.transform = `perspective(950px) rotateX(${((0.5 - ny) * 4.2).toFixed(2)}deg) rotateY(${((nx - 0.5) * 4.2).toFixed(2)}deg) translateY(-3px)`;
-          mount.style.setProperty('--sheen-x', nx.toFixed(3));
-        });
-        mount.addEventListener('pointerleave', () => { mount.style.transform = ''; });
-      });
-    }
 
     // 1. Boarding passes
     $$('[data-boarding-card]', stageEl).forEach((card) => {

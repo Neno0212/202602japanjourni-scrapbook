@@ -15,18 +15,34 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <!-- Lightweight SVG porous ink-grain filter for vermilion hanko seals -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <filter id="ink-stamp-grain" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065 0.085" numOctaves="3" seed="11" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="bleed"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.52" numOctaves="2" seed="7" result="pores"/>
+        <feColorMatrix in="pores" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.36 0.76" result="poreMask"/>
+        <feComposite in="bleed" in2="poreMask" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
   <div class="washi-grain" aria-hidden="true"></div>
   <canvas class="atmosphere-canvas" id="atmosphereCanvas" aria-hidden="true"></canvas>
   <div class="reading-ribbon" aria-hidden="true"><i></i></div>
 
-  <button type="button" class="bookmark-ribbon" data-open-map title="拉动书签展开四折地图" aria-label="书签快捷打开四折行程地图">栞</button>
+  <button type="button" class="bookmark-ribbon" data-open-map title="展开四折地图" aria-label="书签快捷打开四折行程地图">栞</button>
 
-  <!-- Minimalist Book Spine Header -->
+  <!-- Figure 1 Editorial Indie Photo-Zine Masthead -->
   <header class="book-header">
     <a class="book-mark" href="#prologue" aria-label="回到全书序幕">
+      <span class="masthead-stack">
+        <span class="brand-date">2026.02</span>
+        <span class="brand-title"><span class="brand-short">JOURNI</span><span class="brand-full">JAPAN JOURNI</span></span>
+      </span>
+      <span class="masthead-vertical" aria-hidden="true">東京・函館</span>
       <span class="book-seal-mini" aria-hidden="true">旅</span>
-      <span class="brand-short">2026.02</span>
-      <span class="brand-full">· JAPAN JOURNI</span>
     </a>
 
     <div class="book-chapter-pill" id="chapterPill" aria-live="polite">
@@ -40,36 +56,32 @@
         <button type="button" class="climate-chip" data-climate="twilight">蓝调</button>
         <button type="button" class="climate-chip" data-climate="snow">初雪</button>
       </div>
-      <span class="discovery-pill" id="discoveryPill" title="触发全书各章的纸艺机关与彩蛋">机关 <b id="discoveryCount">0/11</b></span>
+      <span class="discovery-pill" id="discoveryPill" title="触发全书各章的纸艺机关与彩蛋">ISSUE <b id="discoveryCount">0/11</b></span>
 
-      <!-- Kinetic Sun <-> Crescent Moon + Clouds + Stars Sky Toggle -->
-      <button type="button" class="sky-toggle" id="skyToggle" role="switch" aria-checked="false" aria-label="切换晴光和纸与蓝调夜色" title="点击丝滑切换 晴光和纸 / 蓝调暗房">
-        <span class="sky-track" aria-hidden="true">
-          <span class="sky-stars">
-            <svg viewBox="0 0 64 32" fill="none">
-              <path class="s-star s1" d="M13 7 L14 9.5 L16.5 10.5 L14 11.5 L13 14 L12 11.5 L9.5 10.5 L12 9.5 Z" fill="#fff7dc"/>
-              <path class="s-star s2" d="M24 17 L24.7 18.8 L26.5 19.5 L24.7 20.2 L24 22 L23.3 20.2 L21.5 19.5 L23.3 18.8 Z" fill="#dbeafe"/>
-              <circle class="s-star s3" cx="20" cy="9" r="1.1" fill="#ffffff"/>
-              <circle class="s-star s4" cx="11" cy="21" r="0.9" fill="#fde68a"/>
-            </svg>
-          </span>
-          <span class="sky-clouds">
-            <svg viewBox="0 0 64 32" fill="none">
-              <circle cx="46" cy="25" r="7" fill="rgba(255,255,255,0.88)"/>
-              <circle cx="53" cy="26" r="5.5" fill="rgba(255,255,255,0.82)"/>
-              <circle cx="38" cy="27" r="5" fill="rgba(255,255,255,0.72)"/>
-            </svg>
-          </span>
-          <span class="sky-orb">
-            <span class="orb-halo"></span>
-            <span class="orb-sun-rays"></span>
-            <span class="orb-body">
-              <span class="moon-crater c1"></span>
-              <span class="moon-crater c2"></span>
-              <span class="moon-crater c3"></span>
-            </span>
-          </span>
-        </span>
+      <!-- Flat Minimalist Morphing Sun <-> Crescent Moon Editorial Toggle -->
+      <button type="button" class="sky-toggle" id="skyToggle" role="switch" aria-checked="false" aria-label="切换晴光和纸与蓝调夜色" title="切换 晴光和纸 / 蓝调暗房">
+        <svg class="sky-morph-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <mask id="moonCutMask">
+            <rect x="0" y="0" width="24" height="24" fill="white"/>
+            <circle class="moon-mask-cut" cx="25" cy="8" r="6.5" fill="black"/>
+          </mask>
+          <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moonCutMask)"/>
+          <g class="sun-rays" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+            <line x1="12" y1="2.2" x2="12" y2="4.4"/>
+            <line x1="12" y1="19.6" x2="12" y2="21.8"/>
+            <line x1="2.2" y1="12" x2="4.4" y2="12"/>
+            <line x1="19.6" y1="12" x2="21.8" y2="12"/>
+            <line x1="5.1" y1="5.1" x2="6.6" y2="6.6"/>
+            <line x1="17.4" y1="17.4" x2="18.9" y2="18.9"/>
+            <line x1="5.1" y1="18.9" x2="6.6" y2="17.4"/>
+            <line x1="17.4" y1="6.6" x2="18.9" y2="5.1"/>
+          </g>
+          <g class="night-sparks" fill="currentColor">
+            <circle cx="18.5" cy="5.5" r="1.1"/>
+            <circle cx="20.2" cy="10.2" r="0.75"/>
+          </g>
+        </svg>
+        <span class="sky-label" id="skyLabel">昼</span>
       </button>
 
       <button type="button" class="book-btn" id="audioToggle" aria-pressed="false" aria-label="开启或关闭背景音乐">
@@ -77,7 +89,7 @@
         <span class="btn-label">音乐</span>
       </button>
       <button type="button" class="book-btn" data-open-map aria-label="展开四折行程地图">
-        <span class="txt-desktop">折页地图</span><span class="txt-mobile">地图</span>
+        <span class="txt-desktop">地图</span><span class="txt-mobile">地图</span>
       </button>
       <button type="button" class="book-btn" id="quietToggle" aria-pressed="false" aria-label="切换纯净书页阅读模式">
         <span class="txt-desktop">纯净书页</span><span class="txt-mobile">纯读</span>
@@ -85,7 +97,7 @@
     </div>
   </header>
 
-  <!-- Hardcover Chapter Ribbon (Seamless SPA Switching, Continuous BGM!) -->
+  <!-- Flat Architectural Chapter Index Bar -->
   <nav class="chapter-ribbon" id="chapterRibbon" aria-label="全十章书签目录"></nav>
 
   <!-- Dynamic Sticky Left Ink Route Spine -->
@@ -200,7 +212,6 @@
   <script src="data/book-data.js" defer></script>
   <script src="scripts/audio-engine.js" defer></script>
   <script src="scripts/atmosphere.js" defer></script>
-  <script src="scripts/liquid-glass.js" defer></script>
   <script src="scripts/book.js" defer></script>
 </body>
 </html>

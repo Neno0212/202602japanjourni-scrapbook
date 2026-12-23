@@ -3910,1450 +3910,1064 @@ body {
 }
 
 /* ==========================================================================
-   v5.0 LIQUID GLASS OPTICAL ARCHITECTURE × JAPANESE PHOTOGRAPH MONOGRAPH
-   Multi-layer frosted refraction, directional Fresnel specular rims,
-   and optical-lens Before/After comparison scrubber.
+   v7.0 PURE FLAT JAPANESE INDIE PHOTO-ZINE (FIGURE 1 EDITORIAL SYSTEM)
+   Zero glass · Zero blur · Zero rounded pill clutter · Zero heavy shadows.
+   Defined purely by cotton paper tone, 1px architectural hairlines,
+   precision serif/mono typography, uncropped flush plates & vermilion ink.
    ========================================================================== */
 
 :root {
-  --lg-surface: linear-gradient(
-    155deg,
-    rgba(255, 253, 248, 0.72) 0%,
-    rgba(248, 243, 234, 0.50) 55%,
-    rgba(255, 255, 255, 0.62) 100%
-  );
-  --lg-rim-top: rgba(255, 255, 255, 0.86);
-  --lg-rim-border: rgba(255, 255, 255, 0.62);
-  --lg-rim-outer: rgba(25, 24, 22, 0.08);
-  --lg-shadow:
-    0 10px 30px rgba(24, 20, 14, 0.09),
-    0 1px 2px rgba(24, 20, 14, 0.05),
-    inset 0 1px 0.5px var(--lg-rim-top),
-    inset 0 -1px 1px rgba(25, 24, 22, 0.05);
-  --lg-pill-shadow:
-    0 4px 16px rgba(24, 20, 14, 0.08),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.88),
-    inset 0 -1px 1px rgba(25, 24, 22, 0.06);
-  --lg-gem-red: linear-gradient(
-    180deg,
-    rgba(220, 78, 56, 0.94) 0%,
-    rgba(196, 54, 36, 0.96) 100%
-  );
-  --lg-gem-red-shadow:
-    0 6px 20px rgba(200, 62, 43, 0.34),
-    inset 0 1px 0.5px rgba(255, 224, 214, 0.55),
-    inset 0 -1px 2px rgba(112, 20, 10, 0.32);
+  --paper: #f6f3ec;
+  --paper-deep: #ece7dc;
+  --paper-card: #efebe1;
+  --paper-border: rgba(23, 22, 20, 0.14);
+  --paper-crease: rgba(23, 22, 20, 0.08);
+  --ink: #171614;
+  --ink-soft: #3d3a35;
+  --ink-muted: #706a60;
+  --seal: #c13928;
+  --page-bg: var(--paper);
+  --page-fg: var(--ink);
+  --page-muted: var(--ink-muted);
 }
 
-body.mood-twilight,
-body.mood-lamp,
+body {
+  background-image: none;
+}
+
+body.mood-twilight {
+  --page-bg: #12151e;
+  --page-fg: #ece8df;
+  --page-muted: #98a0b0;
+  --paper-card: #181c27;
+  --paper-border: rgba(236, 232, 223, 0.14);
+  background-image: none;
+}
+
+body.mood-lamp {
+  --page-bg: #191714;
+  --page-fg: #ece5d8;
+  --page-muted: #9f9689;
+  --paper-card: #211e1a;
+  --paper-border: rgba(236, 229, 216, 0.14);
+  background-image: none;
+}
+
 body.mood-cyber {
-  --lg-surface: linear-gradient(
-    155deg,
-    rgba(32, 42, 66, 0.60) 0%,
-    rgba(17, 23, 38, 0.46) 58%,
-    rgba(42, 54, 82, 0.54) 100%
-  );
-  --lg-rim-top: rgba(255, 255, 255, 0.32);
-  --lg-rim-border: rgba(255, 255, 255, 0.16);
-  --lg-rim-outer: rgba(0, 0, 0, 0.32);
-  --lg-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.38),
-    0 1px 2px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.35);
-  --lg-pill-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.30),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.28);
+  background-image: none;
 }
 
-/* 1. Refractive Liquid Glass Top Spine Header & Chapter Ribbon */
+/* 1. Figure 1 Editorial Masthead (Pure Flat Matte Paper + 1px Hairline Rule) */
 .book-header {
-  background: var(--lg-surface);
-  backdrop-filter: blur(26px) saturate(190%) brightness(1.03);
-  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.03);
-  border-bottom: 1px solid var(--lg-rim-border);
-  box-shadow:
-    0 8px 28px rgba(20, 18, 14, 0.06),
-    inset 0 1px 0 var(--lg-rim-top);
-}
-
-body.mood-twilight .book-header,
-body.mood-lamp .book-header,
-body.mood-cyber .book-header {
-  box-shadow:
-    0 10px 32px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.book-btn,
-.climate-group,
-.discovery-pill {
-  background: var(--lg-surface);
-  backdrop-filter: blur(18px) saturate(185%);
-  -webkit-backdrop-filter: blur(18px) saturate(185%);
-  border: 1px solid var(--lg-rim-border);
-  box-shadow: var(--lg-pill-shadow);
-  transition:
-    transform 0.28s var(--ease-stamp),
-    border-color 0.24s,
-    box-shadow 0.24s,
-    color 0.24s,
-    background 0.24s;
-}
-
-.book-btn:hover {
-  transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--seal) 55%, var(--lg-rim-border));
-}
-
-.book-btn:active {
-  transform: scale(0.95);
-}
-
-.book-btn[aria-pressed="true"],
-.climate-chip.is-active,
-.chapter-tab.is-active {
-  background: var(--lg-gem-red);
-  border-color: rgba(255, 210, 200, 0.32);
-  color: #fff;
-  box-shadow: var(--lg-gem-red-shadow);
-}
-
-.chapter-ribbon {
-  background: color-mix(in srgb, var(--page-bg) 62%, transparent);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border-bottom: 1px solid var(--lg-rim-border);
-}
-
-.chapter-tab {
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--paper-card) 44%, transparent);
-  border: 1px solid transparent;
-}
-
-.chapter-tab:hover:not(.is-active) {
-  background: var(--lg-surface);
-  border-color: var(--lg-rim-border);
-  box-shadow: var(--lg-pill-shadow);
-}
-
-/* 2. REDESIGNED BEFORE / AFTER LIQUID GLASS OPTICAL APERTURE LOUPE */
-.twilight-aperture-wrap {
-  margin: 54px 0 60px;
-  position: relative;
-}
-
-.aperture-header {
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.aperture-header p {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.aperture-clock {
-  padding: 7px 16px;
-  border-radius: 999px;
-  font-size: 16px;
-  letter-spacing: 0.1em;
-  background: var(--lg-surface);
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  border: 1px solid var(--lg-rim-border);
-  box-shadow: var(--lg-pill-shadow);
-}
-
-/* Outer ambient glow mat that warms/cools subtly with --mix */
-.aperture-shell {
-  position: relative;
-  border-radius: 20px;
-  padding: clamp(7px, 1vw, 11px);
-  background: var(--lg-surface);
-  backdrop-filter: blur(20px) saturate(175%);
-  -webkit-backdrop-filter: blur(20px) saturate(175%);
-  border: 1px solid var(--lg-rim-border);
-  box-shadow:
-    0 24px 68px rgba(0, 0, 0, 0.24),
-    0 2px 8px rgba(0, 0, 0, 0.10),
-    inset 0 1px 1px var(--lg-rim-top);
-}
-
-.aperture-stage {
-  border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.24);
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-
-.aperture-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    transparent 16%,
-    transparent 82%,
-    rgba(6, 10, 20, 0.34) 100%
-  );
-  z-index: 3;
-}
-
-/* Luminous Feathered Glass Light-Beam Divider */
-.aperture-divider {
-  width: 2px;
-  transform: translateX(-1px);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 252, 245, 0.94) 14%,
-    rgba(255, 252, 245, 0.94) 86%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  box-shadow:
-    0 0 16px rgba(255, 255, 255, 0.55),
-    0 0 28px rgba(0, 0, 0, 0.45);
-  z-index: 5;
-}
-
-/* Disable old v4 ::after brass handle in favor of sculpted Liquid Glass Lens Knob */
-.aperture-divider::after {
-  content: none !important;
-  display: none !important;
-}
-
-/* Sculpted Optical Liquid Glass Circular Lens Knob */
-.aperture-knob {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(1);
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(
-    circle at 32% 24%,
-    rgba(255, 255, 255, 0.56) 0%,
-    rgba(255, 255, 255, 0.22) 38%,
-    rgba(255, 255, 255, 0.10) 72%,
-    rgba(255, 255, 255, 0.24) 100%
-  );
-  backdrop-filter: blur(14px) saturate(210%) brightness(1.12);
-  -webkit-backdrop-filter: blur(14px) saturate(210%) brightness(1.12);
-  border: 1.25px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.42),
-    0 2px 6px rgba(0, 0, 0, 0.25),
-    inset 0 2px 3px rgba(255, 255, 255, 0.88),
-    inset 0 -3px 6px rgba(10, 16, 32, 0.34);
-  color: #ffffff;
-  transition: transform 0.28s var(--ease-stamp), box-shadow 0.28s ease;
-}
-
-.aperture-knob::before {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: 10px;
-  right: 10px;
-  height: 12px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent);
-  pointer-events: none;
-}
-
-.aperture-knob svg {
-  width: 22px;
-  height: 22px;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
-}
-
-.aperture-stage:hover .aperture-knob {
-  transform: translate(-50%, -50%) scale(1.07);
-}
-
-.aperture-stage.is-dragging .aperture-knob {
-  transform: translate(-50%, -50%) scale(1.15);
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.5),
-    0 0 0 6px rgba(255, 255, 255, 0.14),
-    inset 0 2px 4px rgba(255, 255, 255, 0.95),
-    inset 0 -3px 6px rgba(10, 16, 32, 0.35);
-}
-
-/* Smooth Auto-Dodging Liquid Glass Corner Badges */
-.aperture-badge {
-  top: 16px;
-  z-index: 6;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: linear-gradient(
-    160deg,
-    rgba(22, 28, 44, 0.44) 0%,
-    rgba(12, 16, 28, 0.32) 100%
-  );
-  backdrop-filter: blur(18px) saturate(195%) brightness(1.06);
-  -webkit-backdrop-filter: blur(18px) saturate(195%) brightness(1.06);
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.48);
-  color: rgba(255, 252, 246, 0.96);
-  font-size: 10.5px;
-  letter-spacing: 0.11em;
-  transition: opacity 0.28s ease, transform 0.28s var(--ease-paper);
-}
-
-.aperture-badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex: none;
-}
-
-.aperture-badge.left::before {
-  background: #7ab8ff;
-  box-shadow: 0 0 8px #7ab8ff;
-}
-
-.aperture-badge.right::before {
-  background: #f2b068;
-  box-shadow: 0 0 8px #f2b068;
-}
-
-.aperture-badge.is-faded {
-  opacity: 0;
-  transform: translateY(-4px);
-}
-
-/* Floating Liquid Glass Bottom Scrubber Capsule */
-.pull-tab-rail {
-  margin: -24px auto 0;
-  position: relative;
-  z-index: 8;
-  width: min(560px, calc(100% - 28px));
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 9px;
-  border-radius: 999px;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 253, 248, 0.78) 0%,
-    rgba(246, 241, 232, 0.58) 100%
-  );
-  backdrop-filter: blur(26px) saturate(210%) brightness(1.05);
-  -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.05);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 14px 36px rgba(10, 14, 24, 0.22),
-    0 2px 6px rgba(10, 14, 24, 0.10),
-    inset 0 1px 1px rgba(255, 255, 255, 0.92),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.06);
-}
-
-body.mood-twilight .pull-tab-rail,
-body.mood-lamp .pull-tab-rail,
-body.mood-cyber .pull-tab-rail {
-  background: linear-gradient(
-    160deg,
-    rgba(30, 40, 64, 0.68) 0%,
-    rgba(16, 22, 36, 0.56) 100%
-  );
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.46),
-    inset 0 1px 1px rgba(255, 255, 255, 0.34),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.35);
-}
-
-.aperture-snap-btn {
-  border: 1px solid transparent;
-  background: transparent;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: var(--page-fg);
-  opacity: 0.76;
-  white-space: nowrap;
-  transition: opacity 0.2s, background-color 0.2s, border-color 0.2s, transform 0.22s var(--ease-stamp);
-}
-
-.aperture-snap-btn:hover {
-  opacity: 1;
-  background: color-mix(in srgb, var(--page-fg) 8%, transparent);
-}
-
-.aperture-snap-btn.is-active {
-  opacity: 1;
-  background: color-mix(in srgb, var(--page-fg) 12%, transparent);
-  border-color: color-mix(in srgb, var(--page-fg) 16%, transparent);
-  font-weight: 600;
-}
-
-.aperture-snap-btn:active {
-  transform: scale(0.94);
-}
-
-.pull-tab-input {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #e7a258 0%, #c85c48 48%, #4b7ec9 100%);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
-}
-
-.pull-tab-input::-webkit-slider-thumb {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f4efe6 65%, #e2d8c8 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(25, 24, 22, 0.14),
-    inset 0 1px 2px #ffffff;
-  transition: transform 0.2s var(--ease-stamp);
-}
-
-.pull-tab-input::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-
-.pull-tab-input::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f4efe6 65%, #e2d8c8 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(25, 24, 22, 0.14);
-}
-
-/* 3. Liquid Glass Mt. Fuji Optical Viewfinder HUD */
-.vf-af-badge,
-.vf-scale-bar {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(14, 20, 34, 0.44);
-  backdrop-filter: blur(14px) saturate(185%);
-  -webkit-backdrop-filter: blur(14px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.32);
-}
-
-.viewfinder-plate.is-focused .vf-af-badge {
-  border-color: rgba(142, 226, 166, 0.65);
-  color: #a6f2bc;
-  box-shadow:
-    0 0 18px rgba(142, 226, 166, 0.24),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.4);
-}
-
-.vf-focus-btn,
-.vellum-toggle-btn {
-  border-radius: 999px;
-  background: var(--lg-surface);
-  backdrop-filter: blur(16px) saturate(185%);
-  -webkit-backdrop-filter: blur(16px) saturate(185%);
-  border: 1px solid var(--lg-rim-border);
-  box-shadow: var(--lg-pill-shadow);
-  padding: 6px 14px;
-  transition: transform 0.25s var(--ease-stamp), border-color 0.22s, color 0.22s, background 0.22s;
-}
-
-.vf-focus-btn:hover,
-.vellum-toggle-btn:hover {
-  transform: translateY(-1px);
-  border-color: var(--seal);
-}
-
-.vf-focus-btn:active,
-.vellum-toggle-btn:active {
-  transform: scale(0.95);
-}
-
-/* 4. Liquid Glass Vellum Guard Sheet Elevation */
-.vellum-stage {
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: var(--lg-shadow);
-}
-
-.vellum-flap {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 252, 245, 0.80) 0%,
-    rgba(244, 238, 226, 0.68) 52%,
-    rgba(255, 253, 248, 0.78) 100%
-  );
-  backdrop-filter: blur(16px) saturate(155%) brightness(1.04);
-  -webkit-backdrop-filter: blur(16px) saturate(155%) brightness(1.04);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 2px rgba(25, 24, 22, 0.08);
-}
-
-.vellum-flap-corner {
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: rgba(255, 253, 248, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 4px 14px rgba(20, 18, 14, 0.08);
-}
-
-/* 5. Apple Photos–Style Liquid Glass Darkroom Lightbox Controls */
-.lightbox-top {
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: linear-gradient(
-    160deg,
-    rgba(32, 38, 52, 0.62) 0%,
-    rgba(16, 19, 28, 0.50) 100%
-  );
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
-}
-
-.lightbox-nav {
-  background: linear-gradient(
-    160deg,
-    rgba(42, 48, 66, 0.56) 0%,
-    rgba(18, 22, 34, 0.44) 100%
-  );
-  backdrop-filter: blur(18px) saturate(195%);
-  -webkit-backdrop-filter: blur(18px) saturate(195%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.42);
-  transition: transform 0.24s var(--ease-stamp), background 0.2s, border-color 0.2s;
-}
-
-.lightbox-nav:hover {
-  transform: translateY(-50%) scale(1.08);
-}
-
-.lightbox-thumbs {
-  padding: 7px 10px;
-  border-radius: 16px;
-  background: linear-gradient(
-    160deg,
-    rgba(30, 35, 48, 0.62) 0%,
-    rgba(15, 18, 26, 0.52) 100%
-  );
-  backdrop-filter: blur(22px) saturate(190%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
-}
-
-.lb-thumb {
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-/* 6. Harmonized Frosted Paper-Glass Tactile Cards */
-.stamp-station,
-.chapter-pager-card,
-.darkroom-log-card,
-.elevation-card,
-.omikuji-card,
-.enaga-card,
-.miku-gacha,
-.bedside-card {
-  border-radius: 16px;
-  background: var(--lg-surface);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border: 1px solid var(--lg-rim-border);
-  box-shadow: var(--lg-shadow);
-}
-
-.editorial-link {
-  border-radius: 999px;
-}
-
-.chapter-next-thumb {
-  border-radius: 10px;
-}
-
-@media (max-width: 720px) {
-  .aperture-shell {
-    border-radius: 16px;
-    padding: 6px;
-  }
-
-  .aperture-stage {
-    border-radius: 11px;
-  }
-
-  .aperture-knob {
-    width: 42px;
-    height: 42px;
-  }
-
-  .aperture-badge {
-    top: 10px;
-    padding: 4px 10px;
-    font-size: 9.5px;
-  }
-
-  .aperture-badge.left { left: 10px; }
-  .aperture-badge.right { right: 10px; }
-
-  .pull-tab-rail {
-    margin-top: -18px;
-    width: calc(100% - 16px);
-    gap: 6px;
-    padding: 6px 7px;
-  }
-
-  .aperture-snap-btn {
-    padding: 5px 8px;
-    font-size: 9.5px;
-  }
-
-  .aperture-clock {
-    padding: 5px 12px;
-    font-size: 13px;
-  }
-}
-
-/* ==========================================================================
-   v6.0 PHYSICAL JAPANESE TECHO PAPER CRAFT × TRUE OPTICAL APPLE LIQUID GLASS
-   Separation of worlds:
-     1) Page canvas & artifacts = authentic cotton washi, Hobonichi 5mm grid,
-        torn washi masking tape, porous ink-grain stamps, serrated receipts,
-        die-cut travel vinyl stickers, lifted polaroid curl shadows.
-     2) Floating interactive UI = crystal-clear low-blur Liquid Glass with
-        Snell's Law SDF <feDisplacementMap> refraction + kinetic micro-UI.
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   PART A: TRUE PHYSICAL TECHO SCRAPBOOK LAYERED MATERIALITY
-   -------------------------------------------------------------------------- */
-
-/* 1. Restore pure tactile cotton/grid paper to content cards (NO milky glass on paper!) */
-.stamp-station,
-.chapter-pager-card,
-.darkroom-log-card,
-.elevation-card,
-.omikuji-card,
-.enaga-card,
-.miku-gacha,
-.bedside-card {
-  border-radius: 4px;
-  background: var(--paper-card);
+  height: 60px;
+  padding: 0 clamp(48px, 4.8vw, 68px) 0 clamp(18px, 3.6vw, 44px);
+  background: var(--page-bg);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border: 1px solid var(--paper-border);
-  box-shadow:
-    0 1px 2px rgba(25, 22, 16, 0.05),
-    0 10px 26px rgba(25, 22, 16, 0.07),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid var(--paper-border);
+  box-shadow: none;
 }
 
-body.mood-twilight .stamp-station,
-body.mood-twilight .chapter-pager-card,
-body.mood-twilight .darkroom-log-card,
-body.mood-twilight .elevation-card,
-body.mood-twilight .bedside-card,
-body.mood-lamp .stamp-station,
-body.mood-lamp .chapter-pager-card,
-body.mood-lamp .bedside-card {
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.28),
-    0 16px 38px rgba(0, 0, 0, 0.34),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+.book-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--page-fg);
 }
 
-/* 2. Authentic Hobonichi 5mm Techo Graph-Grid Paper on Sidenotes & Editorial Notes */
-.sidenote,
-.editorial-note {
-  position: relative;
-  background-color: color-mix(in srgb, var(--paper-card) 94%, #f4ecd8 6%);
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--page-fg) 5.5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--page-fg) 5.5%, transparent) 1px, transparent 1px);
-  background-size: 18px 18px;
-  box-shadow:
-    0 1px 2px rgba(20, 18, 14, 0.06),
-    0 12px 26px rgba(20, 18, 14, 0.08);
+.masthead-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
 }
 
-/* Translucent Torn Japanese Washi Tape pinning Hobonichi memo cards */
-.sidenote::before {
-  content: "";
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 82px;
-  height: 22px;
-  transform: translateX(-50%) rotate(-2.4deg);
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(222, 198, 160, 0.52) 0 6px,
-    rgba(238, 222, 194, 0.58) 6px 12px
-  );
-  border-top: 1px solid rgba(255, 255, 255, 0.42);
-  border-bottom: 1px solid rgba(80, 62, 40, 0.12);
-  box-shadow: 0 2px 5px rgba(25, 20, 14, 0.12);
-  clip-path: polygon(
-    3% 0%, 97% 0%, 100% 18%, 96% 36%, 100% 56%, 97% 78%, 100% 100%,
-    2% 100%, 0% 80%, 3% 58%, 0% 35%, 4% 16%
-  );
-  pointer-events: none;
-  z-index: 4;
+.brand-date {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--page-muted);
 }
 
-body.mood-twilight .sidenote::before,
-body.mood-lamp .sidenote::before {
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(182, 198, 226, 0.24) 0 6px,
-    rgba(218, 228, 245, 0.18) 6px 12px
-  );
+.brand-title {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--page-fg);
 }
 
-/* 3. Physical Torn Washi Tape Strips Pinning Curated Photographs */
-.washi-tape {
-  position: absolute;
-  z-index: 6;
-  height: 24px;
-  width: 96px;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2.2deg);
-  pointer-events: none;
-  clip-path: polygon(
-    2% 0%, 98% 0%, 96% 20%, 100% 42%, 97% 64%, 100% 86%, 97% 100%,
-    2% 100%, 0% 82%, 3% 60%, 0% 38%, 4% 18%
-  );
-  box-shadow: 0 3px 8px rgba(25, 20, 14, 0.15);
-  border-top: 1px solid rgba(255, 255, 255, 0.48);
-  backdrop-filter: blur(1px);
+.brand-short {
+  display: none;
 }
 
-.washi-tape.tape-ecru {
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 4px),
-    rgba(232, 214, 182, 0.68);
+.masthead-vertical {
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: var(--page-muted);
+  border-left: 1px solid var(--paper-border);
+  padding-left: 7px;
+  line-height: 1;
 }
 
-.washi-tape.tape-vermilion {
-  background:
-    repeating-linear-gradient(-45deg, rgba(200, 62, 43, 0.34) 0 5px, rgba(248, 232, 218, 0.56) 5px 10px);
-  transform: translateX(-50%) rotate(2.1deg);
-}
-
-.washi-tape.tape-indigo {
-  background:
-    repeating-linear-gradient(90deg, rgba(46, 77, 130, 0.36) 0 4px, rgba(232, 240, 250, 0.48) 4px 9px);
-  transform: translateX(-50%) rotate(-1.5deg);
-}
-
-.washi-tape.tape-corner {
-  width: 76px;
-  height: 22px;
-  top: -6px;
-  left: auto;
-  right: -14px;
-  transform: rotate(32deg);
-}
-
-/* Subtle Organic Print Curl Floor-Shadow under Pinned Scrapbook Plates */
-.photo-plate.is-taped {
-  position: relative;
-}
-
-.photo-plate.is-taped .photo-mount {
-  transform: rotate(var(--plate-tilt, -0.45deg));
-}
-
-.photo-plate.is-taped .photo-mount:hover {
-  transform: rotate(0deg) translateY(-4px);
-}
-
-.photo-plate.is-taped::before,
-.photo-plate.is-taped::after {
-  content: "";
-  position: absolute;
-  bottom: 42px;
-  width: 42%;
-  height: 18px;
-  background: rgba(18, 15, 10, 0.18);
-  filter: blur(8px);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.photo-plate.is-taped::before {
-  left: 12px;
-  transform: rotate(-2.5deg);
-}
-
-.photo-plate.is-taped::after {
-  right: 12px;
-  transform: rotate(2.5deg);
-}
-
-.photo-plate.is-taped .photo-mount {
-  position: relative;
-  z-index: 2;
-}
-
-/* 4. Authentic Porous Wooden-Block Ink-Grain Stamps (SVG #ink-stamp-grain) */
-.hanko-seal,
-.eki-stamp-btn.is-stamped,
-.pass-boarded-stamp {
+.book-seal-mini {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--seal);
+  border-radius: 0;
+  color: var(--seal);
+  font-size: 10.5px;
   filter: url(#ink-stamp-grain);
 }
 
-.hanko-seal {
-  z-index: 6;
-  background: rgba(248, 244, 235, 0.92);
-  box-shadow: 0 4px 16px rgba(20, 18, 14, 0.16);
+/* Flat Architectural Header Controls (Zero Pills, Zero Shadows) */
+.book-controls {
+  gap: 8px;
 }
 
-body:not(.mood-twilight):not(.mood-lamp):not(.mood-cyber) .eki-stamp-btn.is-stamped,
-body:not(.mood-twilight):not(.mood-lamp):not(.mood-cyber) .pass-boarded-stamp {
-  mix-blend-mode: multiply;
-}
-
-/* 5. Real Serrated Zigzag Thermal Receipt Paper (#dinerReceipt) */
-.diner-receipt {
-  border: none;
+.climate-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--paper-border);
   border-radius: 0;
-  overflow: visible;
-  margin-top: 8px;
-  margin-bottom: 8px;
-  padding: 24px 22px 26px;
-  background:
-    repeating-linear-gradient(180deg, rgba(25, 24, 22, 0.015) 0 2px, transparent 2px 5px),
-    #fbf8ef;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-.diner-receipt::before,
-.diner-receipt::after {
+.climate-chip {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 0;
+  border-right: 1px solid var(--paper-border);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--page-muted);
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.climate-chip:last-child {
+  border-right: none;
+}
+
+.climate-chip:hover {
+  color: var(--page-fg);
+}
+
+.climate-chip.is-active {
+  background: var(--page-fg);
+  color: var(--page-bg);
+}
+
+.discovery-pill {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--paper-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.book-btn {
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--paper-border);
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--page-fg);
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.book-btn:hover {
+  border-color: var(--page-fg);
+  color: var(--page-fg);
+  background: color-mix(in srgb, var(--page-fg) 6%, transparent);
+}
+
+.book-btn[aria-pressed="true"] {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: #ffffff;
+}
+
+/* Flat Minimalist Morphing Sun <-> Crescent Moon Editorial Toggle */
+.sky-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--paper-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--page-fg);
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  transition: border-color 0.22s, background-color 0.22s, color 0.22s;
+}
+
+.sky-toggle:hover {
+  border-color: var(--page-fg);
+  background: color-mix(in srgb, var(--page-fg) 6%, transparent);
+}
+
+.sky-morph-svg {
+  display: block;
+  overflow: visible;
+  transition: transform 0.55s cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+.sky-toggle[aria-checked="true"] .sky-morph-svg {
+  transform: rotate(-32deg);
+}
+
+.sky-morph-svg .sun-core {
+  transition: r 0.45s var(--ease-paper);
+}
+
+.sky-toggle[aria-checked="true"] .sky-morph-svg .sun-core {
+  r: 7.2px;
+}
+
+.sky-morph-svg .moon-mask-cut {
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate(0px, 0px);
+}
+
+.sky-toggle[aria-checked="true"] .sky-morph-svg .moon-mask-cut {
+  transform: translate(-8.5px, 1.5px);
+}
+
+.sky-morph-svg .sun-rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.45s var(--ease-paper), opacity 0.3s ease;
+  opacity: 1;
+}
+
+.sky-toggle[aria-checked="true"] .sky-morph-svg .sun-rays {
+  transform: scale(0.35) rotate(55deg);
+  opacity: 0;
+}
+
+.sky-morph-svg .night-sparks {
+  transform-origin: 18px 8px;
+  transform: scale(0.2);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-stamp) 0.14s, opacity 0.35s ease 0.12s;
+}
+
+.sky-toggle[aria-checked="true"] .sky-morph-svg .night-sparks {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Minimal Flat Vinyl Disc Icon */
+.vinyl-disc {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.5px solid currentColor;
+  position: relative;
+  display: inline-block;
+}
+
+.vinyl-disc::after {
   content: "";
   position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--seal);
+}
+
+.book-btn[aria-pressed="true"] .vinyl-disc::after {
+  background: #ffffff;
+}
+
+.book-btn.is-playing .vinyl-disc {
+  border-style: dashed;
+  animation: flatVinylSpin 3.6s linear infinite;
+}
+
+@keyframes flatVinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Flat Bookmark Ribbon */
+.bookmark-ribbon {
+  width: 22px;
+  height: 46px;
+  box-shadow: none;
+  background: var(--seal);
+  font-size: 10.5px;
+  padding-top: 8px;
+}
+
+.bookmark-ribbon:hover {
+  height: 54px;
+  filter: none;
+}
+
+/* 2. Flat Architectural Chapter Index Bar + Gliding 2px Vermilion Underline */
+.chapter-ribbon {
+  top: 60px;
+  padding: 0 clamp(18px, 3.6vw, 44px);
+  height: 42px;
+  gap: 6px;
+  background: var(--page-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--paper-border);
+  box-shadow: none;
+}
+
+.chapter-ribbon.has-glider .chapter-tab,
+.chapter-tab {
+  height: 42px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--page-muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  transition: color 0.2s ease;
+}
+
+.chapter-tab:hover:not(.is-active) {
+  transform: none;
+  background: transparent;
+  border-color: transparent;
+  color: var(--page-fg);
+}
+
+.chapter-ribbon.has-glider .chapter-tab.is-active,
+.chapter-tab.is-active {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--page-fg);
+  font-weight: 700;
+}
+
+.chapter-tab.is-active b {
+  color: var(--seal);
+}
+
+/* Razor-Sharp Gliding 2px Vermilion Magazine Underline */
+.chapter-glass-glider {
+  position: absolute;
+  top: auto;
+  bottom: 0;
   left: 0;
-  right: 0;
-  height: 8px;
+  height: 2px;
+  border: none;
+  border-radius: 0;
+  background: var(--seal);
+  box-shadow: none;
   pointer-events: none;
-  background-size: 14px 8px;
-  background-repeat: repeat-x;
+  z-index: 3;
+  transition:
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+  opacity: 0;
 }
 
-.diner-receipt::before {
-  top: -8px;
-  background-image:
-    linear-gradient(135deg, transparent 50%, #fbf8ef 50%),
-    linear-gradient(225deg, transparent 50%, #fbf8ef 50%);
-  background-position: 0 0, 7px 0;
+/* 3. Pure Flat Figure 1 Cover Spread & Transparent Open-Ring Hanko Seal */
+.cover-spread {
+  padding-top: clamp(120px, 13vh, 152px);
 }
 
-.diner-receipt::after {
-  bottom: -8px;
-  background-image:
-    linear-gradient(45deg, transparent 50%, #fbf8ef 50%),
-    linear-gradient(315deg, transparent 50%, #fbf8ef 50%);
-  background-position: 0 0, 7px 0;
+.cover-title {
+  letter-spacing: -0.025em;
+  text-shadow: none;
 }
 
-/* 6. Die-Cut Vinyl Travel Stickers on Chapter Covers */
+.cover-lead {
+  color: color-mix(in srgb, var(--page-fg) 78%, transparent);
+}
+
+/* Flush Sharp Edge-to-Edge Cover Photo (Exact Figure 1!) */
+.cover-plate-frame {
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--paper-border);
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.cover-plate-frame img {
+  border: none;
+}
+
+body.mood-twilight .cover-plate-frame,
+body.mood-lamp .cover-plate-frame,
+body.mood-cyber .cover-plate-frame {
+  box-shadow: none;
+}
+
+/* Figure 1 Signature Transparent Open-Ring Vermilion Hanko Seal */
+.hanko-seal {
+  right: -18px;
+  bottom: 18px;
+  width: 92px;
+  height: 92px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid var(--seal);
+  box-shadow: none;
+  filter: url(#ink-stamp-grain);
+  z-index: 6;
+}
+
+.hanko-seal::after {
+  inset: 5px;
+  border: 1px solid var(--seal);
+  opacity: 0.65;
+}
+
+/* Flat Architectural Cover Stamp & Issue Tag Row */
 .techo-sticker-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
+  align-items: stretch;
+  gap: 12px;
   margin-bottom: 24px;
+}
+
+.postage-stamp {
+  border-radius: 0;
+  transform: none;
+  box-shadow: none;
+  background: var(--paper-card);
+  color: var(--page-fg);
+  border: 1px solid var(--paper-border);
+  outline: none;
+  padding: 10px 14px;
+}
+
+.postage-stamp:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--page-fg);
+}
+
+.postage-stamp-art {
+  background: var(--seal);
+  border: none;
+  width: 38px;
+  height: 44px;
 }
 
 .techo-sticker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--sticker-bg, #1f3d6e);
-  color: #fbf8f1;
-  border: 3px solid #fffdf8;
-  box-shadow:
-    0 2px 5px rgba(20, 18, 14, 0.18),
-    0 8px 18px rgba(20, 18, 14, 0.14);
+  padding: 8px 14px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--page-fg);
+  border: 1px solid var(--paper-border);
+  border-left: 3px solid var(--seal);
+  box-shadow: none;
   font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  transform: rotate(var(--sticker-rot, 2.8deg));
-  transition: transform 0.38s var(--ease-stamp), box-shadow 0.35s ease;
+  transform: none;
   user-select: none;
-}
-
-.techo-sticker:hover {
-  transform: rotate(0deg) translateY(-3px) scale(1.04);
-  box-shadow:
-    0 4px 10px rgba(20, 18, 14, 0.22),
-    0 14px 26px rgba(20, 18, 14, 0.18);
 }
 
 .techo-sticker i {
   font-style: normal;
-  font-size: 13px;
+  color: var(--seal);
+  font-size: 12px;
 }
 
-/* 7. Delicate Hand-Bound Book Spine Seam & Letterpress Heading Depth */
+/* Sharp Rectangular Print Buttons (Zero Rounded Pills) */
+.editorial-link {
+  border-radius: 0;
+  padding: 10px 18px;
+  box-shadow: none;
+}
+
+.editorial-link:hover {
+  background: var(--page-fg);
+  border-color: var(--page-fg);
+  color: var(--page-bg);
+}
+
+.editorial-link.ghost:hover {
+  border-color: var(--page-fg);
+  color: var(--page-fg);
+  background: transparent;
+}
+
+/* 4. Pure Flat Print Plates (Zero Box-Shadows, Zero Thick Mats, Razor-Sharp Figure 1 Edges) */
+.photo-mount {
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--paper-border);
+  box-shadow: none;
+  border-radius: 0;
+  transition: border-color 0.25s ease;
+}
+
+.photo-mount::before,
+.photo-mount::after {
+  display: none;
+}
+
+.photo-mount:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--page-fg) 38%, transparent);
+}
+
+body.mood-twilight .photo-mount,
+body.mood-lamp .photo-mount,
+body.mood-cyber .photo-mount {
+  box-shadow: none;
+}
+
+.photo-mount img {
+  border: none;
+  transition: filter 0.35s ease, opacity 0.45s ease;
+}
+
+.photo-mount:hover img {
+  filter: contrast(1.03);
+}
+
+.photo-hero-spread .photo-mount {
+  padding: 0;
+}
+
+.photo-plate figcaption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--paper-border);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.photo-plate figcaption .plate-fig-no {
+  color: var(--page-fg);
+  font-weight: 700;
+  margin-right: 0;
+  letter-spacing: 0.14em;
+}
+
+.photo-plate figcaption code {
+  border-radius: 0;
+  border: 1px solid var(--paper-border);
+  padding: 2px 6px;
+  font-size: 9.5px;
+}
+
+/* 5. Pure Flat 35mm Contact Filmstrip */
+.film-contact-wrap {
+  border-top: 1px solid var(--page-fg);
+  border-bottom: 1px solid var(--paper-border);
+  padding: 16px 0 18px;
+}
+
+.film-sprockets {
+  height: 6px;
+  opacity: 0.2;
+  border-radius: 0;
+}
+
+.film-frame-code {
+  color: var(--page-muted);
+  border-bottom: 1px dashed var(--paper-border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+/* 6. Flat Architectural Editorial Before / After Comparison Slider */
+.twilight-aperture-wrap {
+  margin: 48px 0 54px;
+}
+
+.aperture-header {
+  align-items: flex-end;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--paper-border);
+  margin-bottom: 16px;
+}
+
+.aperture-clock {
+  padding: 4px 10px;
+  border-radius: 0;
+  border: 1px solid var(--paper-border);
+  background: transparent;
+  box-shadow: none;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+
+.aperture-shell {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.aperture-stage {
+  border-radius: 0;
+  border: 1px solid var(--paper-border);
+  box-shadow: none;
+  cursor: ew-resize;
+}
+
+.aperture-divider {
+  width: 1.5px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: none;
+  z-index: 5;
+}
+
+.aperture-divider::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Crisp Minimalist Flat Square Architectural Handle */
+.aperture-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  background: #f6f3ec;
+  color: #171614;
+  border: 1px solid #171614;
+  box-shadow: none;
+  transition: transform 0.2s var(--ease-paper), background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.aperture-knob svg {
+  width: 16px;
+  height: 16px;
+}
+
+.aperture-stage:hover .aperture-knob,
+.aperture-stage.is-dragging .aperture-knob {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+/* Crisp Flat Typographic Corner Tags */
+.aperture-badge {
+  top: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 0;
+  background: rgba(18, 21, 30, 0.84);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+  color: #f6f3ec;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  transition: opacity 0.22s ease;
+}
+
+.aperture-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  flex: none;
+}
+
+.aperture-badge.left::before { background: #7ab8ff; }
+.aperture-badge.right::before { background: #e8a45c; }
+
+.aperture-badge.is-faded {
+  opacity: 0;
+}
+
+/* Flat Architectural Scrubber Bar Flush Below Photo */
+.pull-tab-rail {
+  margin: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 0;
+  border: 1px solid var(--paper-border);
+  border-top: none;
+  background: var(--paper-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.aperture-snap-btn {
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  padding: 4px 2px;
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--page-muted);
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.aperture-snap-btn:hover {
+  color: var(--page-fg);
+}
+
+.aperture-snap-btn.is-active {
+  color: var(--page-fg);
+  border-bottom-color: var(--seal);
+  font-weight: 600;
+}
+
+.pull-tab-input {
+  height: 2px;
+  border-radius: 0;
+  background: linear-gradient(90deg, #d6934c 0%, var(--seal) 50%, #3d6cb0 100%);
+}
+
+.pull-tab-input::-webkit-slider-thumb {
+  width: 12px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--seal);
+  border: none;
+  box-shadow: none;
+}
+
+.pull-tab-input::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--seal);
+  border: none;
+  box-shadow: none;
+}
+
+/* 7. Pure Flat Print Cards, Notes, Receipts, Stamps & Vellum */
+.sidenote,
+.editorial-note {
+  border-radius: 0;
+  box-shadow: none;
+  background-color: var(--paper-card);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--page-fg) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--page-fg) 4.5%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.transit-ticket {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--paper-card);
+  color: var(--page-fg);
+  border: 1px solid var(--paper-border);
+  border-left: 3px solid var(--seal);
+}
+
+.transit-ticket:hover {
+  transform: none;
+}
+
+.stamp-station,
+.chapter-pager-card,
+.darkroom-log-card,
+.elevation-card,
+.omikuji-card,
+.enaga-card,
+.miku-gacha,
+.bedside-card,
+.boarding-pass-card,
+.pass-body,
+.pass-stub,
+.vellum-stage {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.stamp-station,
+.chapter-pager-card,
+.darkroom-log-card,
+.elevation-card,
+.omikuji-card,
+.enaga-card,
+.miku-gacha,
+.bedside-card {
+  background: var(--paper-card);
+  border: 1px solid var(--paper-border);
+}
+
+.eki-stamp-btn.is-stamped,
+.pass-boarded-stamp {
+  filter: url(#ink-stamp-grain);
+}
+
+/* Flat Crisp Serrated Thermal Receipt */
+.diner-receipt {
+  border: 1px solid var(--paper-border);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
+  overflow: visible;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding: 22px 20px 24px;
+  background: #fbf8ef;
+  box-shadow: none;
+}
+
+.diner-receipt::before,
+.diner-receipt::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 7px;
+  pointer-events: none;
+  background-size: 12px 7px;
+  background-repeat: repeat-x;
+}
+
+.diner-receipt::before {
+  top: -7px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, #fbf8ef 50%),
+    linear-gradient(225deg, transparent 50%, #fbf8ef 50%);
+  background-position: 0 0, 6px 0;
+}
+
+.diner-receipt::after {
+  bottom: -7px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #fbf8ef 50%),
+    linear-gradient(315deg, transparent 50%, #fbf8ef 50%);
+  background-position: 0 0, 6px 0;
+}
+
+/* Flat Matte Viewfinder HUD & Vellum Toggle */
+.vf-focus-btn,
+.vellum-toggle-btn {
+  border-radius: 0;
+  border: 1px solid var(--paper-border);
+  background: transparent;
+  box-shadow: none;
+  padding: 5px 12px;
+}
+
+.vf-focus-btn:hover,
+.vellum-toggle-btn:hover {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: #ffffff;
+}
+
+.vellum-flap {
+  background: rgba(246, 243, 236, 0.92);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* 8. Pure Flat Matte Exhibition Lightbox (Zero Glass, Sharp Square Print Frames) */
+.lightbox {
+  background: #0e0f12;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.lightbox-top {
+  padding: 8px 0 12px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  box-shadow: none;
+}
+
+.accordion-close {
+  border-radius: 0;
+}
+
+.lightbox-nav {
+  border-radius: 0;
+  width: 38px;
+  height: 52px;
+  background: rgba(14, 15, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+}
+
+.lightbox-viewport img {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.lightbox-thumbs {
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 0 4px;
+  box-shadow: none;
+}
+
+.lb-thumb {
+  border-radius: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.lb-thumb.is-active {
+  border-color: var(--seal);
+  box-shadow: none;
+}
+
+.chapter-next-thumb {
+  border-radius: 0;
+  padding: 0;
+  border: 1px solid var(--paper-border);
+}
+
+/* 9. Delicate Figure 1 Book Spine Hairline & Mobile Harmony (375px single row!) */
 @media (min-width: 1081px) {
   .book-main::before {
     content: "";
     position: fixed;
-    top: 0;
+    top: 60px;
     bottom: 0;
     left: clamp(148px, 11.2vw, 166px);
     width: 1px;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      color-mix(in srgb, var(--page-fg) 9%, transparent) 12%,
-      color-mix(in srgb, var(--page-fg) 9%, transparent) 88%,
-      transparent 100%
-    );
+    background: var(--paper-border);
     pointer-events: none;
     z-index: 40;
   }
 }
 
-.cover-title,
-.chapter-header h2 {
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+@media (max-width: 960px) {
+  .climate-group,
+  .discovery-pill {
+    display: none;
+  }
 }
 
-body.mood-twilight .cover-title,
-body.mood-twilight .chapter-header h2,
-body.mood-lamp .cover-title,
-body.mood-lamp .chapter-header h2 {
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.42);
-}
-
-/* --------------------------------------------------------------------------
-   PART B: TRUE APPLE OPTICAL LIQUID GLASS (LOW-BLUR CLEAR REFRACTION)
-   -------------------------------------------------------------------------- */
-
-/* Crystal-Clear Low-Blur Liquid Glass Tokens (NOT milky frosted plastic!) */
-:root {
-  --lg-clear-bg: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(255, 252, 246, 0.18) 48%,
-    rgba(255, 255, 255, 0.34) 100%
-  );
-  --lg-clear-rim:
-    inset 0 1px 0.8px rgba(255, 255, 255, 0.94),
-    inset 0 -1px 1px rgba(120, 152, 195, 0.22),
-    inset 1px 0 0.8px rgba(255, 240, 220, 0.52),
-    inset -1px 0 0.8px rgba(185, 220, 255, 0.42),
-    0 8px 24px rgba(24, 20, 14, 0.08),
-    0 1px 3px rgba(24, 20, 14, 0.05);
-}
-
-body.mood-twilight,
-body.mood-lamp,
-body.mood-cyber {
-  --lg-clear-bg: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(20, 30, 52, 0.22) 52%,
-    rgba(195, 224, 255, 0.14) 100%
-  );
-  --lg-clear-rim:
-    inset 0 1px 0.8px rgba(255, 255, 255, 0.48),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.36),
-    inset 1px 0 0.8px rgba(255, 214, 170, 0.22),
-    inset -1px 0 0.8px rgba(130, 198, 255, 0.28),
-    0 10px 28px rgba(0, 0, 0, 0.36),
-    0 1px 3px rgba(0, 0, 0, 0.24);
-}
-
-.book-header {
-  background: color-mix(in srgb, var(--page-bg) 56%, transparent);
-  backdrop-filter: blur(14px) saturate(195%) brightness(1.03);
-  -webkit-backdrop-filter: blur(14px) saturate(195%) brightness(1.03);
-}
-
-/* Crystal Liquid Glass Floating Pills with Pointer Specular Glint */
-.book-btn,
-.climate-group,
-.discovery-pill {
-  position: relative;
-  overflow: hidden;
-  background: var(--lg-clear-bg);
-  backdrop-filter: blur(6px) saturate(200%) brightness(1.04);
-  -webkit-backdrop-filter: blur(6px) saturate(200%) brightness(1.04);
-  border: 1px solid rgba(255, 255, 255, 0.56);
-  box-shadow: var(--lg-clear-rim);
-}
-
-body.mood-twilight .book-btn,
-body.mood-twilight .climate-group,
-body.mood-twilight .discovery-pill,
-body.mood-lamp .book-btn,
-body.mood-lamp .climate-group,
-body.mood-lamp .discovery-pill {
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.book-btn::before,
-.pull-tab-rail::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    90px circle at var(--gx, 28%) var(--gy, 12%),
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(255, 255, 255, 0.08) 45%,
-    transparent 75%
-  );
-  opacity: 0.72;
-  transition: opacity 0.25s ease;
-}
-
-body.mood-twilight .book-btn::before,
-body.mood-twilight .pull-tab-rail::before,
-body.mood-lamp .book-btn::before {
-  background: radial-gradient(
-    110px circle at var(--gx, 28%) var(--gy, 12%),
-    rgba(255, 255, 255, 0.26) 0%,
-    rgba(165, 215, 255, 0.08) 48%,
-    transparent 78%
-  );
-}
-
-/* Real Chromium SVG <feDisplacementMap> Refraction Upgrade (Progressive Enhancement!) */
-html.has-svg-backdrop .aperture-knob {
-  backdrop-filter: url(#lg-lens-knob) saturate(165%) brightness(1.08);
-}
-
-html.has-svg-backdrop .pull-tab-rail,
-html.has-svg-backdrop .lightbox-top,
-html.has-svg-backdrop .lightbox-thumbs {
-  backdrop-filter: url(#lg-lens-dock) blur(3px) saturate(190%);
-}
-
-html.has-svg-backdrop .chapter-glass-glider {
-  backdrop-filter: url(#lg-lens-pill) blur(1.5px) saturate(190%);
-}
-
-/* Crystal-Clear Convex Magnifying Lens Knob on Before/After Aperture */
-.aperture-knob {
-  width: 54px;
-  height: 54px;
-  background: radial-gradient(
-    circle at 30% 22%,
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(255, 255, 255, 0.06) 46%,
-    rgba(255, 255, 255, 0.02) 72%,
-    rgba(195, 228, 255, 0.24) 100%
-  );
-  backdrop-filter: blur(2.5px) saturate(215%) brightness(1.1);
-  -webkit-backdrop-filter: blur(2.5px) saturate(215%) brightness(1.1);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.44),
-    inset 0 2px 3px rgba(255, 255, 255, 0.94),
-    inset 1.5px 0 3px rgba(255, 195, 150, 0.42),
-    inset -1.5px 0 3px rgba(130, 205, 255, 0.52),
-    inset 0 -3px 6px rgba(10, 18, 36, 0.36);
-}
-
-/* Overhanging Crystal-Clear Liquid Glass Slider Droplet (Voicu Apostol style) */
-.pull-tab-rail {
-  overflow: visible;
-  background: var(--lg-clear-bg);
-  backdrop-filter: blur(10px) saturate(205%) brightness(1.05);
-  -webkit-backdrop-filter: blur(10px) saturate(205%) brightness(1.05);
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  box-shadow:
-    0 16px 40px rgba(10, 14, 24, 0.26),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-    inset 1px 0 1px rgba(255, 224, 190, 0.45),
-    inset -1px 0 1px rgba(165, 215, 255, 0.48),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.08);
-}
-
-body.mood-twilight .pull-tab-rail,
-body.mood-lamp .pull-tab-rail {
-  border-color: rgba(255, 255, 255, 0.26);
-  box-shadow:
-    0 18px 44px rgba(0, 0, 0, 0.48),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.46),
-    inset 1px 0 1px rgba(255, 200, 155, 0.24),
-    inset -1px 0 1px rgba(135, 200, 255, 0.32),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.35);
-}
-
-.pull-tab-input::-webkit-slider-thumb {
-  width: 36px;
-  height: 24px;
-  border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.16) 52%,
-    rgba(255, 255, 255, 0.36) 100%
-  );
-  backdrop-filter: blur(2px) saturate(220%) brightness(1.12);
-  -webkit-backdrop-filter: blur(2px) saturate(220%) brightness(1.12);
-  border: 1.25px solid rgba(255, 255, 255, 0.92);
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.32),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
-    inset 1.5px 0 2px rgba(255, 205, 165, 0.45),
-    inset -1.5px 0 2px rgba(145, 210, 255, 0.52),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.18);
-}
-
-.pull-tab-input::-moz-range-thumb {
-  width: 36px;
-  height: 24px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.34);
-  border: 1.25px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32), inset 0 1.5px 2px #fff;
-}
-
-/* --------------------------------------------------------------------------
-   PART C: KINETIC MICRO-INTERACTIONS (SUN<->MOON SKY TOGGLE, VINYL, GLIDER)
-   -------------------------------------------------------------------------- */
-
-/* 1. Bespoke Animated Sun <-> Crescent Moon + Clouds + Twinkling Stars Switch */
-.sky-toggle {
-  position: relative;
-  width: 62px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  border-radius: 999px;
-  background: transparent;
-  flex-shrink: 0;
-  overflow: hidden;
-  box-shadow:
-    0 4px 14px rgba(20, 35, 65, 0.18),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.16);
-  transition: transform 0.24s var(--ease-stamp), border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-.sky-toggle:hover {
-  transform: translateY(-1px) scale(1.03);
-}
-
-.sky-toggle:active {
-  transform: scale(0.94);
-}
-
-.sky-toggle[aria-checked="true"] {
-  border-color: rgba(175, 212, 255, 0.36);
-  box-shadow:
-    0 6px 18px rgba(6, 12, 30, 0.48),
-    inset 0 1px 1.5px rgba(195, 224, 255, 0.38),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.45);
-}
-
-.sky-track {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(135deg, #4b9ce2 0%, #86c5f4 58%, #d7ecfc 100%);
-  transition: background 0.65s var(--ease-paper);
-  overflow: hidden;
-}
-
-.sky-toggle[aria-checked="true"] .sky-track {
-  background: linear-gradient(135deg, #0b1329 0%, #16254a 60%, #243b6b 100%);
-}
-
-/* Drifting Daytime Clouds */
-.sky-clouds {
-  position: absolute;
-  inset: 0;
-  transition: transform 0.62s var(--ease-paper), opacity 0.45s ease;
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.sky-clouds svg,
-.sky-stars svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.sky-toggle[aria-checked="true"] .sky-clouds {
-  transform: translateY(18px);
-  opacity: 0;
-}
-
-/* Twinkling Night Stars */
-.sky-stars {
-  position: absolute;
-  inset: 0;
-  transform: translateY(-14px);
-  opacity: 0;
-  transition: transform 0.62s var(--ease-paper), opacity 0.45s ease;
-}
-
-.sky-toggle[aria-checked="true"] .sky-stars {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.sky-toggle[aria-checked="true"] .s1 { animation: starTwinkle 2.2s ease-in-out infinite alternate; }
-.sky-toggle[aria-checked="true"] .s2 { animation: starTwinkle 1.8s ease-in-out 0.5s infinite alternate; }
-.sky-toggle[aria-checked="true"] .s3 { animation: starTwinkle 2.6s ease-in-out 0.9s infinite alternate; }
-
-@keyframes starTwinkle {
-  0%   { opacity: 0.45; transform: scale(0.86); transform-origin: center; }
-  100% { opacity: 1; transform: scale(1.12); transform-origin: center; }
-}
-
-/* Morphing Sun <-> Cratered Moon Orb */
-.sky-orb {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  transform: translateX(0) rotate(0deg);
-  transition: transform 0.62s cubic-bezier(0.34, 1.46, 0.64, 1);
-}
-
-.sky-toggle[aria-checked="true"] .sky-orb {
-  transform: translateX(30px) rotate(-28deg);
-}
-
-.orb-halo {
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 224, 130, 0.55) 0%, rgba(255, 224, 130, 0) 70%);
-  transition: background 0.55s ease, transform 0.55s ease;
-}
-
-.sky-toggle[aria-checked="true"] .orb-halo {
-  background: radial-gradient(circle, rgba(190, 220, 255, 0.42) 0%, rgba(190, 220, 255, 0) 72%);
-  transform: scale(1.12);
-}
-
-.orb-sun-rays {
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(255, 240, 178, 0.78);
-  animation: slowSpin 16s linear infinite;
-  transition: opacity 0.35s ease, transform 0.45s ease;
-}
-
-.sky-toggle[aria-checked="true"] .orb-sun-rays {
-  opacity: 0;
-  transform: scale(0.4);
-}
-
-.orb-body {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #fff7cc 0%, #ffd25c 58%, #f09e30 100%);
-  box-shadow:
-    0 2px 6px rgba(180, 95, 10, 0.36),
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.85);
-  overflow: hidden;
-  transition: background 0.55s ease, box-shadow 0.55s ease;
-}
-
-.sky-toggle[aria-checked="true"] .orb-body {
-  background: radial-gradient(circle at 30% 28%, #f7faff 0%, #d4dfef 62%, #9eb0c9 100%);
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.45),
-    inset -4px -2px 5px rgba(32, 46, 74, 0.38),
-    inset 1px 1px 1.5px rgba(255, 255, 255, 0.9);
-}
-
-.moon-crater {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(112, 128, 154, 0.42);
-  box-shadow: inset 0 1px 1px rgba(45, 58, 82, 0.32);
-  opacity: 0;
-  transform: scale(0.2);
-  transition: opacity 0.45s ease 0.14s, transform 0.48s var(--ease-stamp) 0.12s;
-}
-
-.moon-crater.c1 { width: 6px; height: 6px; top: 5px; left: 5px; }
-.moon-crater.c2 { width: 4px; height: 4px; top: 13px; left: 11px; }
-.moon-crater.c3 { width: 3px; height: 3px; top: 6px; left: 14px; }
-
-.sky-toggle[aria-checked="true"] .moon-crater {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* 2. Spinning Micro-Vinyl Record inside Liquid Glass Music Pill */
-.vinyl-disc {
-  position: relative;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  flex: none;
-  background:
-    radial-gradient(circle, var(--seal) 0 2.4px, #1f1d1a 2.6px 4.2px, #35312c 4.4px 5.2px, #191816 5.4px 100%);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.35),
-    inset 0 0 2px rgba(255, 255, 255, 0.24);
-  transition: transform 0.3s ease;
-}
-
-.vinyl-disc::after {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 25deg,
-    transparent 0 40deg,
-    rgba(255, 255, 255, 0.38) 60deg,
-    transparent 85deg 220deg,
-    rgba(255, 255, 255, 0.28) 245deg,
-    transparent 275deg
-  );
-}
-
-.book-btn.is-playing .vinyl-disc {
-  animation: slowSpin 3.2s linear infinite;
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.72), 0 0 10px rgba(255, 224, 210, 0.55);
-}
-
-@keyframes slowSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* 3. Gliding Spring-Physics Liquid Glass Pill Indicator on Chapter Ribbon */
-.chapter-ribbon {
-  position: fixed;
-}
-
-.chapter-glass-glider {
-  position: absolute;
-  top: 7px;
-  left: 0;
-  height: 32px;
-  border-radius: 999px;
-  background: var(--lg-gem-red);
-  border: 1px solid rgba(255, 224, 212, 0.44);
-  box-shadow:
-    0 6px 18px rgba(200, 62, 43, 0.34),
-    inset 0 1.5px 1px rgba(255, 232, 222, 0.62),
-    inset 0 -1.5px 2px rgba(118, 22, 12, 0.32);
-  pointer-events: none;
-  z-index: 1;
-  transition:
-    transform 0.52s cubic-bezier(0.32, 1.24, 0.42, 1),
-    width 0.46s cubic-bezier(0.32, 1.24, 0.42, 1),
-    opacity 0.25s ease;
-  opacity: 0;
-}
-
-.chapter-ribbon.has-glider .chapter-tab {
-  position: relative;
-  z-index: 2;
-}
-
-.chapter-ribbon.has-glider .chapter-tab.is-active {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  color: #ffffff;
-}
-
-/* Mobile Header Harmony with Kinetic Sun<->Moon Switch (375px crisp single row!) */
 @media (max-width: 720px) {
   .book-header {
-    padding: 0 10px;
+    height: 52px;
+    padding: 0 12px;
     gap: 6px;
+  }
+
+  .masthead-vertical,
+  .brand-full {
+    display: none;
+  }
+
+  .brand-short {
+    display: inline;
+    font-size: 13.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .brand-date {
+    font-size: 8px;
   }
 
   .book-controls {
     gap: 5px;
   }
 
-  .sky-toggle {
-    width: 52px;
-    height: 28px;
-  }
-
-  .sky-orb {
-    top: 3px;
-    left: 3px;
-    width: 20px;
-    height: 20px;
-  }
-
-  .sky-toggle[aria-checked="true"] .sky-orb {
-    transform: translateX(24px) rotate(-28deg);
-  }
-
+  .sky-toggle,
   .book-btn {
     height: 28px;
-    padding: 0 8px;
+    padding: 0 7px;
     font-size: 10.5px;
     gap: 4px;
   }
 
-  .vinyl-disc {
-    width: 12px;
-    height: 12px;
+  .chapter-ribbon {
+    top: 52px;
+    height: 38px;
+    padding: 0 10px;
   }
 
-  .chapter-glass-glider {
-    top: 6px;
-    height: 30px;
+  .chapter-ribbon.has-glider .chapter-tab,
+  .chapter-tab {
+    height: 38px;
+    padding: 0 9px;
+    font-size: 10.5px;
+  }
+
+  .cover-spread {
+    padding-top: 112px;
+  }
+
+  .hanko-seal {
+    right: 6px;
+    bottom: 6px;
+    width: 74px;
+    height: 74px;
+  }
+
+  .aperture-badge {
+    top: 10px;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .aperture-badge.left { left: 10px; }
+  .aperture-badge.right { right: 10px; }
+
+  .pull-tab-rail {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .aperture-snap-btn {
+    font-size: 9.5px;
   }
 }
+
 
 
 
