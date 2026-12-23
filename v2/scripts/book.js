@@ -46,7 +46,7 @@
     window.__v2Book.discovered = [...discovered];
     try { localStorage.setItem(STORAGE_DISC, JSON.stringify([...discovered])); } catch (_) {}
     const el = $('#discoveryCount');
-    if (el) el.textContent = `${discovered.size}/13`;
+    if (el) el.textContent = `${discovered.size}/11`;
   }
 
   function syncAllStampUI() {
@@ -148,23 +148,58 @@
   mapBackdrop?.addEventListener('click', (e) => { if (e.target === mapBackdrop) closeMap(); });
 
   /* ------------------------------------------------------------------------
-     Uncropped Gallery Lightbox
+     Exhibition Darkroom Lightbox (Uncropped + 2x Loupe + Swipe + Filmstrip Rail)
      ------------------------------------------------------------------------ */
   const lightbox = $('#lightbox');
   const lbImg = $('#lightboxImg');
+  const lbViewport = $('#lightboxViewport');
+  const lbStage = $('#lightboxStage');
+  const lbZoomBtn = $('#lightboxZoomBtn');
+  const lbThumbs = $('#lightboxThumbs');
   const lbCaption = $('#lightboxCaption');
   const lbCounter = $('#lightboxCounter');
   let zoomableImgs = [];
   let lbIdx = 0;
 
+  function setLightboxZoom(zoomed) {
+    if (!lbViewport) return;
+    lbViewport.classList.toggle('is-zoomed', Boolean(zoomed));
+    if (lbZoomBtn) {
+      lbZoomBtn.setAttribute('aria-pressed', String(Boolean(zoomed)));
+      lbZoomBtn.textContent = zoomed ? '还原 1×' : '放大 2×';
+    }
+    if (!zoomed) lbViewport.scrollTo({ top: 0, left: 0 });
+  }
+
+  function buildLightboxThumbs() {
+    if (!lbThumbs) return;
+    lbThumbs.innerHTML = zoomableImgs.map((img, i) => `
+      <button type="button" class="lb-thumb" data-lb-idx="${i}" aria-label="查看第 ${i + 1} 张">
+        <img src="${escAttr(img.getAttribute('src') || '')}" alt="" loading="lazy">
+      </button>`).join('');
+    $$('[data-lb-idx]', lbThumbs).forEach((btn) => {
+      btn.addEventListener('click', () => renderLightbox(Number(btn.dataset.lbIdx)));
+    });
+  }
+
   function renderLightbox(idx) {
     if (!zoomableImgs.length || !lbImg) return;
+    setLightboxZoom(false);
     lbIdx = (idx + zoomableImgs.length) % zoomableImgs.length;
     const t = zoomableImgs[lbIdx];
     lbImg.src = t.currentSrc || t.src;
     lbImg.alt = t.alt || '';
     if (lbCaption) lbCaption.textContent = t.dataset.caption || t.alt || '';
-    if (lbCounter) lbCounter.textContent = `${String(lbIdx + 1).padStart(2, '0')} / ${String(zoomableImgs.length).padStart(2, '0')}`;
+    const ch = CHAPTERS.find((c) => c.id === window.__v2Book.chapterId);
+    const prefix = ch ? `${ch.tabNum} · ` : '';
+    if (lbCounter) lbCounter.textContent = `${prefix}PLATE ${String(lbIdx + 1).padStart(2, '0')} / ${String(zoomableImgs.length).padStart(2, '0')}`;
+    if (lbThumbs) {
+      $$('.lb-thumb', lbThumbs).forEach((th, i) => {
+        const active = i === lbIdx;
+        th.classList.toggle('is-active', active);
+        if (active) th.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      });
+    }
   }
   function openLightbox(idx) {
     renderLightbox(idx);
@@ -173,6 +208,7 @@
     $('#lightboxClose')?.focus();
   }
   function closeLightbox() {
+    setLightboxZoom(false);
     if (lightbox) lightbox.hidden = true;
     if (lbImg) lbImg.src = '';
     document.body.style.overflow = '';
@@ -180,7 +216,22 @@
   $('#lightboxClose')?.addEventListener('click', closeLightbox);
   $('#lightboxPrev')?.addEventListener('click', () => renderLightbox(lbIdx - 1));
   $('#lightboxNext')?.addEventListener('click', () => renderLightbox(lbIdx + 1));
+  lbZoomBtn?.addEventListener('click', () => setLightboxZoom(!lbViewport?.classList.contains('is-zoomed')));
+  lbViewport?.addEventListener('dblclick', () => setLightboxZoom(!lbViewport.classList.contains('is-zoomed')));
   lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+  let lbTouchX = null;
+  lbStage?.addEventListener('touchstart', (e) => {
+    if (lbViewport?.classList.contains('is-zoomed')) return;
+    lbTouchX = e.touches[0]?.clientX ?? null;
+  }, { passive: true });
+  lbStage?.addEventListener('touchend', (e) => {
+    if (lbTouchX === null || lbViewport?.classList.contains('is-zoomed')) { lbTouchX = null; return; }
+    const dx = (e.changedTouches[0]?.clientX ?? lbTouchX) - lbTouchX;
+    lbTouchX = null;
+    if (Math.abs(dx) > 42) renderLightbox(dx < 0 ? lbIdx + 1 : lbIdx - 1);
+  }, { passive: true });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (lightbox && !lightbox.hidden) closeLightbox();
@@ -192,42 +243,89 @@
   });
 
   /* ------------------------------------------------------------------------
-     HTML Template Builders for Sections, Galleries & 11 Bespoke Widgets
+     HTML Template Builders for Curated Photo-Monograph Layouts & Widgets
      ------------------------------------------------------------------------ */
   function escAttr(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   }
 
-  function renderPhotoPlate(p, extraClass = '') {
+  function renderPhotoPlate(p, figNo, extraClass = '') {
+    const figLabel = figNo ? `<span class="plate-fig-no">FIG.${String(figNo).padStart(2, '0')}</span>` : '';
     return `
       <figure class="photo-plate reveal ${extraClass}">
         <div class="photo-mount">
           <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
         </div>
-        <figcaption><span>${escAttr(p.caption || p.alt)}</span><code>${escAttr(p.code || 'PLATE')}</code></figcaption>
+        <figcaption><span>${figLabel}${escAttr(p.caption || p.alt)}</span><code>${escAttr(p.code || 'PLATE')}</code></figcaption>
       </figure>`;
   }
 
-  function renderPhotoGroup(photos) {
+  function renderContactFilmstrip(photos, counter) {
+    const startNo = counter.n + 1;
+    const endNo = counter.n + photos.length;
+    const cards = photos.map((p) => {
+      counter.n += 1;
+      const frame = `${String(counter.n).padStart(2, '0')}A`;
+      return `
+        <div class="film-contact-card">
+          <div class="film-frame-code"><span>▸ ${frame}</span><span>35MM ARCHIVE</span></div>
+          ${renderPhotoPlate(p, counter.n)}
+        </div>`;
+    }).join('');
+    return `
+      <div class="film-contact-wrap reveal">
+        <div class="film-contact-head">
+          <span><b>35MM ROLL</b> · FIG.${String(startNo).padStart(2, '0')}–${String(endNo).padStart(2, '0')}（${photos.length} 帧）</span>
+          <span>左右滑动 →</span>
+        </div>
+        <div class="film-sprockets" aria-hidden="true"></div>
+        <div class="film-contact-strip">${cards}</div>
+      </div>`;
+  }
+
+  function renderPhotoGroup(photos, counter = { n: 0, pairFlip: false }) {
     if (!photos || !photos.length) return '';
-    if (photos.length === 1) return `<div style="margin:34px 0;">${renderPhotoPlate(photos[0])}</div>`;
-    if (photos.length === 2) return `<div class="photo-duo">${photos.map((p) => renderPhotoPlate(p)).join('')}</div>`;
-    if (photos.length === 3) return `<div class="photo-strip">${photos.map((p) => renderPhotoPlate(p)).join('')}</div>`;
-    // For 4+ photos, chunk cleanly into alternating duo / strip editorial rhythms
+    const nextFig = () => { counter.n += 1; return counter.n; };
+
+    if (photos.length === 1) {
+      return `<div class="photo-hero-spread">${renderPhotoPlate(photos[0], nextFig())}</div>`;
+    }
+    if (photos.length === 2) {
+      const flip = counter.pairFlip ? 'is-flip' : '';
+      counter.pairFlip = !counter.pairFlip;
+      return `<div class="photo-asymmetric ${flip}">${photos.map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>`;
+    }
+    if (photos.length === 3) {
+      return `
+        <div class="photo-trio-editorial">
+          ${renderPhotoPlate(photos[0], nextFig())}
+          <div class="photo-trio-editorial-side">
+            ${renderPhotoPlate(photos[1], nextFig())}
+            ${renderPhotoPlate(photos[2], nextFig())}
+          </div>
+        </div>`;
+    }
+    if (photos.length === 4) {
+      const flip1 = counter.pairFlip ? 'is-flip' : '';
+      const flip2 = counter.pairFlip ? '' : 'is-flip';
+      counter.pairFlip = !counter.pairFlip;
+      return `
+        <div class="photo-asymmetric ${flip1}">${photos.slice(0, 2).map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>
+        <div class="photo-asymmetric ${flip2}">${photos.slice(2, 4).map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>`;
+    }
+
+    // 5+ photos: curate into alternating editorial spreads and swipeable 35mm contact filmstrips
     let html = '';
-    let i = 0;
-    while (i < photos.length) {
-      const rem = photos.length - i;
-      if (rem === 4 || rem === 2) {
-        html += `<div class="photo-duo">${photos.slice(i, i + 2).map((p) => renderPhotoPlate(p)).join('')}</div>`;
-        i += 2;
-      } else if (rem === 1) {
-        html += `<div style="margin:34px 0;">${renderPhotoPlate(photos[i])}</div>`;
-        i += 1;
-      } else {
-        html += `<div class="photo-strip">${photos.slice(i, i + 3).map((p) => renderPhotoPlate(p)).join('')}</div>`;
-        i += 3;
-      }
+    const flip = counter.pairFlip ? 'is-flip' : '';
+    counter.pairFlip = !counter.pairFlip;
+    html += `<div class="photo-asymmetric ${flip}">${photos.slice(0, 2).map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>`;
+    const rest = photos.slice(2);
+    if (rest.length <= 6) {
+      html += renderContactFilmstrip(rest, counter);
+    } else {
+      html += renderContactFilmstrip(rest.slice(0, 4), counter);
+      html += `<div class="photo-hero-spread">${renderPhotoPlate(rest[4], nextFig())}</div>`;
+      html += renderPhotoGroup(rest.slice(5), counter);
     }
     return html;
   }
@@ -372,21 +470,9 @@
             </figure>
 
             <div>
-              <div class="pentax-specimen" id="pentaxSpecimen">
-                <p class="sidenote-label">PENTAX 67 · 6×7 MEDIUM FORMAT</p>
-                <h4 style="margin:0;font-size:15.5px;color:var(--page-fg);">大叔的「巴祖卡」中画幅标本</h4>
-                <div class="pentax-stage">
-                  <img class="pentax-closed" src="assets/craft/pentax67-closed.webp" alt="Pentax 67 收起取景器剪纸标本">
-                  <img class="pentax-open" src="assets/craft/pentax67-open.webp" alt="Pentax 67 打开腰平取景器剪纸标本">
-                </div>
-                <div class="pentax-meta-bar">
-                  <span>WLF: <b id="pentaxWlfState">CLOSED</b></span>
-                  <span>FRAME: <b id="pentaxFrameCount">EXP 01/10</b></span>
-                </div>
-                <div class="pentax-actions">
-                  <button type="button" class="pentax-btn" id="pentaxWlfBtn" aria-pressed="false">打开腰平取景器</button>
-                  <button type="button" class="pentax-btn" id="pentaxShutterBtn">按下快门 1/15s</button>
-                </div>
+              <div class="darkroom-log-card">
+                <strong>DARKROOM FIELD NOTE · ROPPONGI 250M</strong>
+                夕阳沉入地平线后，80 公里外的富士山轮廓只在蓝调前十余分钟清晰浮现。旁边有人架着中画幅胶片机按下沉闷的“哐哐”快门，而我的当务之急是去楼下麦当劳补一口热虾堡。
               </div>
               <div class="diner-receipt" id="dinerReceipt">
                 <h4><span>McDONALD’S ROPPONGI</span><span>17:00+</span></h4>
@@ -745,6 +831,7 @@
         </figure>
       </section>`;
 
+    const plateCounter = { n: 0, pairFlip: false };
     const sectionsHtml = ch.sections.map((s) => {
       const hasSidebar = Boolean(s.sidenote || s.ticket || s.scribble);
       const videosHtml = (s.videos || []).map((vUrl) => `
@@ -783,14 +870,27 @@
 
           ${renderWidget(s.widget)}
           ${videosHtml}
-          ${renderPhotoGroup(s.photos)}
+          ${renderPhotoGroup(s.photos, plateCounter)}
         </section>`;
     }).join('');
 
+    const targetNext = nextCh || CHAPTERS[0];
     const pagerHtml = `
-      <nav class="chapter-pager reveal" aria-label="章节翻页">
-        ${prevCh ? `<button type="button" class="editorial-link ghost" data-flip-ch="${escAttr(prevCh.id)}">← 上一章：${escAttr(prevCh.tabNum)} · ${escAttr(prevCh.shortTitle)}</button>` : `<a class="editorial-link ghost" href="contact-sheet.html">查看 136 张图床印相表 ↗</a>`}
-        ${nextCh ? `<button type="button" class="editorial-link chapter-pager-next" data-flip-ch="${escAttr(nextCh.id)}">翻至下一章：${escAttr(nextCh.tabNum)} · ${escAttr(nextCh.shortTitle)} →</button>` : `<button type="button" class="editorial-link chapter-pager-next" data-flip-ch="prologue">合卷重读：回到序幕 ↺</button>`}
+      <nav class="chapter-pager-card reveal" aria-label="章节翻页">
+        <button type="button" class="chapter-next-teaser" data-flip-ch="${escAttr(targetNext.id)}">
+          <div class="chapter-next-thumb">
+            <img src="${escAttr(targetNext.coverPhoto)}" alt="${escAttr(targetNext.shortTitle)}" loading="lazy">
+          </div>
+          <div class="chapter-next-copy">
+            <small>${nextCh ? `NEXT CHAPTER · ${escAttr(nextCh.tabNum)}` : 'COLOPHON · 合卷重读'}</small>
+            <strong>${escAttr(targetNext.shortTitle)} →</strong>
+            <span>${escAttr(targetNext.subtitle)}</span>
+          </div>
+        </button>
+        <div class="chapter-pager-actions">
+          <button type="button" class="editorial-link" data-flip-ch="${escAttr(targetNext.id)}">${nextCh ? `翻至下一章 →` : '回到序幕 ↺'}</button>
+          ${prevCh ? `<button type="button" class="editorial-link ghost" data-flip-ch="${escAttr(prevCh.id)}">← 上一章：${escAttr(prevCh.tabNum)}</button>` : `<a class="editorial-link ghost" href="contact-sheet.html">136 张印相表 ↗</a>`}
+        </div>
       </nav>`;
 
     stageEl.classList.remove('chapter-stage');
@@ -808,8 +908,9 @@
       b.addEventListener('click', () => loadChapter(b.dataset.flipCh, true));
     });
 
-    // Re-bind Lightbox images & 3D specular sheen
+    // Re-bind Lightbox images, thumbnail rail & 3D specular sheen
     zoomableImgs = $$('[data-zoom]', stageEl);
+    buildLightboxThumbs();
     zoomableImgs.forEach((img, idx) => {
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
@@ -951,37 +1052,6 @@
           audio?.playFocusBeep();
           markDiscovered('fuji-af');
         }, 420);
-      });
-    }
-
-    const pentaxSpec = $('#pentaxSpecimen', stageEl);
-    const pentaxWlfBtn = $('#pentaxWlfBtn', stageEl);
-    const pentaxWlfState = $('#pentaxWlfState', stageEl);
-    const pentaxFrameCount = $('#pentaxFrameCount', stageEl);
-    const pentaxBtn = $('#pentaxShutterBtn', stageEl);
-    if (pentaxSpec) {
-      let wlfOpen = false;
-      let frame = 1;
-      pentaxWlfBtn?.addEventListener('click', () => {
-        wlfOpen = !wlfOpen;
-        pentaxSpec.classList.toggle('is-open', wlfOpen);
-        pentaxWlfBtn.classList.toggle('is-active', wlfOpen);
-        pentaxWlfBtn.setAttribute('aria-pressed', String(wlfOpen));
-        pentaxWlfBtn.textContent = wlfOpen ? '合上腰平取景器' : '打开腰平取景器';
-        if (pentaxWlfState) pentaxWlfState.textContent = wlfOpen ? 'OPEN · GROUND GLASS' : 'CLOSED';
-        audio?.playWlfLatch();
-        markDiscovered('pentax-wlf');
-      });
-      pentaxBtn?.addEventListener('click', () => {
-        pentaxSpec.classList.remove('is-firing');
-        void pentaxSpec.offsetWidth;
-        pentaxSpec.classList.add('is-firing');
-        setTimeout(() => pentaxSpec.classList.remove('is-firing'), 300);
-        audio?.playPentaxShutter();
-        markDiscovered('pentax-shutter');
-        frame = frame >= 10 ? 1 : frame + 1;
-        if (pentaxFrameCount) pentaxFrameCount.textContent = `EXP ${String(frame).padStart(2, '0')}/10`;
-        pentaxBtn.textContent = `哐哐！快门已释放 (${frame}/10)`;
       });
     }
 
@@ -1252,7 +1322,7 @@
   buildTopRibbon();
   buildAccordionBookIndex();
   const discEl = $('#discoveryCount');
-  if (discEl) discEl.textContent = `${discovered.size}/13`;
+  if (discEl) discEl.textContent = `${discovered.size}/11`;
   syncAllStampUI();
 
   const initialHash = location.hash.replace('#', '');

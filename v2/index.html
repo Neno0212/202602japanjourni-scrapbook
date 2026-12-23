@@ -40,7 +40,7 @@
         <button type="button" class="climate-chip" data-climate="twilight">蓝调</button>
         <button type="button" class="climate-chip" data-climate="snow">初雪</button>
       </div>
-      <span class="discovery-pill" id="discoveryPill" title="触发全书各章的纸艺机关与彩蛋">机关 <b id="discoveryCount">0/13</b></span>
+      <span class="discovery-pill" id="discoveryPill" title="触发全书各章的纸艺机关与彩蛋">机关 <b id="discoveryCount">0/11</b></span>
       <button type="button" class="book-btn" id="audioToggle" aria-pressed="false" aria-label="开启或关闭背景音乐">
         <span class="audio-eq" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="btn-label">音乐</span>
@@ -141,18 +141,29 @@
     </div>
   </div>
 
-  <!-- Uncropped Fullscreen Lightbox -->
+  <!-- Exhibition Darkroom Lightbox (Uncropped + 2x Loupe + Swipe + Filmstrip Rail) -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="无损查看摄影原片" hidden>
     <div class="lightbox-top">
-      <span id="lightboxCounter">01 / 20</span>
-      <button type="button" class="accordion-close" id="lightboxClose">关闭 ×</button>
+      <div class="lightbox-meta-left">
+        <span class="lightbox-counter" id="lightboxCounter">01 / 20</span>
+        <span class="lightbox-hint">← → 切图 · 双击放大</span>
+      </div>
+      <div class="lightbox-top-actions">
+        <button type="button" class="accordion-close" id="lightboxZoomBtn" aria-pressed="false">放大 2×</button>
+        <button type="button" class="accordion-close" id="lightboxClose">关闭 ×</button>
+      </div>
     </div>
-    <div class="lightbox-stage">
+    <div class="lightbox-stage" id="lightboxStage">
       <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张">‹</button>
-      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-viewport" id="lightboxViewport">
+        <img id="lightboxImg" src="" alt="">
+      </div>
       <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张">›</button>
     </div>
-    <div class="lightbox-bottom" id="lightboxCaption"></div>
+    <div class="lightbox-footer">
+      <div class="lightbox-bottom" id="lightboxCaption"></div>
+      <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="本章胶片缩略图条"></div>
+    </div>
   </div>
 
   <script src="data/book-data.js" defer></script>
