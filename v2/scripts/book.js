@@ -476,5 +476,126 @@
     }
   });
 
+  /* ------------------------------------------------------------------------
+     11. v2.1 Atmosphere Engine, Climate Switcher, 3D Photo Sheen & Discovery
+     ------------------------------------------------------------------------ */
+  const atmosCanvas = $('#atmosphereCanvas');
+  const atmos = atmosCanvas && window.AtmosphereEngine ? new window.AtmosphereEngine(atmosCanvas) : null;
+  window.__v2Book.atmosphere = atmos;
+
+  // Discovery tracker (7 tactile mechanisms in this prototype chapter)
+  const discovered = new Set();
+  const discoveryCountEl = $('#discoveryCount');
+  function markDiscovered(id) {
+    discovered.add(id);
+    if (discoveryCountEl) discoveryCountEl.textContent = `${discovered.size}/7`;
+  }
+
+  // Hook existing interactions into discovery counter
+  boardingCard?.addEventListener('click', () => markDiscovered('boarding'));
+  vellumFlap?.addEventListener('click', () => markDiscovered('vellum'));
+  vellumToggle?.addEventListener('click', () => markDiscovered('vellum'));
+  $$('[data-stamp-id]').forEach((b) => {
+    if (!b.classList.contains('is-locked')) b.addEventListener('click', () => markDiscovered('stamp'));
+  });
+  pentaxBtn?.addEventListener('click', () => markDiscovered('pentax'));
+  pullInput?.addEventListener('input', () => markDiscovered('twilight'));
+  apertureStage?.addEventListener('pointerdown', () => markDiscovered('twilight'));
+  dressingBtn?.addEventListener('click', () => markDiscovered('dressing'));
+
+  // Mt. Fuji Telephoto Viewfinder Focus Lock
+  const fujiVF = $('#fujiViewfinder');
+  const fujiFocusBtn = $('#fujiFocusBtn');
+  if (fujiVF && fujiFocusBtn) {
+    fujiFocusBtn.addEventListener('click', () => {
+      const locked = fujiVF.classList.toggle('is-focused');
+      audio?.playPentaxShutter();
+      markDiscovered('fuji-af');
+      fujiFocusBtn.textContent = locked ? '✓ AF LOCKED · 80KM 富士山合焦' : '半按快门对焦富士山 ◎';
+    });
+  }
+
+  // Tokyo Tower 150m Glass Floor Vertigo Micro-Interaction
+  const glassCard = $('#glassFloorCard');
+  const glassBtn = $('#glassFloorBtn');
+  if (glassCard && glassBtn) {
+    glassBtn.addEventListener('click', () => {
+      const active = glassCard.classList.toggle('is-vertigo');
+      audio?.playStampThud();
+      markDiscovered('glass-floor');
+      glassBtn.textContent = active ? '脚软了… 离开玻璃地板 ↑' : '踩上去往下看 150m ↓';
+    });
+  }
+
+  // Climate Preview Switcher (Auto / Sunlight / Twilight Bokeh / 3-Depth Snow)
+  const climateChips = $$('[data-climate]');
+  climateChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      climateChips.forEach((c) => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      const mode = chip.dataset.climate;
+      if (mode === 'auto') {
+        atmos?.setManualMode(null);
+        onScroll();
+      } else {
+        atmos?.setManualMode(mode);
+        if (mode === 'twilight' || mode === 'snow') {
+          if (!document.body.classList.contains('quiet-mode') && mode === 'twilight') {
+            applyMood('twilight');
+          }
+        } else if (mode === 'sunlight') {
+          applyMood('day');
+        }
+      }
+      audio?.playFoldClick();
+    });
+  });
+
+  // Sync AtmosphereEngine with scroll section weather when in auto mode
+  const origOnScroll = onScroll;
+  window.addEventListener('scroll', () => {
+    if (!atmos || atmos.manualOverride) return;
+    const probeY = scrollY + innerHeight * 0.48;
+    let activeWeather = 'sunlight';
+    sections.forEach((sec) => {
+      const top = sec.getBoundingClientRect().top + scrollY;
+      if (probeY >= top && sec.dataset.weather) {
+        activeWeather = sec.dataset.weather;
+      }
+    });
+    // Check bottom snow teaser banner explicitly
+    const snowTeaser = $('#sec-snow-teaser');
+    if (snowTeaser) {
+      const r = snowTeaser.getBoundingClientRect();
+      if (r.top < innerHeight * 0.88) activeWeather = 'snow';
+    }
+    atmos.setAutoMode(activeWeather);
+  }, { passive: true });
+  void origOnScroll;
+
+  // 3D Tactile Specular Paper Sheen & Micro-Tilt on Photo Mounts (fine pointers only)
+  if (matchMedia('(pointer: fine)').matches) {
+    $$('.photo-mount').forEach((mount) => {
+      const sheen = document.createElement('span');
+      sheen.className = 'paper-sheen';
+      sheen.setAttribute('aria-hidden', 'true');
+      mount.appendChild(sheen);
+
+      mount.addEventListener('pointermove', (e) => {
+        if (document.body.classList.contains('quiet-mode')) return;
+        const rect = mount.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - ny) * 4.5;
+        const ry = (nx - 0.5) * 4.5;
+        mount.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+        mount.style.setProperty('--sheen-x', nx.toFixed(3));
+      });
+      mount.addEventListener('pointerleave', () => {
+        mount.style.transform = '';
+      });
+    });
+  }
+
   window.__v2Book.ready = true;
 })();

@@ -16,9 +16,12 @@
 </head>
 <body>
   <div class="washi-grain" aria-hidden="true"></div>
+  <canvas class="atmosphere-canvas" id="atmosphereCanvas" aria-hidden="true"></canvas>
   <div class="reading-ribbon" aria-hidden="true"><i></i></div>
 
-  <!-- Minimalist Book Spine Header (Not a corporate website navbar) -->
+  <button type="button" class="bookmark-ribbon" data-open-map title="点击拉动书签展开四折地图" aria-label="书签快捷打开折页地图">栞</button>
+
+  <!-- Minimalist Book Spine Header -->
   <header class="book-header">
     <a class="book-mark" href="#sec-cover" aria-label="回到封面">
       <span class="book-seal-mini" aria-hidden="true">旅</span>
@@ -30,6 +33,13 @@
     </div>
 
     <div class="book-controls">
+      <div class="climate-group" role="group" aria-label="气候渲染试镜切换">
+        <button type="button" class="climate-chip is-active" data-climate="auto" title="随章节自动切换光影气候">自动</button>
+        <button type="button" class="climate-chip" data-climate="sunlight">晴光</button>
+        <button type="button" class="climate-chip" data-climate="twilight">蓝调</button>
+        <button type="button" class="climate-chip" data-climate="snow">初雪</button>
+      </div>
+      <span class="discovery-pill" id="discoveryPill" title="点击文中的纸艺机关与隐藏彩蛋">机关 <b id="discoveryCount">0/7</b></span>
       <button type="button" class="book-btn" id="audioToggle" aria-pressed="false" aria-label="开启或关闭背景声景">
         <span class="audio-eq" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="btn-label">声景 OFF</span>
@@ -70,9 +80,17 @@
   <main class="book-main">
 
     <!-- ====================================================================
-         OPENING EDITORIAL COVER SPREAD (Figure 1 aesthetic)
+         OPENING EDITORIAL COVER SPREAD (Figure 1 + Rich Print Craft)
          ==================================================================== -->
-    <section class="spread cover-spread" id="sec-cover" data-scene="prologue" data-mood="day">
+    <section class="spread cover-spread" id="sec-cover" data-scene="prologue" data-mood="day" data-weather="sunlight">
+      <!-- Delicate architectural ink watermark behind cover -->
+      <svg class="ink-watermark" style="left:-40px;bottom:10px;width:440px;" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+        <path d="M18 195 Q95 140 150 112 Q188 92 215 118 Q265 162 342 195" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M150 112 L166 132 L182 124 L198 136 L215 118" stroke="currentColor" stroke-width="1"/>
+        <path d="M275 195 L292 52 L298 52 L315 195 M281 142 H309 M286 105 H304 M295 28 V52" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="96" cy="54" r="24" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4"/>
+      </svg>
+
       <div class="cover-copy">
         <p class="cover-kicker">UNABRIDGED EDITION · 样章 01</p>
         <div class="cover-title-wrap">
@@ -83,12 +101,24 @@
           </h1>
         </div>
         <p class="cover-lead">
-          欢迎来到我的日本旅行日志。这一次不再做删减的“精选版”，也不再套用浮夸的模板——完整保留近五千字序幕与第一日原文、所有中二冷幽默与振假名注音，让纸页本身随日落入夜、沿折痕展开。
+          欢迎来到我的日本旅行日志。这一次不再做删减的“精选版”，也不再套用浮夸的模板——完整保留近五千字序幕与第一日原文、所有中二冷幽默与振假名注音，让纸页本身随日落入夜、随天气落雪、沿折痕展开。
         </p>
+
+        <div style="margin-bottom:26px;">
+          <div class="postage-stamp">
+            <div class="postage-stamp-art" aria-hidden="true">晴</div>
+            <div class="postage-stamp-copy">
+              <b>AIRMAIL · 06 FEB 2026</b>
+              PVG ✈ NRT · 1,800 KM<br>
+              整趟旅程唯一完整晴天 · ¥84
+            </div>
+          </div>
+        </div>
+
         <div class="cover-colophon-row">
           <span>AUTHOR <b>猫🐈︎</b></span>
           <span>CHAPTER <b>PROLOGUE + DAY 01</b></span>
-          <span>WEATHER <b>唯一完整晴天</b></span>
+          <span>PHOTOS <b>23 PLATES</b></span>
         </div>
         <div class="cover-cta-row">
           <a class="editorial-link" href="#sec-prologue">开始翻阅 →</a>
@@ -409,6 +439,25 @@
             </div>
           </div>
 
+          <div class="transit-ticket">
+            <div class="ticket-head">
+              <span>KEISEI SKYLINER · 指定席</span>
+              <span>TRIPLABO 旅日取票</span>
+            </div>
+            <div class="ticket-main-line">
+              <strong>成田空港 T2 → 浅草</strong>
+              <span>≈ 45 MIN</span>
+            </div>
+            <div class="ticket-foot">
+              <span>转乘都营浅草线</span>
+              <span>同伴全程代操购票</span>
+            </div>
+          </div>
+
+          <div class="margin-scribble">
+            “谁会在意浮気的男女呢？……可是浅草三平米房间我觉得真的很温馨紧凑啊😿！”
+          </div>
+
           <div class="sidenote" style="margin-top:20px;">
             <p class="sidenote-label">HOTEL SPEC / 浅草 KOKO HOTEL</p>
             <h4>站立面积最多 3 平米的温馨紧凑</h4>
@@ -425,11 +474,17 @@
     <!-- ====================================================================
          DAY 01 · STOP 03: ROPPONGI TOKYO CITY VIEW (Dusk -> Blue Hour Shift!)
          ==================================================================== -->
-    <section class="spread" id="sec-roppongi" data-scene="roppongi" data-mood="dusk">
+    <section class="spread" id="sec-roppongi" data-scene="roppongi" data-mood="dusk" data-weather="dusk">
       <header class="chapter-header reveal">
         <p class="chapter-eyebrow">STOP 02 / 16:15 · 250M ABOVE TOKYO <span>TOKYO CITY VIEW · 六本木ヒルズ</span></p>
         <h2>東京シティビュー：追着夕阳进入蓝调时刻</h2>
         <p class="chapter-sub">海拔 250 米 · 器材党大赏 · 80 公里外的孤高富士山 · 迷路后的双层虾堡</p>
+        <div class="telemetry-strip">
+          <span>TIME <b>16:15 → 18:10</b></span>
+          <span>ALT <b>250M</b></span>
+          <span>COORD <b>35.6604°N, 139.7292°E</b></span>
+          <span>SKY <b>唯一晴天 · 极佳能见度</b></span>
+        </div>
       </header>
 
       <div class="editorial-grid">
@@ -439,13 +494,22 @@
         </div>
 
         <aside class="grid-side reveal">
-          <div class="sidenote">
-            <p class="sidenote-label">OBSERVATION / 海拔 250M</p>
-            <dl>
-              <div><dt>检票入内</dt><dd>16:15（16:00 场次）</dd></div>
-              <div><dt>视野角度</dt><dd>约 270° 环景</dd></div>
-              <div><dt>正对地标</dt><dd>东京塔 &amp; 富士山</dd></div>
-            </dl>
+          <div class="transit-ticket accent-vermilion" style="margin-top:0;">
+            <div class="ticket-head">
+              <span>ROPPONGI HILLS · 52F</span>
+              <span>ADMISSION</span>
+            </div>
+            <div class="ticket-main-line">
+              <strong>TOKYO CITY VIEW</strong>
+              <span>16:00 场次</span>
+            </div>
+            <div class="ticket-foot">
+              <span>16:15 顺利检票入内</span>
+              <span>270° 环景</span>
+            </div>
+          </div>
+          <div class="margin-scribble">
+            “还好查了官网把行程提前到 02.06，明后两天可都是阴天落雪，看不到这般景色了。”
           </div>
         </aside>
       </div>
@@ -581,9 +645,9 @@
         </aside>
       </div>
 
-      <!-- Mt. Fuji 2.5D Depth Spread -->
-      <div class="fuji-spread reveal" data-scene="roppongi" data-mood="twilight">
-        <figure class="photo-plate">
+      <!-- Mt. Fuji 2.5D Depth Spread + Telephoto Camera Viewfinder -->
+      <div class="fuji-spread reveal" data-scene="roppongi" data-mood="twilight" data-weather="twilight">
+        <figure class="photo-plate viewfinder-plate" id="fujiViewfinder">
           <div class="photo-mount">
             <img
               src="https://i0.hdslb.com/bfs/openplatform/40a36375173b181bac07378755ad836a772253d2.webp"
@@ -592,8 +656,16 @@
               data-zoom
               data-caption="孤高的富士山 · 从六本木遥望 80 公里外"
             >
+            <div class="viewfinder-hud vf-corners" aria-hidden="true">
+              <div class="vf-row"><span>REC · TELEPHOTO</span><span class="vf-af-badge">AF-S · ∞ 80KM</span></div>
+              <div class="vf-reticle"></div>
+              <div class="vf-row"><span>200mm · f/4.0 · ISO 800</span><span>MT. FUJI 3,776M</span></div>
+            </div>
           </div>
-          <figcaption><span>孤高的富士山 · 80 公里外的蓝调轮廓</span><code>MT. FUJI</code></figcaption>
+          <figcaption>
+            <span>孤高的富士山 · 80 公里外的蓝调轮廓</span>
+            <button type="button" class="vf-focus-btn" id="fujiFocusBtn">半按快门对焦富士山 ◎</button>
+          </figcaption>
         </figure>
 
         <figure class="photo-plate fuji-parallax" id="fujiParallax">
@@ -784,7 +856,7 @@
           </div>
           <figcaption><span>东京塔联动</span><code>COLLAB</code></figcaption>
         </figure>
-        <figure class="photo-plate">
+        <figure class="photo-plate glass-floor-card" id="glassFloorCard">
           <div class="photo-mount">
             <img
               src="https://i0.hdslb.com/bfs/openplatform/17bdb955f25cf8ea1f37167e573ba2acab8863d7.webp"
@@ -795,6 +867,7 @@
             >
           </div>
           <figcaption><span>治疗恐高症的玻璃地板</span><code>150M FLOOR</code></figcaption>
+          <button type="button" class="glass-floor-btn" id="glassFloorBtn">踩上去往下看 150m ↓</button>
         </figure>
       </div>
     </section>
@@ -802,7 +875,7 @@
     <!-- ====================================================================
          DAY 01 · STOP 05: KOKO HOTEL GOODNIGHT (Warm Bedside Lamp Mood)
          ==================================================================== -->
-    <section class="spread" id="sec-hotel" data-scene="hotel" data-mood="lamp">
+    <section class="spread" id="sec-hotel" data-scene="hotel" data-mood="lamp" data-weather="lamp">
       <header class="chapter-header reveal">
         <p class="chapter-eyebrow">22:00 · ASAKUSA <span>KOKO HOTEL · 晚安浅草</span></p>
         <h2>浴缸、全家夜宵，与丰收的喜悦</h2>
@@ -826,6 +899,9 @@
               <div><dt>乳品</dt><dd>明治无糖保加利亚酸奶</dd></div>
               <div><dt>饮品</dt><dd>Asahi 葡萄汁汽水</dd></div>
             </dl>
+          </div>
+          <div class="margin-scribble">
+            “明早的明治无糖酸奶会被小冰箱刚好冻成奶昔冰沙——这是今晚埋下的伏笔。”
           </div>
         </aside>
       </div>
@@ -880,16 +956,16 @@
 
       <p class="goodnight-signoff reveal">(～﹃～)~zZ</p>
 
-      <!-- Next Chapter Teaser Card -->
-      <div class="next-chapter-card reveal">
+      <!-- Next Chapter Snowfall Preview Banner (Auto-triggers 3-depth physical snowfall!) -->
+      <div class="snow-teaser-banner reveal" id="sec-snow-teaser" data-scene="hotel" data-mood="twilight" data-weather="snow">
         <div>
-          <p>NEXT CHAPTER PREVIEW · 确认样章质感后铺满全 10 章</p>
-          <h3>DAY 02 · 雪落东京（0207）</h3>
-          <span>浅草寺抽末吉 · 肌肉金轮抹茶 · 新宿御苑《言叶之庭》· 伊势丹 · 秋叶原《命运石之门》</span>
+          <p>NEXT CHAPTER · 0207 · 3-DEPTH SNOWFALL ENGINE ACTIVE ❄</p>
+          <h3>DAY 02 · 雪落东京（初雪实景渲染预告）</h3>
+          <span>滚到这里自动切入全新 3 层景深物理飘雪（远景雪雾 + 六角晶体 + 近景焦外大雪片，鼠标拂过带气流扰动）。下一章将迎来：浅草寺抽末吉 · 肌肉金轮抹茶 · 新宿御苑《言叶之庭》· 伊势丹 · 秋叶原《命运石之门》。</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;">
           <a class="editorial-link" href="contact-sheet.html">查看 136 张图床印相表 →</a>
-          <button type="button" class="editorial-link ghost" data-open-map>打开四折行程地图</button>
+          <button type="button" class="editorial-link" data-open-map>打开四折行程地图</button>
         </div>
       </div>
     </section>
@@ -1004,6 +1080,7 @@
   </div>
 
   <script src="scripts/audio-engine.js" defer></script>
+  <script src="scripts/atmosphere.js" defer></script>
   <script src="scripts/book.js" defer></script>
 </body>
 </html>
