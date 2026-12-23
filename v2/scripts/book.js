@@ -436,17 +436,26 @@
               <div><p data-ap-mood>夕阳微霞 · GOLDEN HOUR</p><h3>${escAttr(w.title)}</h3></div>
               <div class="aperture-clock" data-ap-clock>17:07</div>
             </div>
-            <div class="aperture-stage" data-ap-stage style="--mix: 0.28;">
-              <img class="aperture-base" src="${escAttr(w.dayImg)}" alt="夕阳下的东京" loading="lazy">
-              <div class="aperture-overlay"><img src="${escAttr(w.nightImg)}" alt="蓝调时刻的东京" loading="lazy"></div>
-              <div class="aperture-divider" aria-hidden="true"></div>
-              <span class="aperture-badge left">${escAttr(w.labelLeft)}</span>
-              <span class="aperture-badge right">${escAttr(w.labelRight)}</span>
+            <div class="aperture-shell">
+              <div class="aperture-stage" data-ap-stage style="--mix: 0.32;">
+                <img class="aperture-base" src="${escAttr(w.dayImg)}" alt="夕阳下的东京" loading="lazy">
+                <div class="aperture-overlay"><img src="${escAttr(w.nightImg)}" alt="蓝调时刻的东京" loading="lazy"></div>
+                <div class="aperture-divider" aria-hidden="true">
+                  <div class="aperture-knob">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 3 12 9 6"></polyline>
+                      <polyline points="15 6 21 12 15 18"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <span class="aperture-badge left" data-ap-badge-l>${escAttr(w.labelLeft)}</span>
+                <span class="aperture-badge right" data-ap-badge-r>${escAttr(w.labelRight)}</span>
+              </div>
             </div>
             <div class="pull-tab-rail">
-              <span>16:45 夕阳</span>
-              <input type="range" class="pull-tab-input" data-ap-slider min="0" max="100" value="28" aria-label="拉动纸条切换夕阳与蓝调">
-              <span>18:05 蓝调</span>
+              <button type="button" class="aperture-snap-btn is-active" data-ap-snap="0">16:45 夕阳</button>
+              <input type="range" class="pull-tab-input" data-ap-slider min="0" max="100" value="32" aria-label="拉动光圈切换夕阳与蓝调">
+              <button type="button" class="aperture-snap-btn" data-ap-snap="1">18:05 蓝调</button>
             </div>
           </div>
 
@@ -617,20 +626,29 @@
         return `
           <div class="twilight-aperture-wrap reveal" data-scene="d5-mt" data-mood="twilight" data-weather="twilight">
             <div class="aperture-header">
-              <div><p>MILLION DOLLAR VIEW · 函馆山暗房拉条</p><h3>拨开人山人海，点亮百万美元夜景</h3></div>
+              <div><p>MILLION DOLLAR VIEW · 函馆山光学光圈</p><h3>拨开人山人海，点亮百万美元夜景</h3></div>
               <div class="aperture-clock" data-ap-clock>17:45</div>
             </div>
-            <div class="aperture-stage" data-ap-stage style="--mix: 0.35;">
-              <img class="aperture-base" src="${escAttr(w.crowdImg)}" alt="等待函馆山夜景的人潮" loading="lazy">
-              <div class="aperture-overlay"><img src="${escAttr(w.nightImg)}" alt="函馆山百万美元夜景相机原片" loading="lazy"></div>
-              <div class="aperture-divider" aria-hidden="true"></div>
-              <span class="aperture-badge left">百万美元夜景真片</span>
-              <span class="aperture-badge right">人人人人 · 观景人潮</span>
+            <div class="aperture-shell">
+              <div class="aperture-stage" data-ap-stage style="--mix: 0.38;">
+                <img class="aperture-base" src="${escAttr(w.crowdImg)}" alt="等待函馆山夜景的人潮" loading="lazy">
+                <div class="aperture-overlay"><img src="${escAttr(w.nightImg)}" alt="函馆山百万美元夜景相机原片" loading="lazy"></div>
+                <div class="aperture-divider" aria-hidden="true">
+                  <div class="aperture-knob">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 3 12 9 6"></polyline>
+                      <polyline points="15 6 21 12 15 18"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <span class="aperture-badge left" data-ap-badge-l>百万美元夜景真片</span>
+                <span class="aperture-badge right" data-ap-badge-r>人人人人 · 观景人潮</span>
+              </div>
             </div>
             <div class="pull-tab-rail">
-              <span>人潮之中</span>
-              <input type="range" class="pull-tab-input" data-ap-slider min="0" max="100" value="35" aria-label="拨开人潮查看函馆山百万美元夜景">
-              <span>百万夜景</span>
+              <button type="button" class="aperture-snap-btn is-active" data-ap-snap="0">人潮之中</button>
+              <input type="range" class="pull-tab-input" data-ap-slider min="0" max="100" value="38" aria-label="拨开人潮查看函馆山百万美元夜景">
+              <button type="button" class="aperture-snap-btn" data-ap-snap="1">百万夜景</button>
             </div>
           </div>
           <div class="stamp-station reveal">
@@ -987,16 +1005,29 @@
     });
     syncAllStampUI();
 
-    // 4. Pull-Tab Apertures (Day 1 Roppongi & Day 5 Hakodate Mountain)
+    // 4. Liquid Glass Optical Apertures (Day 1 Roppongi & Day 5 Hakodate Mountain)
     $$('[data-ap-stage]', stageEl).forEach((stage) => {
       const wrap = stage.closest('.twilight-aperture-wrap');
       const slider = wrap?.querySelector('[data-ap-slider]');
       const clock = wrap?.querySelector('[data-ap-clock]');
       const moodTag = wrap?.querySelector('[data-ap-mood]');
+      const badgeL = wrap?.querySelector('[data-ap-badge-l]');
+      const badgeR = wrap?.querySelector('[data-ap-badge-r]');
+      const snapBtns = wrap ? $$('[data-ap-snap]', wrap) : [];
+      let currentMix = Number(slider?.value ?? 32) / 100;
+      let animId = null;
+
       const setMix = (ratio, user = false) => {
         const t = clamp(ratio, 0, 1);
+        currentMix = t;
         stage.style.setProperty('--mix', t.toFixed(4));
-        if (slider && !user) slider.value = String(Math.round(t * 100));
+        if (slider) slider.value = String(Math.round(t * 100));
+        if (badgeL) badgeL.classList.toggle('is-faded', t < 0.22);
+        if (badgeR) badgeR.classList.toggle('is-faded', t > 0.78);
+        snapBtns.forEach((b) => {
+          const target = Number(b.dataset.apSnap);
+          b.classList.toggle('is-active', target === 0 ? t < 0.45 : t >= 0.45);
+        });
         if (clock) {
           const mins = Math.round(1005 + t * 80);
           clock.textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
@@ -1009,18 +1040,51 @@
           applyMood(t > 0.45 ? 'twilight' : 'dusk');
         }
       };
-      slider?.addEventListener('input', () => setMix(Number(slider.value) / 100, true));
+
+      const animateMixTo = (target) => {
+        if (animId) cancelAnimationFrame(animId);
+        const start = currentMix;
+        const t0 = performance.now();
+        const dur = 420;
+        const step = (now) => {
+          const p = clamp((now - t0) / dur, 0, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setMix(start + (target - start) * eased, true);
+          if (p < 1) animId = requestAnimationFrame(step);
+          else animId = null;
+        };
+        animId = requestAnimationFrame(step);
+      };
+
+      snapBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audio?.playFoldClick();
+          animateMixTo(Number(btn.dataset.apSnap));
+        });
+      });
+
+      slider?.addEventListener('input', () => {
+        if (animId) { cancelAnimationFrame(animId); animId = null; }
+        setMix(Number(slider.value) / 100, true);
+      });
+
       let drag = false;
       const move = (cx) => {
         const r = stage.getBoundingClientRect();
-        const ratio = clamp((cx - r.left) / r.width, 0, 1);
-        if (slider) slider.value = String(Math.round(ratio * 100));
-        setMix(ratio, true);
+        setMix(clamp((cx - r.left) / r.width, 0, 1), true);
       };
-      stage.addEventListener('pointerdown', (e) => { drag = true; stage.setPointerCapture?.(e.pointerId); move(e.clientX); });
+      stage.addEventListener('pointerdown', (e) => {
+        if (animId) { cancelAnimationFrame(animId); animId = null; }
+        drag = true;
+        stage.classList.add('is-dragging');
+        stage.setPointerCapture?.(e.pointerId);
+        move(e.clientX);
+      });
       stage.addEventListener('pointermove', (e) => { if (drag) move(e.clientX); });
-      stage.addEventListener('pointerup', () => { drag = false; });
-      stage.addEventListener('pointercancel', () => { drag = false; });
+      const endDrag = () => { drag = false; stage.classList.remove('is-dragging'); };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      setMix(currentMix, false);
     });
 
     // 5. Mt. Fuji Optical Blur-to-Focus Viewfinder, Pentax 67 Specimen, McDonald's Dressing, Bedside Alarm

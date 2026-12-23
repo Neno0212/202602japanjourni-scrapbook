@@ -277,7 +277,7 @@ window.JAPAN_JOURNI_BOOK = {
             },
             {
               "type": "p",
-              "html": "从成田机场到东京市中心需要乘坐Skyliner，可以在&lt;strong&gt;微信小程序：Triplabo旅日&lt;/strong&gt;中购买后到购票机去领取乘车券，大概如此，具体操作是同伴操作的。经过三刻钟的Skyliner换乘都营浅草线，就到了此次在东京下榻的酒店。"
+              "html": "从成田机场到东京市中心需要乘坐Skyliner，可以在<strong>微信小程序：Triplabo旅日</strong>中购买后到购票机去领取乘车券，大概如此，具体操作是同伴操作的。经过三刻钟的Skyliner换乘都营浅草线，就到了此次在东京下榻的酒店。"
             },
             {
               "type": "p",
@@ -1140,10 +1140,6 @@ window.JAPAN_JOURNI_BOOK = {
             },
             {
               "type": "p",
-              "html": "&lt;video src=\"C:\\Users\\27364\\Videos\\shibuya_crossing.mov\" controls=\"\"&gt;&lt;/video&gt;"
-            },
-            {
-              "type": "p",
               "html": "非常感谢集美们，这个观景点可以说是SHIBUYA SCRAMBLE SQUARE大楼中唯一一处没有店铺的位置，而且还有能够清晰拍摄到涩谷十字路口的视野。好些情侣和家人或站着或坐着在这里欣赏雪中的涩谷。我自然是兴致大发掏出相机拍摄了十字路口过马路的行人们。在《女神异闻录5》中我曾经出现在涩谷街头的各大屏幕中、《达尔文游戏》主角团们在这里展开了超能力智斗、《生化危机4》的丧失在红灯后留在了十字路口中央……非常多的瞬间叠加在这里，夹杂着飞雪，让一切都被浪漫化了。还好我有去到SHIBUYA SCRAMBLE SQUARE的12F，有找到集美推荐的点位，不然我一定会非常遗憾的。为什么只是看着大家过马路就会感觉很感动呢？我之后反反复复看了这个视频很多遍，真的很喜欢。"
             },
             {
@@ -1956,10 +1952,6 @@ window.JAPAN_JOURNI_BOOK = {
             {
               "type": "p",
               "html": "索道内部可以塞下约50人。而且在边缘是有座位的。偷偷摸摸杀了人藏在座位底下，这样的缆车杀人事件也是可以有的。"
-            },
-            {
-              "type": "p",
-              "html": "&lt;video src=\"C:\\Users\\27364\\Downloads\\iCloud 照片\\iCloud 照片\\IMG_0384.MP4\" controls=\"\"&gt;&lt;/video&gt;"
             },
             {
               "type": "p",
