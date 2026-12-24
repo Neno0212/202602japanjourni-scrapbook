@@ -218,9 +218,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#e9c48b",
-        "#9cb8d6",
-        "#e49f88"
+        "#f5b452",
+        "#529ef7",
+        "#f07167"
       ]
     },
     {
@@ -761,9 +761,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#eba86b",
-        "#6d92c8",
-        "#dc755c"
+        "#ff983d",
+        "#4b86f4",
+        "#ef5d60"
       ]
     },
     {
@@ -1432,9 +1432,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#a7c3dc",
-        "#d9d0bf",
-        "#9cb89f"
+        "#4cb4ff",
+        "#9b87f5",
+        "#4ec99b"
       ]
     },
     {
@@ -1875,9 +1875,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#8f9fc6",
-        "#7fafc7",
-        "#d9ae86"
+        "#5b84f7",
+        "#38bdf8",
+        "#f59e6c"
       ]
     },
     {
@@ -2329,9 +2329,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#8bb0d4",
-        "#b8cfe3",
-        "#d0a794"
+        "#38bdf8",
+        "#6366f1",
+        "#b689fa"
       ]
     },
     {
@@ -2769,9 +2769,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#5e86bc",
-        "#dfb26c",
-        "#7990c4"
+        "#3b82f6",
+        "#f5a623",
+        "#8b5cf6"
       ]
     },
     {
@@ -3100,9 +3100,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#76c7c4",
-        "#9ac3df",
-        "#d9b5c4"
+        "#2dd4bf",
+        "#38bdf8",
+        "#f472b6"
       ]
     },
     {
@@ -3231,9 +3231,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#e8b486",
-        "#b3c3db",
-        "#e2c99f"
+        "#fb923c",
+        "#7c8cf8",
+        "#f472b6"
       ]
     },
     {
@@ -3348,9 +3348,9 @@ window.JAPAN_JOURNI_BOOK = {
         }
       ],
       "aura": [
-        "#6987ba",
-        "#d8a86c",
-        "#d47c6a"
+        "#4f83f1",
+        "#f59e0b",
+        "#ec4899"
       ]
     }
   ]

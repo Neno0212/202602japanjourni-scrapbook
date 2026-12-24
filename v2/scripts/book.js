@@ -292,9 +292,8 @@
     const startNo = counter.n + 1;
     const endNo = counter.n + photos.length;
     const isSlide = photos.some((p) => FOOD_ROLL_RE.test(`${p.caption || ''} ${p.alt || ''}`));
-    const stockCode = isSlide ? 'FUJICHROME PROVIA 100F' : 'KODAK PORTRA 400';
-    const rollBadge = isSlide ? '35MM REVERSAL SLIDE · 彩色反转正片' : '35MM COLOR NEGATIVE · 棕色反相负片';
-    const frameTag = isSlide ? 'RDP III · 100F' : 'KODAK 400';
+    const rollBadge = isSlide ? 'FUJICHROME PROVIA 100F · 彩色反转正片' : 'KODAK PORTRA 400 · 35MM 彩色负片';
+    const frameTag = isSlide ? 'FUJI RDP III · 100F' : 'KODAK 400 PORTRA';
 
     const cards = photos.map((p, idx) => {
       counter.n += 1;
@@ -303,7 +302,7 @@
         <figure class="film-contact-card" style="--frame-index:${idx};">
           <div class="film-frame-code"><span>▸ ${frame}</span><span>${frameTag}</span></div>
           <div class="film-neg-frame">
-            <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
+            <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" draggable="false" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
             ${isSlide ? '<i class="film-slide-sheen" aria-hidden="true"></i>' : '<i class="film-neg-tint" aria-hidden="true"></i>'}
           </div>
           <figcaption class="film-neg-meta">
@@ -313,9 +312,12 @@
         </figure>`;
     }).join('');
 
-    const leaderBg = isSlide ? '#0e1915' : '#17100a';
-    const leaderStroke = isSlide ? '#2f5a4a' : '#4a311c';
-    const leaderInk = isSlide ? '#6ad4a5' : '#d6a64c';
+    const gradId = `leaderGrad-${startNo}-${isSlide ? 's' : 'n'}`;
+    const leaderTop = isSlide ? '#131618' : '#3e2212';
+    const leaderMid = isSlide ? '#090b0c' : '#2c170b';
+    const leaderBot = isSlide ? '#111416' : '#3a1f0f';
+    const leaderStroke = isSlide ? '#2f4d42' : '#6b3e1f';
+    const leaderInk = isSlide ? '#52e3a1' : '#f4be58';
 
     return `
       <div class="film-contact-wrap reveal ${isSlide ? 'is-slide-roll' : 'is-negative-roll'}" data-film-roll data-roll-kind="${isSlide ? 'slide' : 'negative'}">
@@ -325,14 +327,22 @@
             ${isSlide
               ? `<button type="button" class="film-develop-btn" data-film-develop aria-pressed="false">观片台背光 ☀</button>`
               : `<button type="button" class="film-develop-btn" data-film-develop aria-pressed="false">显影全卷 ☀</button>`}
-            <span class="film-scroll-hint">${isSlide ? '反转片原色直出 · 右滑看片头 →' : '悬停单帧显影 · 右滑看片头 →'}</span>
+            <span class="film-scroll-hint">${isSlide ? '可按住拖拽拉片 · 右端收窄片头 →' : '悬停单帧显影 · 拖拽拉片看片头 →'}</span>
           </div>
         </div>
-        <div class="film-contact-strip">
+        <div class="film-contact-strip" data-film-drag>
           <div class="film-strip-ribbon">
-            <div class="film-canister-lip" aria-hidden="true">
-              <span>${isSlide ? 'FUJI' : 'KODAK'}</span>
-              <small>35MM</small>
+            <div class="film-canister" aria-hidden="true">
+              <div class="canister-spool"></div>
+              <div class="canister-cap top"></div>
+              <div class="canister-body">
+                <span class="canister-brand">${isSlide ? 'FUJICHROME' : 'KODAK'}</span>
+                <strong class="canister-model">${isSlide ? 'PROVIA' : 'PORTRA'}</strong>
+                <span class="canister-iso">${isSlide ? '100F' : '400'}</span>
+                <small class="canister-spec">135-36 · DX</small>
+              </div>
+              <div class="canister-cap bottom"></div>
+              <div class="canister-velvet"></div>
             </div>
             <div class="film-frames-body">
               <div class="film-sprocket-row top" aria-hidden="true"></div>
@@ -340,14 +350,22 @@
               <div class="film-sprocket-row bottom" aria-hidden="true"></div>
             </div>
             <div class="film-leader-tongue" aria-hidden="true">
-              <svg class="film-leader-svg" viewBox="0 0 168 306" preserveAspectRatio="none">
-                <path d="M0,0 L146,0 C160,0 168,11 168,28 L168,128 C168,145 156,156 138,156 L92,156 C70,156 56,170 48,196 L31,264 C24,290 14,306 0,306 Z" fill="${leaderBg}" stroke="${leaderStroke}" stroke-width="1.5"/>
-                <rect x="16" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
-                <rect x="44" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
-                <rect x="72" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
-                <rect x="100" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
-                <rect x="128" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
-                <rect x="16" y="282" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.82"/>
+              <svg class="film-leader-svg" viewBox="0 0 156 254" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${leaderTop}"/>
+                    <stop offset="50%" stop-color="${leaderMid}"/>
+                    <stop offset="100%" stop-color="${leaderBot}"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,0 L136,0 C148,0 156,10 156,24 L156,104 C156,118 145,127 128,127 L84,127 C64,127 52,140 44,164 L28,220 C22,242 12,254 0,254 Z" fill="url(#${gradId})"/>
+                <path d="M0,0.75 L136,0.75 C147.6,0.75 155.25,10.2 155.25,24 L155.25,104 C155.25,117.4 144.6,126.25 128,126.25 L84,126.25 C63.6,126.25 51.4,139.6 43.3,163.8 L27.3,219.8 C21.4,241.4 11.6,253.25 0,253.25" fill="none" stroke="${leaderStroke}" stroke-width="1.5"/>
+                <rect x="12" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
+                <rect x="40" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
+                <rect x="68" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
+                <rect x="96" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
+                <rect x="124" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
+                <rect x="12" y="231" width="11" height="15" rx="2.8" fill="#ece6d8" opacity="0.9"/>
               </svg>
               <div class="film-leader-copy" style="color:${leaderInk};">
                 <small>${isSlide ? 'FUJICHROME' : 'KODAK'}</small>
@@ -980,6 +998,7 @@
         <span class="aura-blob aura-2"></span>
         <span class="aura-blob aura-3"></span>
         <span class="aura-blob aura-sheen"></span>
+        <span class="aura-blob aura-ribbon-2"></span>
       </div>`;
 
     // Assemble chapter HTML
@@ -1161,7 +1180,7 @@
       });
     });
 
-    // 35mm Filmstrip: Negative Develop toggle OR Reversal Slide Light-Table Backlight toggle
+    // 35mm Filmstrip: Negative Develop toggle OR Reversal Slide Light-Table Backlight toggle + Drag-to-Pull
     $$('[data-film-roll]', stageEl).forEach((roll) => {
       const btn = $('[data-film-develop]', roll);
       const isSlide = roll.dataset.rollKind === 'slide';
@@ -1175,6 +1194,42 @@
         }
         audio?.playFoldClick();
       });
+
+      const strip = $('[data-film-drag]', roll);
+      if (strip) {
+        let down = false;
+        let moved = false;
+        let startX = 0;
+        let startScroll = 0;
+        strip.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          down = true;
+          moved = false;
+          startX = e.clientX;
+          startScroll = strip.scrollLeft;
+          strip.classList.add('is-grabbing');
+        });
+        strip.addEventListener('pointermove', (e) => {
+          if (!down) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) moved = true;
+          if (moved) strip.scrollLeft = startScroll - dx;
+        });
+        const stop = () => {
+          down = false;
+          strip.classList.remove('is-grabbing');
+        };
+        strip.addEventListener('pointerup', stop);
+        strip.addEventListener('pointercancel', stop);
+        strip.addEventListener('pointerleave', stop);
+        strip.addEventListener('click', (e) => {
+          if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+          }
+        }, true);
+      }
     });
 
     // Interactive Die-Cut Paper Stickers

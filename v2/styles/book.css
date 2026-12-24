@@ -6328,6 +6328,613 @@ body[data-snow-tier="blizzard"]:not(.quiet-mode) .sidenote::before {
   }
 }
 
+/* ==========================================================================
+   v10.0 LARGE VIVID FLOWING GEMINI AURORA, MUSEUM-ACCURATE 35MM FILM ROLL
+         (REAL CANISTER + BACKLIT KS-1870 SPROCKETS + ZERO-OVERLAP LEADER)
+         & ANIMATED 24FPS SILVER-HALIDE FILM GRAIN SYSTEM
+   ========================================================================== */
+
+/* 1. Animated 24fps Silver-Halide Film Grain Overlay (Scene-Adaptive ISO 200 / ISO 1600) */
+.film-grain-overlay {
+  position: fixed;
+  inset: -40%;
+  z-index: 220;
+  pointer-events: none;
+  opacity: 0.048;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fg)' opacity='0.95'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: analogFilmGrain 0.22s steps(3) infinite;
+  transition: opacity 0.8s ease;
+}
+
+body.mood-twilight .film-grain-overlay,
+body.mood-lamp .film-grain-overlay,
+body.mood-cyber .film-grain-overlay {
+  opacity: 0.088;
+  mix-blend-mode: overlay;
+}
+
+body.quiet-mode .film-grain-overlay {
+  opacity: 0.022;
+  animation: none;
+}
+
+@keyframes analogFilmGrain {
+  0%   { transform: translate3d(0, 0, 0); }
+  33%  { transform: translate3d(1.6%, -1.2%, 0); }
+  66%  { transform: translate3d(-1.4%, 1.5%, 0); }
+  100% { transform: translate3d(0.8%, 0.6%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain-overlay {
+    animation: none;
+  }
+}
+
+/* 2. Large, Vivid, Unmistakably Flowing Gemini-Style Aurora (Pinned ONLY at Cover Top!) */
+.chapter-aura {
+  position: absolute;
+  top: 0;
+  left: -260px;
+  right: -260px;
+  width: auto;
+  height: max(76vh, 680px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 44%,
+    rgba(0, 0, 0, 0.56) 74%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 44%,
+    rgba(0, 0, 0, 0.56) 74%,
+    transparent 100%
+  );
+  opacity: 0.88;
+}
+
+body.mood-twilight .chapter-aura,
+body.mood-lamp .chapter-aura,
+body.mood-cyber .chapter-aura {
+  opacity: 0.66;
+}
+
+body.quiet-mode .chapter-aura {
+  opacity: 0.16;
+}
+
+.chapter-aura .aura-blob {
+  position: absolute;
+  border-radius: 42% 58% 46% 54% / 54% 46% 58% 42%;
+  filter: blur(42px);
+  will-change: transform;
+  mix-blend-mode: normal;
+  opacity: 0.52;
+}
+
+body.mood-twilight .chapter-aura .aura-blob,
+body.mood-lamp .chapter-aura .aura-blob,
+body.mood-cyber .chapter-aura .aura-blob {
+  mix-blend-mode: screen;
+  opacity: 0.44;
+}
+
+.chapter-aura .aura-blob.aura-1 {
+  width: 68vw;
+  height: 460px;
+  top: -120px;
+  left: -8vw;
+  background: radial-gradient(ellipse at 38% 44%, var(--aura-1) 0%, color-mix(in srgb, var(--aura-2) 64%, transparent) 55%, transparent 100%);
+  animation: geminiWaveA 7.2s ease-in-out infinite alternate;
+}
+
+.chapter-aura .aura-blob.aura-2 {
+  width: 72vw;
+  height: 500px;
+  top: -90px;
+  left: 16vw;
+  background: radial-gradient(ellipse at 50% 42%, var(--aura-2) 0%, color-mix(in srgb, var(--aura-3) 58%, transparent) 58%, transparent 100%);
+  animation: geminiWaveB 9.0s ease-in-out infinite alternate;
+}
+
+.chapter-aura .aura-blob.aura-3 {
+  width: 66vw;
+  height: 470px;
+  top: -110px;
+  right: -10vw;
+  background: radial-gradient(ellipse at 62% 46%, var(--aura-3) 0%, color-mix(in srgb, var(--aura-1) 56%, transparent) 58%, transparent 100%);
+  animation: geminiWaveC 8.1s ease-in-out infinite alternate;
+}
+
+/* Crisp Flowing Luminous Aurora Ribbon Curtains (Visibly Sweeping Light!) */
+.chapter-aura .aura-blob.aura-sheen {
+  width: 108vw;
+  height: 176px;
+  top: 66px;
+  left: -4vw;
+  border-radius: 999px;
+  filter: blur(22px);
+  opacity: 0.72;
+  background: linear-gradient(
+    94deg,
+    transparent 0%,
+    var(--aura-1) 18%,
+    rgba(255, 255, 255, 0.72) 44%,
+    var(--aura-2) 56%,
+    var(--aura-3) 82%,
+    transparent 100%
+  );
+  animation: geminiStream1 5.4s ease-in-out infinite alternate;
+}
+
+.chapter-aura .aura-blob.aura-ribbon-2 {
+  width: 98vw;
+  height: 148px;
+  top: 210px;
+  left: 2vw;
+  border-radius: 999px;
+  filter: blur(26px);
+  opacity: 0.56;
+  background: linear-gradient(
+    86deg,
+    transparent 0%,
+    var(--aura-3) 20%,
+    var(--aura-1) 48%,
+    rgba(255, 255, 255, 0.58) 62%,
+    var(--aura-2) 82%,
+    transparent 100%
+  );
+  animation: geminiStream2 6.6s ease-in-out infinite alternate;
+}
+
+@keyframes geminiWaveA {
+  0%   { transform: translate3d(-10vw, -14px, 0) rotate(-11deg) scale(1, 0.94); }
+  50%  { transform: translate3d(14vw, 48px, 0) rotate(9deg) scale(1.18, 1.08); }
+  100% { transform: translate3d(24vw, 12px, 0) rotate(-5deg) scale(1.04, 1.18); }
+}
+
+@keyframes geminiWaveB {
+  0%   { transform: translate3d(12vw, 24px, 0) rotate(8deg) scale(1.1, 0.96); }
+  50%  { transform: translate3d(-16vw, -16px, 0) rotate(-10deg) scale(0.94, 1.2); }
+  100% { transform: translate3d(-6vw, 60px, 0) rotate(9deg) scale(1.16, 1.0); }
+}
+
+@keyframes geminiWaveC {
+  0%   { transform: translate3d(8vw, -18px, 0) rotate(9deg) scale(0.96, 1.06); }
+  50%  { transform: translate3d(-18vw, 44px, 0) rotate(-10deg) scale(1.18, 0.96); }
+  100% { transform: translate3d(-10vw, 10px, 0) rotate(6deg) scale(1.06, 1.16); }
+}
+
+@keyframes geminiStream1 {
+  0%   { transform: translate3d(-22vw, -16px, 0) skewX(-22deg) rotate(-3deg) scaleX(0.9); }
+  50%  { transform: translate3d(10vw, 52px, 0) skewX(14deg) rotate(2.4deg) scaleX(1.16); }
+  100% { transform: translate3d(24vw, 6px, 0) skewX(-12deg) rotate(-1.8deg) scaleX(1.04); }
+}
+
+@keyframes geminiStream2 {
+  0%   { transform: translate3d(20vw, 22px, 0) skewX(18deg) rotate(2.4deg) scaleX(1.08); }
+  50%  { transform: translate3d(-14vw, -22px, 0) skewX(-16deg) rotate(-2.8deg) scaleX(0.94); }
+  100% { transform: translate3d(-22vw, 34px, 0) skewX(12deg) rotate(1.8deg) scaleX(1.14); }
+}
+
+/* 3. Museum-Accurate Physical 35mm Film Strip: Zero Overlap + Real Canister + Backlit Sprockets */
+.film-contact-strip {
+  display: block;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 6px 0 14px;
+  cursor: grab;
+  scroll-snap-type: none;
+  user-select: none;
+  -webkit-user-select: none;
+  scrollbar-width: thin;
+  scrollbar-color: #8b562b transparent;
+}
+
+.film-contact-strip.is-grabbing {
+  cursor: grabbing;
+}
+
+.film-contact-wrap.is-slide-roll .film-contact-strip {
+  scrollbar-color: #358565 transparent;
+}
+
+/* CRITICAL FIX: width: max-content + flex: none children prevents leader overlap 100%! */
+.film-strip-ribbon {
+  display: inline-flex;
+  width: max-content;
+  min-width: 0;
+  align-items: center;
+  padding: 14px 4px 10px;
+}
+
+/* Real Cylindrical 35mm Metal Film Canister (47mm canister housing 35mm film!) */
+.film-canister {
+  flex: none;
+  position: relative;
+  width: 78px;
+  height: 282px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  z-index: 4;
+  margin-right: -2px;
+  filter: drop-shadow(4px 6px 10px rgba(0, 0, 0, 0.28));
+}
+
+.canister-spool {
+  width: 24px;
+  height: 11px;
+  margin: -10px auto 0;
+  background: linear-gradient(90deg, #1b1b1d 0%, #4d4e52 38%, #26272a 74%, #101012 100%);
+  border: 1px solid #09090b;
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+}
+
+.canister-cap {
+  height: 14px;
+  background: linear-gradient(90deg, #141517 0%, #4b4e54 28%, #6d7179 44%, #282a2e 78%, #0e0f11 100%);
+  border: 1px solid #09090b;
+}
+
+.canister-cap.top {
+  border-radius: 4px 4px 1px 1px;
+}
+
+.canister-cap.bottom {
+  border-radius: 1px 1px 4px 4px;
+}
+
+/* Kodak Portra 400 Warm Golden-Amber Metallic Cassette */
+.canister-body {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 46px 6px 10px;
+  border-left: 1px solid #1e1309;
+  border-right: 1px solid #0c0805;
+  background: linear-gradient(
+    90deg,
+    #8c5a18 0%,
+    #d49b38 24%,
+    #f2c567 42%,
+    #c68928 66%,
+    #6e4210 92%,
+    #3d2207 100%
+  );
+  color: #1a1107;
+  font-family: var(--mono);
+  text-align: center;
+  overflow: hidden;
+}
+
+.canister-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  background: linear-gradient(90deg, #151210 0%, #2e2620 40%, #171310 80%, #0a0807 100%);
+}
+
+.canister-brand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  font-size: 7.8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #f6c968;
+  margin: 0;
+}
+
+.canister-model {
+  position: relative;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #1a1107;
+}
+
+.canister-iso {
+  position: relative;
+  z-index: 2;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #1a1107;
+}
+
+.canister-spec {
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  padding: 2px 4px;
+  background: rgba(20, 14, 8, 0.82);
+  color: #f4be58;
+}
+
+/* Fujichrome Provia 100F Emerald-Silver Metallic Cassette */
+.film-contact-wrap.is-slide-roll .canister-body {
+  background: linear-gradient(
+    90deg,
+    #0e4a35 0%,
+    #1c7c59 24%,
+    #31a97b 42%,
+    #17694b 66%,
+    #0b3928 92%,
+    #062117 100%
+  );
+  color: #f0faf5;
+}
+
+.film-contact-wrap.is-slide-roll .canister-body::before {
+  background: linear-gradient(90deg, #8b9490 0%, #d8e2de 40%, #a4b0ab 76%, #596360 100%);
+}
+
+.film-contact-wrap.is-slide-roll .canister-brand {
+  color: #0d2e22;
+}
+
+.film-contact-wrap.is-slide-roll .canister-model,
+.film-contact-wrap.is-slide-roll .canister-iso {
+  color: #ffffff;
+}
+
+.film-contact-wrap.is-slide-roll .canister-spec {
+  background: rgba(6, 20, 15, 0.85);
+  color: #6ee7b7;
+}
+
+/* Dark Plush Velvet Light-Trap Slot Where Film Emerges */
+.canister-velvet {
+  position: absolute;
+  top: 13px;
+  bottom: 13px;
+  right: -4px;
+  width: 7px;
+  background: linear-gradient(90deg, #060606 0%, #1c1917 55%, #020202 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Sleek Authentic 35mm Continuous Celluloid Body (Exact 254px Height!) */
+.film-frames-body {
+  flex: none;
+  position: relative;
+  height: 254px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 14px;
+  /* Translucent Warm Amber-Brown Kodak C-41 Film Base */
+  background: linear-gradient(180deg, #3e2212 0%, #2c170b 50%, #3a1f0f 100%);
+  border-top: 1.5px solid #6b3e1f;
+  border-bottom: 1.5px solid #6b3e1f;
+  overflow: hidden;
+}
+
+/* Glossy Continuous Celluloid Diagonal Sheen Across Whole Film Strip */
+.film-frames-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 240, 210, 0.08) 0%,
+    transparent 24%,
+    rgba(255, 245, 224, 0.06) 46%,
+    transparent 62%,
+    rgba(255, 240, 210, 0.05) 84%,
+    transparent 100%
+  );
+}
+
+/* Fujichrome Provia 100F Glossy Jet-Black E-6 Slide Base */
+.film-contact-wrap.is-slide-roll .film-frames-body {
+  background: linear-gradient(180deg, #131618 0%, #090b0c 50%, #111416 100%);
+  border-top-color: #2f4d42;
+  border-bottom-color: #2f4d42;
+}
+
+/* ALWAYS-VISIBLE Backlit Rounded-Rectangle KS-1870 Sprocket Perforations (Day & Dark Mode!) */
+.film-sprocket-row {
+  flex: none;
+  height: 16px;
+  width: 100%;
+  opacity: 0.96;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Crect x='8' y='0.5' width='11' height='15' rx='2.8' fill='%23ece6d8' stroke='%23000000' stroke-opacity='0.28' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 28px 16px;
+}
+
+.film-sprocket-row.top {
+  margin-bottom: 4px;
+}
+
+.film-sprocket-row.bottom {
+  margin-top: 4px;
+}
+
+.film-frames-row {
+  flex: 1;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* No chunky box borders around frames — continuous authentic celluloid strip! */
+.film-contact-card {
+  flex: none;
+  width: 246px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #f4be58;
+}
+
+.film-contact-wrap.is-slide-roll .film-contact-card {
+  background: transparent;
+  border: none;
+  color: #52e3a1;
+}
+
+.film-contact-card .film-frame-code {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: #f4be58;
+  border: none;
+  padding: 0 2px;
+  margin-bottom: 3px;
+  opacity: 0.92;
+}
+
+.film-contact-wrap.is-slide-roll .film-contact-card .film-frame-code {
+  color: #52e3a1;
+}
+
+.film-neg-frame {
+  position: relative;
+  width: 246px;
+  height: 164px;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #050403;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  cursor: zoom-in;
+}
+
+/* Authentic Warm Orange-Brown C-41 Kodak Negative Filter */
+.film-contact-wrap.is-negative-roll .film-neg-frame img {
+  filter: invert(1) sepia(0.36) saturate(0.82) contrast(1.06) brightness(0.92) hue-rotate(-12deg);
+}
+
+.film-contact-wrap.is-negative-roll .film-neg-tint {
+  background: rgba(128, 56, 14, 0.56);
+  mix-blend-mode: color;
+  opacity: 0.84;
+}
+
+.film-contact-wrap.is-negative-roll.is-developed .film-neg-frame img,
+.film-contact-wrap.is-negative-roll .film-contact-card:hover .film-neg-frame img,
+.film-contact-wrap.is-negative-roll .film-contact-card:focus-within .film-neg-frame img {
+  filter: none;
+}
+
+.film-contact-wrap.is-negative-roll.is-developed .film-neg-tint,
+.film-contact-wrap.is-negative-roll .film-contact-card:hover .film-neg-tint,
+.film-contact-wrap.is-negative-roll .film-contact-card:focus-within .film-neg-tint {
+  opacity: 0;
+}
+
+.film-neg-meta {
+  margin-top: 3px;
+  padding: 0 2px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 10px;
+  line-height: 1.25;
+  color: #f0d295;
+}
+
+.film-neg-meta b {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: #f4be58;
+}
+
+.film-contact-wrap.is-slide-roll .film-neg-meta {
+  color: #cdeede;
+}
+
+.film-contact-wrap.is-slide-roll .film-neg-meta b {
+  color: #52e3a1;
+}
+
+/* Exact Matching-Height 254px Tapered 35mm Film Leader Tongue (Zero Overlap!) */
+.film-leader-tongue {
+  flex: none;
+  width: 156px;
+  height: 254px;
+  position: relative;
+  margin-left: -1px;
+  display: block;
+}
+
+.film-leader-svg {
+  width: 156px;
+  height: 254px;
+  display: block;
+}
+
+.film-leader-copy {
+  top: 34px;
+  left: 14px;
+  right: 14px;
+}
+
+@media (max-width: 900px) {
+  .chapter-aura {
+    height: max(62vh, 500px);
+  }
+
+  .film-canister {
+    width: 64px;
+    height: 252px;
+  }
+
+  .film-frames-body {
+    height: 224px;
+  }
+
+  .film-contact-card {
+    width: 210px;
+  }
+
+  .film-neg-frame {
+    width: 210px;
+    height: 140px;
+  }
+
+  .film-leader-tongue,
+  .film-leader-svg {
+    width: 132px;
+    height: 224px;
+  }
+}
+
 
 
 
