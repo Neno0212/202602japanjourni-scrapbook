@@ -337,9 +337,13 @@
               <div class="canister-cap top"></div>
               <div class="canister-body">
                 <span class="canister-brand">${isSlide ? 'FUJICHROME' : 'KODAK'}</span>
+                <span class="canister-sub">${isSlide ? 'COLOR REVERSAL' : 'COLOR NEGATIVE'}</span>
                 <strong class="canister-model">${isSlide ? 'PROVIA' : 'PORTRA'}</strong>
                 <span class="canister-iso">${isSlide ? '100F' : '400'}</span>
-                <small class="canister-spec">135-36 · DX</small>
+                <div class="canister-foot">
+                  <small class="canister-spec">${isSlide ? 'E-6 · 135-36' : 'C-41 · 135-36'}</small>
+                  <span class="canister-dx" title="DX CAS">DX</span>
+                </div>
               </div>
               <div class="canister-cap bottom"></div>
               <div class="canister-velvet"></div>
@@ -350,7 +354,7 @@
               <div class="film-sprocket-row bottom" aria-hidden="true"></div>
             </div>
             <div class="film-leader-tongue" aria-hidden="true">
-              <svg class="film-leader-svg" viewBox="0 0 156 254" preserveAspectRatio="none">
+              <svg class="film-leader-svg" viewBox="0 0 218 210" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="${leaderTop}"/>
@@ -358,14 +362,16 @@
                     <stop offset="100%" stop-color="${leaderBot}"/>
                   </linearGradient>
                 </defs>
-                <path d="M0,0 L136,0 C148,0 156,10 156,24 L156,104 C156,118 145,127 128,127 L84,127 C64,127 52,140 44,164 L28,220 C22,242 12,254 0,254 Z" fill="url(#${gradId})"/>
-                <path d="M0,0.75 L136,0.75 C147.6,0.75 155.25,10.2 155.25,24 L155.25,104 C155.25,117.4 144.6,126.25 128,126.25 L84,126.25 C63.6,126.25 51.4,139.6 43.3,163.8 L27.3,219.8 C21.4,241.4 11.6,253.25 0,253.25" fill="none" stroke="${leaderStroke}" stroke-width="1.5"/>
-                <rect x="12" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
-                <rect x="40" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
-                <rect x="68" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
-                <rect x="96" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
-                <rect x="124" y="8" width="11" height="15" rx="2.8" fill="#ece6d8"/>
-                <rect x="12" y="231" width="11" height="15" rx="2.8" fill="#ece6d8" opacity="0.9"/>
+                <path d="M0,0 L192,0 C208,0 218,10 218,26 L218,86 C218,101 206,110 186,110 L118,110 C92,110 74,122 60,152 L44,186 C35,203 20,210 0,210 Z" fill="url(#${gradId})"/>
+                <path d="M0,0.75 L192,0.75 C207.5,0.75 217.25,10.2 217.25,26 L217.25,86 C217.25,100.4 205.5,109.25 186,109.25 L118,109.25 C91.6,109.25 73.4,121.6 59.3,151.8 L43.3,185.8 C34.4,202.4 19.6,209.25 0,209.25" fill="none" stroke="${leaderStroke}" stroke-width="1.5"/>
+                <rect x="11" y="5" width="11" height="15" rx="2.6" fill="#ece6d8"/>
+                <rect x="39" y="5" width="11" height="15" rx="2.6" fill="#ece6d8"/>
+                <rect x="67" y="5" width="11" height="15" rx="2.6" fill="#ece6d8"/>
+                <rect x="95" y="5" width="11" height="15" rx="2.6" fill="#ece6d8"/>
+                <rect x="123" y="5" width="11" height="15" rx="2.6" fill="#ece6d8"/>
+                <rect x="151" y="5" width="11" height="15" rx="2.6" fill="#ece6d8"/>
+                <rect x="179" y="5" width="11" height="15" rx="2.6" fill="#ece6d8"/>
+                <rect x="11" y="190" width="11" height="15" rx="2.6" fill="#ece6d8" opacity="0.92"/>
               </svg>
               <div class="film-leader-copy" style="color:${leaderInk};">
                 <small>${isSlide ? 'FUJICHROME' : 'KODAK'}</small>
