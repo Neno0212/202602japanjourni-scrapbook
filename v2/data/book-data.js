@@ -82,7 +82,16 @@ window.JAPAN_JOURNI_BOOK = {
             "title": "全 10 章完整未删减典藏版",
             "text": "完整保留原稿约 3.15 万汉字、所有振假名注音与冷幽默吐槽，直连 136 张图床原比例摄影与 2 段 B 站视频。"
           },
-          "scribble": "“……我在哈哈什么？”"
+          "scribble": "“……我在哈哈什么？”",
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-camera.webp",
+              "caption": "胶片与相机准备就绪",
+              "anim": "wobble",
+              "sound": "fold"
+            }
+          ],
+          "handNote": "翻开第一页前，先深呼吸一口二月的冷空气 ✦"
         },
         {
           "id": "pro-day-1",
@@ -107,7 +116,15 @@ window.JAPAN_JOURNI_BOOK = {
             "label": "SCHEDULE PIVOT",
             "title": "极其庆幸的一次临时改期",
             "text": "因为 02.07 东京塔是欣赏不来的联动灯光，临时提前到 02.06，意外撞上了整趟旅程唯一一个完整的晴天。"
-          }
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-alarm.webp",
+              "caption": "精确到每小时！",
+              "anim": "ring",
+              "sound": "alarm"
+            }
+          ]
         },
         {
           "id": "pro-day-0",
@@ -167,7 +184,37 @@ window.JAPAN_JOURNI_BOOK = {
             ],
             "stampText": "BOARDED · 07:30",
             "nextChapter": "day1"
-          }
+          },
+          "placeCard": {
+            "tag": "FLIGHT PREP · 出发行装",
+            "name": "上海浦东国际机场 T2",
+            "jp": "PVG → NRT · 国际出发",
+            "rating": "10 KG",
+            "ratingLabel": "极限登机箱",
+            "rows": [
+              [
+                "航程",
+                "约 2 小时 45 分"
+              ],
+              [
+                "装备",
+                "轻装上阵 · 无托运"
+              ],
+              [
+                "攻略工具",
+                "Anitabi 圣地地图"
+              ]
+            ],
+            "tip": "不买托运反而收获了随时暴走的自由，去程只背最轻的行囊。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-plane.webp",
+              "caption": "不到 10kg 轻装起飞",
+              "anim": "float",
+              "sound": "fold"
+            }
+          ]
         }
       ],
       "aura": [
@@ -252,7 +299,38 @@ window.JAPAN_JOURNI_BOOK = {
               "caption": "飞行时间大约是四个半小时",
               "code": "1,800 KM"
             }
-          ]
+          ],
+          "placeCard": {
+            "tag": "DEPARTURE · 05:00",
+            "name": "早班机日出航线",
+            "jp": "上海浦东 → 東京成田",
+            "rating": "02.06",
+            "ratingLabel": "唯一晴天",
+            "rows": [
+              [
+                "醒来时间",
+                "05:00 AM 复烤蛋挞"
+              ],
+              [
+                "气候状态",
+                "晴空无云 · 可见富士山"
+              ],
+              [
+                "落地窗口",
+                "成田国际机场 T2"
+              ]
+            ],
+            "tip": "整趟七天行程里唯一彻底放晴的日子，从云海上的朝日开始。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-plane.webp",
+              "caption": "云海上的法老王太阳",
+              "anim": "float",
+              "sound": "fold"
+            }
+          ],
+          "handNote": "05:00 复烤蛋挞真的好香！"
         },
         {
           "id": "d1-narita",
@@ -482,7 +560,16 @@ window.JAPAN_JOURNI_BOOK = {
               ]
             ],
             "tip": "11 米高落地玻璃同时框进夕阳、富士山剪影与亮灯后的东京塔。"
-          }
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-camera.webp",
+              "caption": "蓝调时刻狂按快门",
+              "anim": "wobble",
+              "sound": "fold"
+            }
+          ],
+          "handNote": "夕阳和富士山只同框了短短十分钟 →"
         },
         {
           "id": "d1-tower",
@@ -659,7 +746,7 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-bathtub.webp",
-              "caption": "泡澡回血 +100",
+              "caption": "泡澡回血 +100%",
               "anim": "steam",
               "sound": "fold"
             },
@@ -669,7 +756,8 @@ window.JAPAN_JOURNI_BOOK = {
               "anim": "ring",
               "sound": "alarm"
             }
-          ]
+          ],
+          "handNote": "泡进浴缸的那一刻，灵魂升天了～"
         }
       ],
       "aura": [
@@ -700,7 +788,7 @@ window.JAPAN_JOURNI_BOOK = {
         "line2": "8,852 汉字 · 3 处圣地巡礼"
       },
       "mood": "day",
-      "weather": "snow",
+      "weather": "snow-light",
       "telemetry": [
         [
           "DATE",
@@ -790,7 +878,7 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-ramen.webp",
-              "caption": "芝麻担担面",
+              "caption": "浓香芝麻担担面",
               "anim": "steam",
               "sound": "fold"
             }
@@ -804,7 +892,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "浅草寺：不氪金抽卡，与冰凉的お水舎",
           "sub": "雷门人潮 · 100 日元抽中末吉 · 参拜不拍手礼仪",
           "mood": "day",
-          "weather": "snow",
+          "weather": "snow-light",
           "blocks": [
             {
               "type": "p",
@@ -869,7 +957,16 @@ window.JAPAN_JOURNI_BOOK = {
               ]
             ],
             "tip": "清晨七点前的仲见世通安静清冷，最适合摇一次木制签筒。"
-          }
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-torii.webp",
+              "caption": "浅草雪落初参拜",
+              "anim": "wobble",
+              "sound": "stamp"
+            }
+          ],
+          "handNote": "记住：寺院参拜合掌就行，别拍手呀！"
         },
         {
           "id": "d2-ginza",
@@ -879,7 +976,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "银座还没开门：肌肉金轮口味的抹茶？",
           "sub": "飘雪的开放世界街道 · 暴走一刻钟找全家 · 表姐的抹茶任务",
           "mood": "day",
-          "weather": "snow",
+          "weather": "snow-light",
           "blocks": [
             {
               "type": "p",
@@ -962,7 +1059,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "新宿御苑：坐在冬雪中的命运长椅上",
           "sub": "绕了半小时找到无名凉亭 · 香菜与羊宫妃那 · 初中同学后日谈",
           "mood": "day",
-          "weather": "snow",
+          "weather": "snow-light",
           "blocks": [
             {
               "type": "p",
@@ -1068,7 +1165,16 @@ window.JAPAN_JOURNI_BOOK = {
               ]
             ],
             "tip": "在飞雪天坐进那座熟悉的长椅凉亭，连冬日的寒风都带着透明感。"
-          }
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-snowman.webp",
+              "caption": "东京初雪小雪人",
+              "anim": "wobble",
+              "sound": "fold"
+            }
+          ],
+          "handNote": "细雪飘进凉亭，真的像电影画面一样"
         },
         {
           "id": "d2-shinjuku",
@@ -1078,7 +1184,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "新宿与伊势丹门前：没有初恋，问题解决",
           "sub": "Bookoff 新宿 · 春希给雪菜买戒指的百货 · 感谢同伴顶着腰痛陪同",
           "mood": "dusk",
-          "weather": "snow",
+          "weather": "snow-light",
           "blocks": [
             {
               "type": "p",
@@ -1166,7 +1272,7 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-iccard.webp",
-              "caption": "丸之内线穿梭",
+              "caption": "丸之内线暴走中",
               "anim": "tap",
               "sound": "beep"
             }
@@ -1314,7 +1420,15 @@ window.JAPAN_JOURNI_BOOK = {
               ]
             ],
             "tip": "刚踏出 JR 电器街口就能看见醒目的黄色招牌，世界线瞬间开始跳动。"
-          }
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-camera.webp",
+              "caption": "世界线变动率 1.048596",
+              "anim": "tap",
+              "sound": "beep"
+            }
+          ]
         }
       ],
       "aura": [
@@ -1345,7 +1459,7 @@ window.JAPAN_JOURNI_BOOK = {
         "line2": "东京告别 · 踏入零下函馆"
       },
       "mood": "day",
-      "weather": "snow",
+      "weather": "snow-medium",
       "telemetry": [
         [
           "DATE",
@@ -1373,7 +1487,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "涩谷大雪：为什么看大家过马路会感动？",
           "sub": "A8 口忠犬八公 · 地下二层 P5 罗森 · 像《幽灵线：东京》的公交车",
           "mood": "day",
-          "weather": "snow",
+          "weather": "snow-medium",
           "blocks": [
             {
               "type": "p",
@@ -1523,12 +1637,19 @@ window.JAPAN_JOURNI_BOOK = {
           },
           "stickers": [
             {
+              "img": "assets/craft/sticker-snowman.webp",
+              "caption": "涩谷大雪伞花海",
+              "anim": "wobble",
+              "sound": "fold"
+            },
+            {
               "img": "assets/craft/sticker-iccard.webp",
-              "caption": "浅草 → 涩谷",
+              "caption": "浅草 → 涩谷 30min",
               "anim": "tap",
               "sound": "beep"
             }
-          ]
+          ],
+          "handNote": "站在天桥上看大家在雪里过马路，莫名好感动"
         },
         {
           "id": "d3-haneda",
@@ -1538,7 +1659,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "羽田空港：告别短暂的东京，飞往北海道",
           "sub": "延误中保持松弛 · 下次还要去新宿 Bookoff 与池袋 MyGO",
           "mood": "dusk",
-          "weather": "snow",
+          "weather": "snow-medium",
           "blocks": [
             {
               "type": "p",
@@ -1633,7 +1754,7 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-plane.webp",
-              "caption": "飞越津轻海峡",
+              "caption": "飞越津轻海峡 ✈",
               "anim": "float",
               "sound": "fold"
             }
@@ -1781,7 +1902,7 @@ window.JAPAN_JOURNI_BOOK = {
         "line2": "百万美元的五棱星巡礼"
       },
       "mood": "day",
-      "weather": "snow",
+      "weather": "blizzard",
       "telemetry": [
         [
           "DATE",
@@ -1809,7 +1930,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "五稜郭タワー：纯白星堡与土方岁三",
           "sub": "睡到九点半的煎饺早晨 · 电梯荧光围巾 · Snow Miku 偶遇",
           "mood": "day",
-          "weather": "snow",
+          "weather": "blizzard",
           "blocks": [
             {
               "type": "note",
@@ -1938,7 +2059,8 @@ window.JAPAN_JOURNI_BOOK = {
               "anim": "glide",
               "sound": "fold"
             }
-          ]
+          ],
+          "handNote": "这阵风吹在脸上简直像冰刀子 ❄"
         },
         {
           "id": "d4-park",
@@ -1948,7 +2070,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "踏进星堡中央：雪地导演与箱馆奉行所",
           "sub": "指挥同伴走向构图站位 · 白雪覆盖的历史中庭",
           "mood": "day",
-          "weather": "snow",
+          "weather": "blizzard",
           "blocks": [
             {
               "type": "p",
@@ -2008,7 +2130,15 @@ window.JAPAN_JOURNI_BOOK = {
               ]
             ],
             "tip": "从高空俯瞰完再踏进积雪厚重的星堡中心，像是走进了另一个时代的片场。"
-          }
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-snowman.webp",
+              "caption": "暴雪中的纯白星堡",
+              "anim": "wobble",
+              "sound": "fold"
+            }
+          ]
         },
         {
           "id": "d4-slope",
@@ -2183,12 +2313,19 @@ window.JAPAN_JOURNI_BOOK = {
           },
           "stickers": [
             {
+              "img": "assets/craft/sticker-sushi.webp",
+              "caption": "雪夜夫妻店寿司！",
+              "anim": "wobble",
+              "sound": "stamp"
+            },
+            {
               "img": "assets/craft/sticker-ramen.webp",
-              "caption": "雪夜暖胃时刻",
+              "caption": "暖胃海鲜盐拉面",
               "anim": "steam",
               "sound": "fold"
             }
-          ]
+          ],
+          "handNote": "暴雪夜里的热拉面和手握寿司救了命！"
         }
       ],
       "aura": [
@@ -2219,7 +2356,7 @@ window.JAPAN_JOURNI_BOOK = {
         "line2": "一期一会 · 幸运小丑汉堡"
       },
       "mood": "day",
-      "weather": "snow",
+      "weather": "blizzard",
       "telemetry": [
         [
           "DATE",
@@ -2247,7 +2384,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "乘北斗号北上：大沼雪原与雪之妖精",
           "sub": "朝市早饭 · 北海道限定可乐 · 冰面徒步与银喉长尾山雀",
           "mood": "day",
-          "weather": "snow",
+          "weather": "blizzard",
           "blocks": [
             {
               "type": "p",
@@ -2410,7 +2547,16 @@ window.JAPAN_JOURNI_BOOK = {
               ]
             ],
             "tip": "大雪像是替整个北海道按下了静音键，只剩脚踩粉雪的咯吱声。"
-          }
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-snowman.webp",
+              "caption": "零下雪原漫步",
+              "anim": "wobble",
+              "sound": "fold"
+            }
+          ],
+          "handNote": "被大雪按下静音键的北海道森林 ❄"
         },
         {
           "id": "d5-mt",
@@ -2519,7 +2665,7 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-tram.webp",
-              "caption": "十字街电车",
+              "caption": "十字街电车上山",
               "anim": "glide",
               "sound": "fold"
             }
@@ -2614,11 +2760,12 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-burger.webp",
-              "caption": "中华鸡腿堡！",
+              "caption": "函馆限定小丑汉堡！",
               "anim": "wobble",
               "sound": "stamp"
             }
-          ]
+          ],
+          "handNote": "离开函馆就再也吃不到的中华鸡腿堡！！"
         }
       ],
       "aura": [
@@ -2802,11 +2949,12 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-tram.webp",
-              "caption": "北斗号北上",
+              "caption": "北斗号北上新千岁",
               "anim": "glide",
               "sound": "fold"
             }
-          ]
+          ],
+          "handNote": "诚实记录：盲盒依旧没开出雪未来（哭笑）"
         },
         {
           "id": "d6-leave",
@@ -2816,7 +2964,7 @@ window.JAPAN_JOURNI_BOOK = {
           "title": "真的要离开了：雪之妖精、白色恋人与美冬",
           "sub": "最后一批机场伴手礼采购，告别这片白雪世界",
           "mood": "dusk",
-          "weather": "snow",
+          "weather": "snow-medium",
           "blocks": [
             {
               "type": "p",
@@ -2944,7 +3092,7 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-plane.webp",
-              "caption": "仁川跨夜候机",
+              "caption": "仁川跨夜候机长夜",
               "anim": "float",
               "sound": "fold"
             }
@@ -3044,7 +3192,7 @@ window.JAPAN_JOURNI_BOOK = {
           "stickers": [
             {
               "img": "assets/craft/sticker-plane.webp",
-              "caption": "平安落地 ✈",
+              "caption": "毕业旅行平安落地 ✈",
               "anim": "float",
               "sound": "fold"
             }
@@ -3078,7 +3226,8 @@ window.JAPAN_JOURNI_BOOK = {
               "END OF JOURNEY"
             ],
             "nextChapter": "dayx"
-          }
+          },
+          "handNote": "谢谢这一趟拼尽全力的毕业旅行 ✿"
         }
       ],
       "aura": [

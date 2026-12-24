@@ -286,18 +286,25 @@
       </figure>`;
   }
 
+  const FOOD_ROLL_RE = /虾堡|可乐饼|定食|烤肉|羊羊亭|汉堡|拉面|寿司|冰淇淋|可口可乐|意面|猪排|担担面|酸奶|抹茶|蛋挞|夜宵|脏脏包|美食|小丑/i;
+
   function renderContactFilmstrip(photos, counter) {
     const startNo = counter.n + 1;
     const endNo = counter.n + photos.length;
+    const isSlide = photos.some((p) => FOOD_ROLL_RE.test(`${p.caption || ''} ${p.alt || ''}`));
+    const stockCode = isSlide ? 'FUJICHROME PROVIA 100F' : 'KODAK PORTRA 400';
+    const rollBadge = isSlide ? '35MM REVERSAL SLIDE · 彩色反转正片' : '35MM COLOR NEGATIVE · 棕色反相负片';
+    const frameTag = isSlide ? 'RDP III · 100F' : 'KODAK 400';
+
     const cards = photos.map((p, idx) => {
       counter.n += 1;
       const frame = `${String(counter.n).padStart(2, '0')}A`;
       return `
         <figure class="film-contact-card" style="--frame-index:${idx};">
-          <div class="film-frame-code"><span>▸ ${frame}</span><span>KODAK 400</span></div>
+          <div class="film-frame-code"><span>▸ ${frame}</span><span>${frameTag}</span></div>
           <div class="film-neg-frame">
             <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
-            <i class="film-neg-tint" aria-hidden="true"></i>
+            ${isSlide ? '<i class="film-slide-sheen" aria-hidden="true"></i>' : '<i class="film-neg-tint" aria-hidden="true"></i>'}
           </div>
           <figcaption class="film-neg-meta">
             <b>${String(counter.n).padStart(2, '0')}</b>
@@ -305,19 +312,50 @@
           </figcaption>
         </figure>`;
     }).join('');
+
+    const leaderBg = isSlide ? '#0e1915' : '#17100a';
+    const leaderStroke = isSlide ? '#2f5a4a' : '#4a311c';
+    const leaderInk = isSlide ? '#6ad4a5' : '#d6a64c';
+
     return `
-      <div class="film-contact-wrap reveal" data-film-roll>
+      <div class="film-contact-wrap reveal ${isSlide ? 'is-slide-roll' : 'is-negative-roll'}" data-film-roll data-roll-kind="${isSlide ? 'slide' : 'negative'}">
         <div class="film-contact-head">
-          <span><b>35MM NEGATIVE ROLL</b> · PLATE ${String(startNo).padStart(2, '0')}–${String(endNo).padStart(2, '0')}（${photos.length} 帧）</span>
+          <span><b>${rollBadge}</b> · PLATE ${String(startNo).padStart(2, '0')}–${String(endNo).padStart(2, '0')}（${photos.length} 帧）</span>
           <div class="film-head-actions">
-            <button type="button" class="film-develop-btn" data-film-develop aria-pressed="false">显影全卷 ☀</button>
-            <span class="film-scroll-hint">悬停单帧显影 · 左右滑 →</span>
+            ${isSlide
+              ? `<button type="button" class="film-develop-btn" data-film-develop aria-pressed="false">观片台背光 ☀</button>`
+              : `<button type="button" class="film-develop-btn" data-film-develop aria-pressed="false">显影全卷 ☀</button>`}
+            <span class="film-scroll-hint">${isSlide ? '反转片原色直出 · 右滑看片头 →' : '悬停单帧显影 · 右滑看片头 →'}</span>
           </div>
         </div>
-        <div class="film-carrier">
-          <div class="film-sprockets" aria-hidden="true"></div>
-          <div class="film-contact-strip">${cards}</div>
-          <div class="film-sprockets" aria-hidden="true"></div>
+        <div class="film-contact-strip">
+          <div class="film-strip-ribbon">
+            <div class="film-canister-lip" aria-hidden="true">
+              <span>${isSlide ? 'FUJI' : 'KODAK'}</span>
+              <small>35MM</small>
+            </div>
+            <div class="film-frames-body">
+              <div class="film-sprocket-row top" aria-hidden="true"></div>
+              <div class="film-frames-row">${cards}</div>
+              <div class="film-sprocket-row bottom" aria-hidden="true"></div>
+            </div>
+            <div class="film-leader-tongue" aria-hidden="true">
+              <svg class="film-leader-svg" viewBox="0 0 168 306" preserveAspectRatio="none">
+                <path d="M0,0 L146,0 C160,0 168,11 168,28 L168,128 C168,145 156,156 138,156 L92,156 C70,156 56,170 48,196 L31,264 C24,290 14,306 0,306 Z" fill="${leaderBg}" stroke="${leaderStroke}" stroke-width="1.5"/>
+                <rect x="16" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
+                <rect x="44" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
+                <rect x="72" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
+                <rect x="100" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
+                <rect x="128" y="10" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.92"/>
+                <rect x="16" y="282" width="11" height="14" rx="2.5" fill="var(--page-bg)" opacity="0.82"/>
+              </svg>
+              <div class="film-leader-copy" style="color:${leaderInk};">
+                <small>${isSlide ? 'FUJICHROME' : 'KODAK'}</small>
+                <strong>${isSlide ? 'PROVIA 100F' : 'PORTRA 400'}</strong>
+                <span>36 EXP · DX ▸</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>`;
   }
@@ -339,12 +377,24 @@
       </aside>`;
   }
 
+  function renderHandNote(text) {
+    if (!text) return '';
+    return `
+      <div class="techo-hand-note">
+        <svg class="hand-arrow-svg" viewBox="0 0 46 28" width="42" height="24" fill="none" aria-hidden="true">
+          <path d="M40 22 C26 24, 14 16, 6 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+          <path d="M13 6 L5.5 6.5 L7.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p>${escAttr(text)}</p>
+      </div>`;
+  }
+
   function renderStickers(stickers) {
     if (!stickers || !stickers.length) return '';
     return `
       <div class="techo-craft-sticker-tray">
         ${stickers.map((st, idx) => `
-          <button type="button" class="craft-sticker-btn anim-${escAttr(st.anim || 'wobble')}" data-craft-sticker data-sound="${escAttr(st.sound || 'fold')}" style="--st-rot:${idx % 2 === 0 ? '-3deg' : '3.5deg'};" title="轻点互动小贴纸">
+          <button type="button" class="craft-sticker-btn anim-${escAttr(st.anim || 'wobble')}" data-craft-sticker data-sound="${escAttr(st.sound || 'fold')}" style="--st-rot:${idx % 2 === 0 ? '-3.2deg' : '3.6deg'};" title="轻点互动小贴纸">
             <img src="${escAttr(st.img)}" alt="${escAttr(st.caption)}" loading="lazy">
             <span>${escAttr(st.caption)}</span>
           </button>`).join('')}
@@ -924,6 +974,14 @@
     const nextCh = CHAPTERS[chIdx + 1];
     const sticker = CHAPTER_STICKERS[ch.id] || ['✦', 'JAPAN JOURNI', '#28456c', '2deg'];
 
+    const auraHtml = `
+      <div class="chapter-aura" aria-hidden="true">
+        <span class="aura-blob aura-1"></span>
+        <span class="aura-blob aura-2"></span>
+        <span class="aura-blob aura-3"></span>
+        <span class="aura-blob aura-sheen"></span>
+      </div>`;
+
     // Assemble chapter HTML
     const coverHtml = `
       <section class="spread cover-spread" id="ch-cover" data-scene="cover" data-mood="${escAttr(ch.mood)}" data-weather="${escAttr(ch.weather)}">
@@ -978,7 +1036,7 @@
     const plateCounter = { n: 0, pairFlip: false };
     const sectionsHtml = ch.sections.map((s) => {
       const isSideVellum = Boolean(s.widget?.type === 'vellumStamp' && s.widget.sideSpread);
-      const hasSidebar = Boolean(s.sidenote || s.ticket || s.scribble || s.placeCard || (s.stickers && s.stickers.length));
+      const hasSidebar = Boolean(s.sidenote || s.ticket || s.scribble || s.placeCard || s.handNote || (s.stickers && s.stickers.length));
       const videosHtml = (s.videos || []).map((vUrl) => `
         <figure class="video-plate reveal">
           <div class="video-plate-frame">
@@ -1004,6 +1062,7 @@
               ${s.ticket ? renderTicket(s.ticket) : ''}
               ${s.placeCard ? renderPlaceCard(s.placeCard) : ''}
               ${s.sidenote ? `<div class="sidenote"><p class="sidenote-label">${escAttr(s.sidenote.label)}</p><h4>${escAttr(s.sidenote.title)}</h4><p>${escAttr(s.sidenote.text)}</p></div>` : ''}
+              ${s.handNote ? renderHandNote(s.handNote) : ''}
               ${s.stickers ? renderStickers(s.stickers) : ''}
               ${s.scribble ? `<div class="margin-scribble">${escAttr(s.scribble)}</div>` : ''}
             </aside>
@@ -1056,7 +1115,7 @@
 
     stageEl.classList.remove('chapter-stage');
     void stageEl.offsetWidth;
-    stageEl.innerHTML = coverHtml + sectionsHtml + pagerHtml;
+    stageEl.innerHTML = auraHtml + coverHtml + sectionsHtml + pagerHtml;
     stageEl.classList.add('chapter-stage');
 
     bindDynamicInteractions(ch);
@@ -1102,13 +1161,18 @@
       });
     });
 
-    // 35mm Negative Filmstrip: Develop All <-> Negative toggle
+    // 35mm Filmstrip: Negative Develop toggle OR Reversal Slide Light-Table Backlight toggle
     $$('[data-film-roll]', stageEl).forEach((roll) => {
       const btn = $('[data-film-develop]', roll);
+      const isSlide = roll.dataset.rollKind === 'slide';
       btn?.addEventListener('click', () => {
-        const developed = roll.classList.toggle('is-developed');
-        btn.setAttribute('aria-pressed', String(developed));
-        btn.textContent = developed ? '恢复负片 🎞' : '显影全卷 ☀';
+        const active = roll.classList.toggle(isSlide ? 'is-lightbox-lit' : 'is-developed');
+        btn.setAttribute('aria-pressed', String(active));
+        if (isSlide) {
+          btn.textContent = active ? '关闭背光 ☾' : '观片台背光 ☀';
+        } else {
+          btn.textContent = active ? '恢复负片 🎞' : '显影全卷 ☀';
+        }
         audio?.playFoldClick();
       });
     });

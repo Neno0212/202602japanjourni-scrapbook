@@ -2,16 +2,17 @@
   'use strict';
 
   /**
-   * Multi-Layer Atmospheric Canvas Renderer (v3 Full Book Edition)
+   * Multi-Layer Atmospheric Canvas Renderer (v9.0 Cinematic Weather & Snowdrift Engine)
    * Modes:
-   *  - 'sunlight' : Warm morning god-rays + floating golden dust motes
-   *  - 'dusk'     : Golden hour amber wash + warm dust
-   *  - 'twilight' : Tokyo 250m & Hakodate million-dollar optical bokeh orbs
-   *  - 'snow'     : 3-depth physical snowfall (mist / 6-spoke crystals / soft bokeh) + wind wake
-   *  - 'blizzard' : Intensified Hakodate diagonal snowstorm with gust swirls
-   *  - 'cyber'    : Akihabara subtle indigo + Nixie amber & cyan micro-bokeh
-   *  - 'miku'     : New Chitose Snow Miku mint-ice & pearl snow sparkles
-   *  - 'dawn'     : Soft Incheon dawn peach-rose atmospheric mist
+   *  - 'sunlight'    : Warm morning god-rays + floating golden dust motes
+   *  - 'dusk'        : Golden hour amber wash + warm dust
+   *  - 'twilight'    : Tokyo 250m & Hakodate million-dollar optical bokeh orbs
+   *  - 'snow-light'  : Day 2 Tokyo delicate first snow — calm drifting dendritic crystals
+   *  - 'snow-medium' / 'snow' : Day 3 Shibuya heavy snowfall — lush 3-depth flakes + gentle drift
+   *  - 'blizzard'    : Hokkaido fierce snowstorm — surging icy gusts, wind streaks + live bottom snowbank
+   *  - 'cyber'       : Akihabara subtle indigo + Nixie amber & cyan micro-bokeh
+   *  - 'miku'        : New Chitose Snow Miku mint-ice & diamond-dust sparkles
+   *  - 'dawn'        : Soft Incheon dawn peach-rose atmospheric mist
    */
   class AtmosphereEngine {
     constructor(canvas) {
@@ -27,6 +28,11 @@
       this.particles = [];
       this.bokehOrbs = [];
       this.snowFlakes = [];
+      this.windStreaks = [];
+      this.driftNodes = new Float32Array(40);
+      this.driftSeed = Array.from({ length: 40 }, (_, i) =>
+        0.72 + 0.28 * Math.sin(i * 0.48) + 0.16 * Math.cos(i * 1.15)
+      );
 
       this.resize();
       this.seedAll();
@@ -38,8 +44,8 @@
       window.addEventListener('resize', () => this.resize(), { passive: true });
       window.addEventListener('pointermove', (e) => {
         if (this.pointer.active) {
-          this.pointer.vx = (e.clientX - this.pointer.x) * 0.12;
-          this.pointer.vy = (e.clientY - this.pointer.y) * 0.12;
+          this.pointer.vx = (e.clientX - this.pointer.x) * 0.14;
+          this.pointer.vy = (e.clientY - this.pointer.y) * 0.14;
         }
         this.pointer.x = e.clientX;
         this.pointer.y = e.clientY;
@@ -94,46 +100,74 @@
         };
       });
 
-      const totalSnow = this.width < 640 ? 105 : 195;
-      this.snowFlakes = Array.from({ length: totalSnow }, (_, i) => {
-        const layer = i < totalSnow * 0.48 ? 0 : i < totalSnow * 0.84 ? 1 : 2;
+      // Pool 310 flakes; tier renderer smoothly activates subset based on weather intensity
+      const maxSnow = this.width < 640 ? 150 : 310;
+      this.snowFlakes = Array.from({ length: maxSnow }, (_, i) => {
+        const layer = i < maxSnow * 0.45 ? 0 : i < maxSnow * 0.83 ? 1 : 2;
         return this.makeFlake(layer, true);
       });
+
+      this.windStreaks = Array.from({ length: 18 }, () => ({
+        x: Math.random() * this.width,
+        y: Math.random() * this.height,
+        len: 90 + Math.random() * 170,
+        speed: 5.5 + Math.random() * 5.2,
+        alpha: 0.06 + Math.random() * 0.12,
+        curve: -16 + Math.random() * 32,
+        phase: Math.random() * Math.PI * 2
+      }));
     }
 
     makeFlake(layer, initial = false) {
-      const r = layer === 0 ? 0.9 + Math.random() * 1.1
-        : layer === 1 ? 1.8 + Math.random() * 2.0
-        : 4.5 + Math.random() * 6.8;
-      const speedY = layer === 0 ? 0.45 + Math.random() * 0.45
-        : layer === 1 ? 0.95 + Math.random() * 0.85
-        : 1.55 + Math.random() * 1.15;
-      const alpha = layer === 0 ? 0.26 + Math.random() * 0.24
-        : layer === 1 ? 0.55 + Math.random() * 0.35
-        : 0.22 + Math.random() * 0.24;
+      const r = layer === 0 ? 0.9 + Math.random() * 1.25
+        : layer === 1 ? 2.1 + Math.random() * 2.5
+        : 5.0 + Math.random() * 7.8;
+      const speedY = layer === 0 ? 0.4 + Math.random() * 0.45
+        : layer === 1 ? 0.9 + Math.random() * 0.9
+        : 1.45 + Math.random() * 1.2;
+      const alpha = layer === 0 ? 0.28 + Math.random() * 0.28
+        : layer === 1 ? 0.58 + Math.random() * 0.36
+        : 0.22 + Math.random() * 0.26;
       return {
         layer,
-        x: Math.random() * (this.width + 120) - 60,
-        y: initial ? Math.random() * this.height : -20 - Math.random() * 40,
+        x: Math.random() * (this.width + 160) - 80,
+        y: initial ? Math.random() * this.height : -20 - Math.random() * 48,
         r,
         speedY,
-        drift: 0.15 + Math.random() * 0.45,
+        drift: 0.12 + Math.random() * 0.42,
         phase: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI,
-        rotSpeed: -0.015 + Math.random() * 0.03,
+        rotSpeed: -0.018 + Math.random() * 0.036,
         alpha,
+        crystal: Math.random() < 0.62,
         pushX: 0,
         pushY: 0
       };
     }
 
+    syncBodySnowTier() {
+      const m = this.mode;
+      const tier = m === 'blizzard' ? 'blizzard'
+        : (m === 'snow-medium' || m === 'snow') ? 'medium'
+        : m === 'snow-light' ? 'light'
+        : m === 'miku' ? 'miku'
+        : 'none';
+      if (document.body.dataset.snowTier !== tier) {
+        document.body.dataset.snowTier = tier;
+      }
+    }
+
     setAutoMode(mode) {
-      if (!this.manualOverride) this.mode = mode || 'sunlight';
+      if (!this.manualOverride) {
+        this.mode = mode || 'sunlight';
+        this.syncBodySnowTier();
+      }
     }
 
     setManualMode(mode) {
       this.manualOverride = mode;
       if (mode) this.mode = mode;
+      this.syncBodySnowTier();
     }
 
     drawSunlight(ctx, t, variant) {
@@ -194,10 +228,10 @@
       const py = this.pointer.active ? (this.pointer.y / this.height - 0.5) * 18 : 0;
 
       const cyberPalette = [
-        [246, 148, 62],  // Nixie amber
-        [86, 220, 230],  // Electric cyan
-        [192, 116, 242], // Soft neon violet
-        [238, 104, 148]  // Akiba pink
+        [246, 148, 62],
+        [86, 220, 230],
+        [192, 116, 242],
+        [238, 104, 148]
       ];
 
       for (let i = 0; i < this.bokehOrbs.length; i++) {
@@ -227,87 +261,241 @@
       }
     }
 
+    drawDendriticCrystal(ctx, x, y, r, rot, strokeStyle, coreStyle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = r > 3.2 ? 0.95 : 0.8;
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const ang = (k * Math.PI) / 3;
+        const cos = Math.cos(ang);
+        const sin = Math.sin(ang);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(cos * r, sin * r);
+        if (r > 2.6) {
+          const bx = cos * r * 0.58;
+          const by = sin * r * 0.58;
+          const bLen = r * 0.34;
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(ang + 0.58) * bLen, by + Math.sin(ang + 0.58) * bLen);
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(ang - 0.58) * bLen, by + Math.sin(ang - 0.58) * bLen);
+        }
+      }
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.fillStyle = coreStyle;
+      ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    drawSnowBank(ctx, isDarkPaper, isMiku) {
+      const n = this.driftNodes.length;
+      let maxH = 0;
+      for (let i = 0; i < n; i++) if (this.driftNodes[i] > maxH) maxH = this.driftNodes[i];
+      if (maxH < 0.8) return;
+
+      const stepX = this.width / (n - 1);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, this.height);
+      ctx.lineTo(0, this.height - this.driftNodes[0]);
+      for (let i = 0; i < n - 1; i++) {
+        const x0 = i * stepX;
+        const y0 = this.height - this.driftNodes[i];
+        const x1 = (i + 1) * stepX;
+        const y1 = this.height - this.driftNodes[i + 1];
+        const mx = (x0 + x1) * 0.5;
+        const my = (y0 + y1) * 0.5;
+        ctx.quadraticCurveTo(x0, y0, mx, my);
+      }
+      ctx.lineTo(this.width, this.height - this.driftNodes[n - 1]);
+      ctx.lineTo(this.width, this.height);
+      ctx.closePath();
+
+      const bankGrad = ctx.createLinearGradient(0, this.height - maxH - 8, 0, this.height);
+      if (isMiku) {
+        bankGrad.addColorStop(0, 'rgba(232, 252, 250, 0.82)');
+        bankGrad.addColorStop(1, 'rgba(182, 232, 228, 0.90)');
+      } else if (isDarkPaper) {
+        bankGrad.addColorStop(0, 'rgba(232, 242, 255, 0.78)');
+        bankGrad.addColorStop(0.55, 'rgba(196, 214, 236, 0.65)');
+        bankGrad.addColorStop(1, 'rgba(150, 174, 206, 0.52)');
+      } else {
+        bankGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+        bankGrad.addColorStop(0.55, 'rgba(236, 244, 252, 0.84)');
+        bankGrad.addColorStop(1, 'rgba(218, 230, 242, 0.72)');
+      }
+      ctx.fillStyle = bankGrad;
+      ctx.fill();
+
+      // Subtle icy snow crust rim highlight
+      ctx.strokeStyle = isDarkPaper ? 'rgba(245, 250, 255, 0.45)' : 'rgba(148, 174, 202, 0.35)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.restore();
+    }
+
     drawSnow(ctx, t, variant) {
       const isDarkPaper = document.body.classList.contains('mood-twilight')
         || document.body.classList.contains('mood-lamp')
         || document.body.classList.contains('mood-cyber');
+      const isLight = variant === 'snow-light';
       const isBlizzard = variant === 'blizzard';
       const isMiku = variant === 'miku';
 
-      const windMul = isBlizzard ? 2.4 : 1.0;
-      const windGust = (Math.sin(t * 0.00055) * 0.6 + Math.cos(t * 0.0012) * 0.3) * windMul + (isBlizzard ? 1.15 : 0);
+      // Multi-tier snow density, wind strength & target bottom snowdrift
+      const activeRatio = isLight ? 0.34 : isMiku ? 0.56 : isBlizzard ? 1.0 : 0.68;
+      const activeCount = Math.max(24, Math.floor(this.snowFlakes.length * activeRatio));
+      const windBase = isLight ? 0.22 : isMiku ? 0.42 : isBlizzard ? 3.2 : 0.95;
+      const speedMul = isLight ? 0.62 : isMiku ? 0.78 : isBlizzard ? 1.52 : 1.05;
+      const gustSurge = isBlizzard
+        ? (Math.sin(t * 0.00065) * 1.45 + Math.cos(t * 0.00145) * 0.85 + 1.9)
+        : isLight
+        ? Math.sin(t * 0.00045) * 0.25
+        : (Math.sin(t * 0.00055) * 0.65 + 0.32);
 
-      for (const f of this.snowFlakes) {
+      const targetDriftMax = isBlizzard ? 34 : (variant === 'snow-medium' || variant === 'snow') ? 16 : isMiku ? 10 : 0;
+
+      // Blizzard sweeping icy wind ribbons & cold atmospheric veil
+      if (isBlizzard) {
+        const chillVeil = ctx.createLinearGradient(0, 0, this.width, this.height);
+        chillVeil.addColorStop(0, isDarkPaper ? 'rgba(148, 184, 224, 0.09)' : 'rgba(182, 206, 228, 0.14)');
+        chillVeil.addColorStop(1, 'rgba(216, 232, 248, 0.04)');
+        ctx.fillStyle = chillVeil;
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        ctx.save();
+        for (const st of this.windStreaks) {
+          st.x += st.speed * (1.1 + gustSurge * 0.22);
+          st.y += 1.35 + Math.sin(t * 0.002 + st.phase) * 0.45;
+          if (st.x - st.len > this.width + 40 || st.y > this.height + 40) {
+            st.x = -st.len - Math.random() * 140;
+            st.y = Math.random() * this.height * 0.92;
+          }
+          const g = ctx.createLinearGradient(st.x - st.len, st.y - st.curve * 0.4, st.x, st.y);
+          const col = isDarkPaper ? '230, 242, 255' : '152, 178, 204';
+          g.addColorStop(0, `rgba(${col}, 0)`);
+          g.addColorStop(0.55, `rgba(${col}, ${st.alpha.toFixed(3)})`);
+          g.addColorStop(1, `rgba(${col}, 0)`);
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(st.x - st.len, st.y - st.curve * 0.45);
+          ctx.quadraticCurveTo(st.x - st.len * 0.5, st.y - st.curve, st.x, st.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Gently build organic bottom snowbank + let mouse kick snow off it
+      for (let i = 0; i < this.driftNodes.length; i++) {
+        const target = targetDriftMax * this.driftSeed[i];
+        this.driftNodes[i] += (target - this.driftNodes[i]) * 0.008;
+        if (this.pointer.active && this.pointer.y > this.height - 90) {
+          const nx = (i / (this.driftNodes.length - 1)) * this.width;
+          if (Math.abs(nx - this.pointer.x) < 65) {
+            this.driftNodes[i] = Math.max(2, this.driftNodes[i] - 0.55);
+          }
+        }
+      }
+
+      const baseRGB = isMiku ? '72, 192, 184'
+        : isDarkPaper ? '240, 248, 255'
+        : '132, 160, 188';
+      const coreRGB = isMiku ? '228, 255, 252' : '255, 255, 255';
+
+      for (let idx = 0; idx < activeCount; idx++) {
+        const f = this.snowFlakes[idx];
         if (this.pointer.active) {
           const dx = f.x - this.pointer.x;
           const dy = f.y - this.pointer.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 135 && dist > 1) {
-            const force = (1 - dist / 135) * (0.45 + f.layer * 0.35);
-            f.pushX += (dx / dist) * force + this.pointer.vx * 0.08;
-            f.pushY += (dy / dist) * force * 0.4;
+          if (dist < 145 && dist > 1) {
+            const force = (1 - dist / 145) * (0.5 + f.layer * 0.38);
+            f.pushX += (dx / dist) * force + this.pointer.vx * 0.1;
+            f.pushY += (dy / dist) * force * 0.45;
           }
         }
         f.pushX *= 0.94;
         f.pushY *= 0.94;
 
-        const swirl = Math.sin(t * 0.0012 + f.phase) * (0.35 + f.layer * 0.22);
-        f.x += f.drift * windMul + windGust * (0.4 + f.layer * 0.45) + swirl + f.pushX;
-        f.y += f.speedY * (isBlizzard ? 1.35 : 1) + f.pushY;
-        f.rot += f.rotSpeed;
+        const swirl = Math.sin(t * (isBlizzard ? 0.0022 : 0.0011) + f.phase) * (isLight ? 0.42 : 0.55 + f.layer * 0.25);
+        f.x += f.drift * windBase + gustSurge * (0.35 + f.layer * 0.48) + swirl + f.pushX;
+        f.y += f.speedY * speedMul + f.pushY;
+        f.rot += f.rotSpeed * (isBlizzard ? 1.8 : 1.0);
 
-        if (f.y > this.height + 24 || f.x > this.width + 65 || f.x < -65) {
+        if (f.y > this.height + 24 || f.x > this.width + 80 || f.x < -80) {
+          // Deposit tiny snow puff into bottom snowdrift when flake lands!
+          if (f.y > this.height - 16 && f.x >= 0 && f.x <= this.width) {
+            const bIdx = Math.min(this.driftNodes.length - 1, Math.max(0, Math.floor((f.x / this.width) * this.driftNodes.length)));
+            this.driftNodes[bIdx] = Math.min(targetDriftMax * 1.25, this.driftNodes[bIdx] + (isBlizzard ? 0.28 : 0.1));
+          }
           Object.assign(f, this.makeFlake(f.layer, false));
-          if (isBlizzard && Math.random() < 0.4) {
-            f.x = -20;
+          if (isBlizzard && Math.random() < 0.48) {
+            f.x = -24;
             f.y = Math.random() * this.height;
           }
         }
 
-        const baseRGB = isMiku ? '72, 186, 178'
-          : isDarkPaper ? '240, 247, 255'
-          : '146, 170, 196';
-        const coreRGB = isMiku ? '220, 255, 250' : '255, 255, 255';
+        const flakeScale = isLight ? 0.82 : isBlizzard ? 1.08 : 1.0;
+        const rad = f.r * flakeScale;
 
         if (f.layer === 2) {
-          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-          g.addColorStop(0, `rgba(${coreRGB}, ${(f.alpha * 1.15).toFixed(3)})`);
+          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
+          g.addColorStop(0, `rgba(${coreRGB}, ${(f.alpha * 1.18).toFixed(3)})`);
           g.addColorStop(0.55, `rgba(${baseRGB}, ${(f.alpha * 0.65).toFixed(3)})`);
           g.addColorStop(1, `rgba(${baseRGB}, 0)`);
           ctx.beginPath();
           ctx.fillStyle = g;
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.arc(f.x, f.y, rad, 0, Math.PI * 2);
           ctx.fill();
         } else if (f.layer === 1) {
-          ctx.save();
-          ctx.translate(f.x, f.y);
-          ctx.rotate(f.rot);
-          ctx.strokeStyle = isMiku
-            ? `rgba(60, 174, 168, ${(f.alpha * 0.85).toFixed(3)})`
+          const stroke = isMiku
+            ? `rgba(56, 178, 170, ${(f.alpha * 0.9).toFixed(3)})`
             : isDarkPaper
             ? `rgba(244, 250, 255, ${f.alpha.toFixed(3)})`
-            : `rgba(116, 146, 174, ${(f.alpha * 0.82).toFixed(3)})`;
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          for (let k = 0; k < 3; k++) {
-            const ang = (k * Math.PI) / 3;
-            ctx.moveTo(Math.cos(ang) * -f.r, Math.sin(ang) * -f.r);
-            ctx.lineTo(Math.cos(ang) * f.r, Math.sin(ang) * f.r);
+            : `rgba(104, 138, 170, ${(f.alpha * 0.88).toFixed(3)})`;
+          const core = `rgba(${coreRGB}, ${(f.alpha * 0.95).toFixed(3)})`;
+          if (f.crystal) {
+            this.drawDendriticCrystal(ctx, f.x, f.y, rad * 1.2, f.rot, stroke, core);
+          } else {
+            ctx.beginPath();
+            ctx.fillStyle = core;
+            ctx.arc(f.x, f.y, rad * 0.65, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.fillStyle = `rgba(${coreRGB}, ${(f.alpha * 0.9).toFixed(3)})`;
-          ctx.arc(0, 0, f.r * 0.36, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
         } else {
           ctx.beginPath();
           ctx.fillStyle = isDarkPaper
-            ? `rgba(235, 245, 255, ${f.alpha.toFixed(3)})`
-            : `rgba(130, 156, 182, ${(f.alpha * 0.78).toFixed(3)})`;
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ? `rgba(236, 246, 255, ${f.alpha.toFixed(3)})`
+            : `rgba(124, 152, 180, ${(f.alpha * 0.82).toFixed(3)})`;
+          ctx.arc(f.x, f.y, rad, 0, Math.PI * 2);
           ctx.fill();
         }
+      }
+
+      this.drawSnowBank(ctx, isDarkPaper, isMiku);
+    }
+
+    meltSnowBank(ctx) {
+      let any = false;
+      for (let i = 0; i < this.driftNodes.length; i++) {
+        if (this.driftNodes[i] > 0.2) {
+          this.driftNodes[i] *= 0.94;
+          any = true;
+        } else {
+          this.driftNodes[i] = 0;
+        }
+      }
+      if (any) {
+        const isDark = document.body.classList.contains('mood-twilight')
+          || document.body.classList.contains('mood-lamp')
+          || document.body.classList.contains('mood-cyber');
+        this.drawSnowBank(ctx, isDark, false);
       }
     }
 
@@ -317,14 +505,17 @@
       ctx.clearRect(0, 0, this.width, this.height);
 
       if (!document.body.classList.contains('quiet-mode')) {
-        if (this.mode === 'snow' || this.mode === 'blizzard' || this.mode === 'miku') {
+        if (this.mode === 'snow-light' || this.mode === 'snow-medium' || this.mode === 'snow' || this.mode === 'blizzard' || this.mode === 'miku') {
           this.drawSnow(ctx, now, this.mode);
-        } else if (this.mode === 'twilight' || this.mode === 'lamp' || this.mode === 'cyber') {
-          this.drawBokeh(ctx, now, this.mode === 'cyber' ? 'cyber' : 'twilight');
-        } else if (this.mode === 'dusk' || this.mode === 'dawn') {
-          this.drawSunlight(ctx, now, this.mode);
         } else {
-          this.drawSunlight(ctx, now, 'sunlight');
+          if (this.mode === 'twilight' || this.mode === 'lamp' || this.mode === 'cyber') {
+            this.drawBokeh(ctx, now, this.mode === 'cyber' ? 'cyber' : 'twilight');
+          } else if (this.mode === 'dusk' || this.mode === 'dawn') {
+            this.drawSunlight(ctx, now, this.mode);
+          } else {
+            this.drawSunlight(ctx, now, 'sunlight');
+          }
+          this.meltSnowBank(ctx);
         }
       }
 
