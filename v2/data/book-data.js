@@ -169,6 +169,11 @@ window.JAPAN_JOURNI_BOOK = {
             "nextChapter": "day1"
           }
         }
+      ],
+      "aura": [
+        "#e9c48b",
+        "#9cb8d6",
+        "#e49f88"
       ]
     },
     {
@@ -309,7 +314,37 @@ window.JAPAN_JOURNI_BOOK = {
             "stampLabel": "成田 T2\nWA2 巡礼",
             "lockedLabel": "成田 T1\n下次补完",
             "anitabi": "https://www.anitabi.cn/map?c=140.3863,35.7720&z=15"
-          }
+          },
+          "placeCard": {
+            "tag": "GATEWAY · 空港",
+            "name": "成田国際空港 第2ターミナル",
+            "jp": "千葉県成田市古込 1-1",
+            "rating": "★ 4.2",
+            "ratingLabel": "Google Maps",
+            "rows": [
+              [
+                "进城路线",
+                "京成 Access 特急直达浅草"
+              ],
+              [
+                "巡礼作品",
+                "《白色相簿2》入境名场面"
+              ],
+              [
+                "备忘",
+                "T1 展望台留待下次补完"
+              ]
+            ],
+            "tip": "推开 T2 抵达大厅那一刻，行色匆匆的人流本身就是二次元世界名画。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-iccard.webp",
+              "caption": "滴！进站刷卡",
+              "anim": "tap",
+              "sound": "beep"
+            }
+          ]
         },
         {
           "id": "d1-roppongi",
@@ -425,6 +460,28 @@ window.JAPAN_JOURNI_BOOK = {
             "labelLeft": "18:00 · BLUE HOUR",
             "labelRight": "16:45 · SUNSET",
             "title": "抽拉纸条：从夕阳微霞进入蓝调东京"
+          },
+          "placeCard": {
+            "tag": "OBSERVATORY · 250M",
+            "name": "六本木ヒルズ 東京シティビュー",
+            "jp": "東京都港区六本木 6-10-1 森タワー 52F",
+            "rating": "★ 4.4",
+            "ratingLabel": "3,596+ 评价",
+            "rows": [
+              [
+                "营业时间",
+                "10:00 – 22:00 (21:30 末入)"
+              ],
+              [
+                "交通",
+                "日比谷线六本木站 1C 出口直结"
+              ],
+              [
+                "黄金窗口",
+                "日落前 30 分钟入场最绝"
+              ]
+            ],
+            "tip": "11 米高落地玻璃同时框进夕阳、富士山剪影与亮灯后的东京塔。"
           }
         },
         {
@@ -503,6 +560,28 @@ window.JAPAN_JOURNI_BOOK = {
             "stampId": "tokyo-tower",
             "stampLabel": "東京タワー\n150M 打卡",
             "anitabi": "https://www.anitabi.cn/map?c=139.7454,35.6586&z=16"
+          },
+          "placeCard": {
+            "tag": "LANDMARK · 150M",
+            "name": "東京タワー Main Deck",
+            "jp": "東京都港区芝公園 4-2-8",
+            "rating": "★ 4.5",
+            "ratingLabel": "104K+ 评价",
+            "rows": [
+              [
+                "营业时间",
+                "09:00 – 23:00"
+              ],
+              [
+                "本次登临",
+                "150m Main Deck 主展望台"
+              ],
+              [
+                "巡礼关联",
+                "《漆黑的追踪者》《幽灵线：东京》"
+              ]
+            ],
+            "tip": "从六本木一路步行抵达塔下；比起登顶，远远仰望它的赤红铁骨更浪漫。"
           }
         },
         {
@@ -554,8 +633,49 @@ window.JAPAN_JOURNI_BOOK = {
           ],
           "widget": {
             "type": "bedsideAlarm"
-          }
+          },
+          "placeCard": {
+            "tag": "STAY · 浅草驻点",
+            "name": "浅草雷门周边 · 旅居基地",
+            "jp": "東京都台東区浅草（雷门步行 2 街区）",
+            "rating": "02.06–08",
+            "ratingLabel": "东京连住 2 晚",
+            "rows": [
+              [
+                "夜宵补给",
+                "酒店正对面 FamilyMart 全家"
+              ],
+              [
+                "贴心细节",
+                "大堂自取日用品 · 免费面包牛奶"
+              ],
+              [
+                "回血仪式",
+                "睡前泡澡 + 全家热夜宵"
+              ]
+            ],
+            "tip": "暴走两万步后回到浅草的暖气房泡进浴缸，整个人瞬间轻飘飘。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-bathtub.webp",
+              "caption": "泡澡回血 +100",
+              "anim": "steam",
+              "sound": "fold"
+            },
+            {
+              "img": "assets/craft/sticker-alarm.webp",
+              "caption": "明早 07:00 闹钟",
+              "anim": "ring",
+              "sound": "alarm"
+            }
+          ]
         }
+      ],
+      "aura": [
+        "#eba86b",
+        "#6d92c8",
+        "#dc755c"
       ]
     },
     {
@@ -644,6 +764,36 @@ window.JAPAN_JOURNI_BOOK = {
               "caption": "担担面配溏心蛋",
               "code": ""
             }
+          ],
+          "placeCard": {
+            "tag": "MORNING FUEL · 06:30",
+            "name": "全家便利店早餐组合",
+            "jp": "浅草酒店对面 · FamilyMart",
+            "rating": "顶 级",
+            "ratingLabel": "个人实测评分",
+            "rows": [
+              [
+                "主角",
+                "浓香芝麻担担面 + 溏心蛋"
+              ],
+              [
+                "神级甜点",
+                "冰沙口感明治保加利亚酸奶"
+              ],
+              [
+                "出发时刻",
+                "06:30 趁浅草寺刚开堂出门"
+              ]
+            ],
+            "tip": "便利店里的热汤和冰酸奶，是冬日早起暴走最可靠的能量补给。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-ramen.webp",
+              "caption": "芝麻担担面",
+              "anim": "steam",
+              "sound": "fold"
+            }
           ]
         },
         {
@@ -697,6 +847,28 @@ window.JAPAN_JOURNI_BOOK = {
           ],
           "widget": {
             "type": "omikuji"
+          },
+          "placeCard": {
+            "tag": "TEMPLE · 浅草",
+            "name": "浅草寺・雷門 Senso-ji",
+            "jp": "東京都台東区浅草 2-3-1",
+            "rating": "★ 4.5",
+            "ratingLabel": "39K+ 评价",
+            "rows": [
+              [
+                "本堂开堂",
+                "冬季 06:30 – 17:00"
+              ],
+              [
+                "御神签",
+                "投币 ¥100 · 凶签比例有名的高"
+              ],
+              [
+                "小知识",
+                "寺院参拜合掌鞠躬，无需拍手"
+              ]
+            ],
+            "tip": "清晨七点前的仲见世通安静清冷，最适合摇一次木制签筒。"
           }
         },
         {
@@ -750,7 +922,37 @@ window.JAPAN_JOURNI_BOOK = {
             "label": "SIDE QUEST / 表姐的抹茶",
             "title": "天寿、长安、寿久、金轮是什么味？",
             "text": "“肌肉金轮的口味吗？蛋白粉吗？这不都是抹茶味吗。好在我不结婚生子，威信问题迎刃而解了。”"
-          }
+          },
+          "placeCard": {
+            "tag": "DISTRICT · 银座",
+            "name": "银座中央通 & 抹茶伴手礼",
+            "jp": "東京都中央区銀座",
+            "rating": "10:00+",
+            "ratingLabel": "百货开门时间",
+            "rows": [
+              [
+                "踩坑备忘",
+                "09:00 的银座像 7:20 的空教室"
+              ],
+              [
+                "便利店",
+                "中心街区密度低，需外围寻店"
+              ],
+              [
+                "抹茶铭牌",
+                "天寿 · 长安 · 寿久 · 金轮"
+              ]
+            ],
+            "tip": "早起逛银座前记得看清店铺营业时间，不然只能先找杯热饮等开门。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-matcha.webp",
+              "caption": "肌肉金轮抹茶？",
+              "anim": "wobble",
+              "sound": "fold"
+            }
+          ]
         },
         {
           "id": "d2-gyoen",
@@ -844,6 +1046,28 @@ window.JAPAN_JOURNI_BOOK = {
             "stampId": "shinjuku-gyoen",
             "stampLabel": "新宿御苑\n言叶之庭",
             "anitabi": "https://www.anitabi.cn/map?bangumiId=58949&pid=04b689c6&c=139.7081,35.6848&z=22"
+          },
+          "placeCard": {
+            "tag": "PILGRIMAGE PARK · 新宿",
+            "name": "新宿御苑 Shinjuku Gyoen",
+            "jp": "東京都新宿区内藤町 11",
+            "rating": "★ 4.6",
+            "ratingLabel": "国家庭园",
+            "rows": [
+              [
+                "冬期开放",
+                "09:00 – 16:30（周一休园）"
+              ],
+              [
+                "入园票价",
+                "成人 ¥500 · 交通卡可直接刷"
+              ],
+              [
+                "巡礼作品",
+                "新海诚《言叶之庭》日本庭园凉亭"
+              ]
+            ],
+            "tip": "在飞雪天坐进那座熟悉的长椅凉亭，连冬日的寒风都带着透明感。"
           }
         },
         {
@@ -916,7 +1140,37 @@ window.JAPAN_JOURNI_BOOK = {
             "desc": "春希打工攒钱给雪菜买戒指却未能送出的地方，也是开樱社大楼原型。",
             "stampLabel": "伊势丹本店\nWA2 巡礼",
             "anitabi": "https://www.anitabi.cn/map?c=139.7046,35.6916&z=17"
-          }
+          },
+          "placeCard": {
+            "tag": "PILGRIMAGE · 新宿三丁目",
+            "name": "伊势丹 新宿店 Isetan",
+            "jp": "東京都新宿区新宿 3-14-1",
+            "rating": "★ 4.3",
+            "ratingLabel": "新宿地标百货",
+            "rows": [
+              [
+                "交通",
+                "地铁新宿三丁目站直结"
+              ],
+              [
+                "顺路探索",
+                "新宿众多 Disk Union 二手唱片店"
+              ],
+              [
+                "巡礼关联",
+                "《白色相簿2》正门雪景名场面"
+              ]
+            ],
+            "tip": "站在伊势丹正门前拍下那一帧，心里默念一句：没有初恋，问题解决。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-iccard.webp",
+              "caption": "丸之内线穿梭",
+              "anim": "tap",
+              "sound": "beep"
+            }
+          ]
         },
         {
           "id": "d2-akiba",
@@ -1038,8 +1292,35 @@ window.JAPAN_JOURNI_BOOK = {
             "stampId": "akiba-radio",
             "stampLabel": "ラジオ会館\n石头门巡礼",
             "anitabi": "https://www.anitabi.cn/map?c=139.7719,35.6980&z=17"
+          },
+          "placeCard": {
+            "tag": "OTAKU LANDMARK · 秋叶原",
+            "name": "秋葉原ラジオ会館 Radio Kaikan",
+            "jp": "東京都千代田区外神田 1-15-16",
+            "rating": "★ 4.2",
+            "ratingLabel": "电器街口 0 分钟",
+            "rows": [
+              [
+                "楼层规模",
+                "B1F – 10F 全栋模型/二手/周边"
+              ],
+              [
+                "巡礼关联",
+                "《命运石之门》时空机器坠落地"
+              ],
+              [
+                "夜访提示",
+                "多数店铺 20:00 关门，白天更充裕"
+              ]
+            ],
+            "tip": "刚踏出 JR 电器街口就能看见醒目的黄色招牌，世界线瞬间开始跳动。"
           }
         }
+      ],
+      "aura": [
+        "#a7c3dc",
+        "#d9d0bf",
+        "#9cb89f"
       ]
     },
     {
@@ -1217,7 +1498,37 @@ window.JAPAN_JOURNI_BOOK = {
             "desc": "八公广场与每周必喝的属性饮料小店，拎着拉杆箱存包也要打卡的圣地。",
             "stampLabel": "渋谷 A8 口\nP5 巡礼",
             "anitabi": "https://www.anitabi.cn/map?c=139.7006,35.6590&z=17"
-          }
+          },
+          "placeCard": {
+            "tag": "CROSSING · 雪中涩谷",
+            "name": "渋谷スクランブル交差点",
+            "jp": "JR 涩谷站八公口 / A8 出口",
+            "rating": "★ 4.5",
+            "ratingLabel": "东京名场面",
+            "rows": [
+              [
+                "交通",
+                "浅草乘银座线直达约 30 分钟"
+              ],
+              [
+                "巡礼关联",
+                "《女神异闻录5》涩谷站内与通道"
+              ],
+              [
+                "拍摄视角",
+                "二楼连廊俯拍雪中过马路人流"
+              ]
+            ],
+            "tip": "大雪落下时看着四面八方的伞花同时迈步，莫名有种想落泪的感动。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-iccard.webp",
+              "caption": "浅草 → 涩谷",
+              "anim": "tap",
+              "sound": "beep"
+            }
+          ]
         },
         {
           "id": "d3-haneda",
@@ -1296,7 +1607,37 @@ window.JAPAN_JOURNI_BOOK = {
               "前方：海风与成吉思汗烤羊"
             ],
             "stampText": "ARRIVED · HKD"
-          }
+          },
+          "placeCard": {
+            "tag": "DOMESTIC HUB · HND",
+            "name": "羽田空港 国内线航站楼",
+            "jp": "東京都大田区羽田空港",
+            "rating": "★ 4.5",
+            "ratingLabel": "市区 30 分钟可达",
+            "rows": [
+              [
+                "交通费",
+                "涩谷出发约 ¥500 抵达"
+              ],
+              [
+                "值机体验",
+                "全自助值机 + 自助托运极丝滑"
+              ],
+              [
+                "航线",
+                "HND → HKD · 跨越津轻海峡"
+              ]
+            ],
+            "tip": "告别短暂而高密度的东京三天，穿过雪云，直奔北国港口城市函馆。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-plane.webp",
+              "caption": "飞越津轻海峡",
+              "anim": "float",
+              "sound": "fold"
+            }
+          ]
         },
         {
           "id": "d3-hakodate",
@@ -1387,8 +1728,35 @@ window.JAPAN_JOURNI_BOOK = {
             "meta": "≈ ¥5,000/人",
             "footL": "估算摄入 > 3,000 kcal",
             "footR": "多谢款待！"
+          },
+          "placeCard": {
+            "tag": "STAY & DINER · 函馆站前",
+            "name": "東急ステイ 函館朝市 灯の湯",
+            "jp": "北海道函館市大手町 22-1-1",
+            "rating": "★ 4.4",
+            "ratingLabel": "1,370+ 评价",
+            "rows": [
+              [
+                "位置",
+                "JR 函馆站 & 函馆朝市步行 4 分钟"
+              ],
+              [
+                "晚餐打卡",
+                "羊羊亭成吉思汗烤肉（豊川町 12-8 · ★ 3.8）"
+              ],
+              [
+                "亮点",
+                "顶楼天然温泉大浴场俯瞰函馆湾"
+              ]
+            ],
+            "tip": "顶着零下刺骨海风炫完 3000 大卡烤羊肉，是函馆第一夜最扎实的幸福。"
           }
         }
+      ],
+      "aura": [
+        "#8f9fc6",
+        "#7fafc7",
+        "#d9ae86"
       ]
     },
     {
@@ -1540,7 +1908,37 @@ window.JAPAN_JOURNI_BOOK = {
             "stampId": "goryokaku-conan",
             "stampLabel": "五棱郭塔\n柯南 M27",
             "anitabi": "https://www.anitabi.cn/map?c=140.7569,41.7969&z=16"
-          }
+          },
+          "placeCard": {
+            "tag": "TOWER · 107M",
+            "name": "五稜郭タワー Goryokaku Tower",
+            "jp": "北海道函館市五稜郭町 43-9",
+            "rating": "★ 4.3",
+            "ratingLabel": "18K+ 评价",
+            "rows": [
+              [
+                "营业时间",
+                "09:00 – 18:00（冬季护城河点灯）"
+              ],
+              [
+                "交通",
+                "函馆市电「五稜郭公園前」步行 15 分钟"
+              ],
+              [
+                "巡礼关联",
+                "《名侦探柯南：百万美元的五棱星》"
+              ]
+            ],
+            "tip": "只有登上 107 米展望台，才能把覆满纯白积雪的巨型五角星完整收入镜头。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-tram.webp",
+              "caption": "函馆市电一日券",
+              "anim": "glide",
+              "sound": "fold"
+            }
+          ]
         },
         {
           "id": "d4-park",
@@ -1588,7 +1986,29 @@ window.JAPAN_JOURNI_BOOK = {
               "caption": "箱馆奉行所",
               "code": ""
             }
-          ]
+          ],
+          "placeCard": {
+            "tag": "HISTORIC FORT · 1864",
+            "name": "五稜郭公園・箱館奉行所",
+            "jp": "北海道函館市五稜郭町 44-2",
+            "rating": "★ 4.4",
+            "ratingLabel": "12K+ 评价",
+            "rows": [
+              [
+                "公园开放",
+                "05:00 – 19:00 · 免费入园"
+              ],
+              [
+                "奉行所",
+                "冬季 09:00 – 17:00（成人 ¥500）"
+              ],
+              [
+                "幕末人物",
+                "土方岁三与箱馆战争最后舞台"
+              ]
+            ],
+            "tip": "从高空俯瞰完再踏进积雪厚重的星堡中心，像是走进了另一个时代的片场。"
+          }
         },
         {
           "id": "d4-slope",
@@ -1738,8 +2158,43 @@ window.JAPAN_JOURNI_BOOK = {
             "meta": "入手纪念",
             "footL": "末广町有轨电车",
             "footR": "暴雪天必备交通卡"
-          }
+          },
+          "placeCard": {
+            "tag": "BAY AREA · 元町坡道",
+            "name": "八幡坂・金森红砖仓库群",
+            "jp": "北海道函館市末広町 14-12",
+            "rating": "★ 4.2",
+            "ratingLabel": "17K+ 评价",
+            "rows": [
+              [
+                "电车站",
+                "函馆市电「末広町」步行即达"
+              ],
+              [
+                "必看地标",
+                "八幡坂入海坡道 · 旧函馆区公会堂"
+              ],
+              [
+                "夜宵彩蛋",
+                "酒店旁温馨夫妻寿司小店"
+              ]
+            ],
+            "tip": "顺着覆雪的八幡坂笔直望向港口海面，是函馆最具异国诗意的黄昏。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-ramen.webp",
+              "caption": "雪夜暖胃时刻",
+              "anim": "steam",
+              "sound": "fold"
+            }
+          ]
         }
+      ],
+      "aura": [
+        "#8bb0d4",
+        "#b8cfe3",
+        "#d0a794"
       ]
     },
     {
@@ -1933,6 +2388,28 @@ window.JAPAN_JOURNI_BOOK = {
           },
           "widget": {
             "type": "shimaEnaga"
+          },
+          "placeCard": {
+            "tag": "NATURE PARK · 南北海道",
+            "name": "大沼国定公園 Onuma Park",
+            "jp": "北海道亀田郡七飯町大沼町",
+            "rating": "★ 4.3",
+            "ratingLabel": "126 座雪岛",
+            "rows": [
+              [
+                "交通",
+                "JR 函馆站乘特急北斗号约 30 分钟"
+              ],
+              [
+                "自然看点",
+                "冰封湖面 · 驹岳火山 · 银喉长尾山雀"
+              ],
+              [
+                "冬季体验",
+                "雪原漫步与冰湖垂钓"
+              ]
+            ],
+            "tip": "大雪像是替整个北海道按下了静音键，只剩脚踩粉雪的咯吱声。"
           }
         },
         {
@@ -2016,7 +2493,37 @@ window.JAPAN_JOURNI_BOOK = {
             "stampId": "hakodate-mt",
             "stampLabel": "函館山夜景\n一期一会",
             "anitabi": "https://www.anitabi.cn/map?c=140.7042,41.7595&z=15"
-          }
+          },
+          "placeCard": {
+            "tag": "NIGHT VIEW · 334M",
+            "name": "函館山展望台 Mt. Hakodate",
+            "jp": "北海道函館市函館山（海拔 334m）",
+            "rating": "★ 4.5",
+            "ratingLabel": "世界三大夜景",
+            "rows": [
+              [
+                "冬季上山",
+                "徒步路径封闭，需乘缆车或巴士"
+              ],
+              [
+                "最佳策略",
+                "日落前 40 分钟提前卡位顶层栏杆"
+              ],
+              [
+                "双湾奇观",
+                "函馆湾与津轻海峡夹出的沙漏光带"
+              ]
+            ],
+            "tip": "穿过人山人海守候华灯初上的一瞬，真正懂了什么叫「一期一会」。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-tram.webp",
+              "caption": "十字街电车",
+              "anim": "glide",
+              "sound": "fold"
+            }
+          ]
         },
         {
           "id": "d5-clown",
@@ -2081,8 +2588,43 @@ window.JAPAN_JOURNI_BOOK = {
             "meta": "油淋炸鸡汉堡",
             "footL": "只在函馆本地开店",
             "footR": "北海道最后一夜"
-          }
+          },
+          "placeCard": {
+            "tag": "LOCAL SOUL FOOD · 函馆限定",
+            "name": "ラッキーピエロ マリーナ末広店",
+            "jp": "北海道函館市末広町 14-17",
+            "rating": "★ 4.2",
+            "ratingLabel": "5,110+ 评价",
+            "rows": [
+              [
+                "营业时间",
+                "09:30 – 22:00（海湾景观位）"
+              ],
+              [
+                "招牌必点",
+                "中华鸡腿汉堡 · 蜜汁肉酱薯条"
+              ],
+              [
+                "限定属性",
+                "全店仅开在函馆，离开即吃不到"
+              ]
+            ],
+            "tip": "紧邻金森红砖仓库的海景大店，大口咬下热腾腾的炸鸡汉堡瞬间回血。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-burger.webp",
+              "caption": "中华鸡腿堡！",
+              "anim": "wobble",
+              "sound": "stamp"
+            }
+          ]
         }
+      ],
+      "aura": [
+        "#5e86bc",
+        "#dfb26c",
+        "#7990c4"
       ]
     },
     {
@@ -2220,12 +2762,6 @@ window.JAPAN_JOURNI_BOOK = {
               "alt": "雪ミク スカイタウン入口照",
               "caption": "雪ミク スカイタウン入口照",
               "code": ""
-            },
-            {
-              "src": "https://i0.hdslb.com/bfs/openplatform/6014149dfdf821f7dd09b2b360512cea1b00b84b.webp",
-              "alt": "1:1 雪未来",
-              "caption": "1:1 雪未来",
-              "code": ""
             }
           ],
           "widget": {
@@ -2240,7 +2776,37 @@ window.JAPAN_JOURNI_BOOK = {
             "stampId": "snow-miku",
             "stampLabel": "雪ミク\nSky Town",
             "anitabi": "https://www.anitabi.cn/map?c=141.6923,42.7752&z=15"
-          }
+          },
+          "placeCard": {
+            "tag": "AIRPORT 4F · 雪未来",
+            "name": "雪ミク スカイタウン Sky Town",
+            "jp": "新千歳空港 国内線ターミナル 4F",
+            "rating": "09:00–19:00",
+            "ratingLabel": "免费入场",
+            "rows": [
+              [
+                "到达路线",
+                "JR 函馆站 → 南千岁换乘 → 新千岁"
+              ],
+              [
+                "馆内亮点",
+                "1:1 等身雪未来雕像 · 历代造型展廊"
+              ],
+              [
+                "盲盒玄学",
+                "诚实播报：依旧没有开出雪未来"
+              ]
+            ],
+            "tip": "安检前的 4 楼娱乐区堪称动漫迷天堂，记得预留至少两小时逛吃。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-tram.webp",
+              "caption": "北斗号北上",
+              "anim": "glide",
+              "sound": "fold"
+            }
+          ]
         },
         {
           "id": "d6-leave",
@@ -2286,7 +2852,29 @@ window.JAPAN_JOURNI_BOOK = {
               "caption": "什么茶",
               "code": ""
             }
-          ]
+          ],
+          "placeCard": {
+            "tag": "SOUVENIRS · 离境采购",
+            "name": "新千歳空港 2F 伴手礼长廊",
+            "jp": "北海道千歳市美々 新千歳空港 2F",
+            "rating": "必 买",
+            "ratingLabel": "北海道限定",
+            "rows": [
+              [
+                "入手清单",
+                "白色恋人 · 石屋制果美冬 · 雪之妖精周边"
+              ],
+              [
+                "值机提醒",
+                "国际线建议提前 3 小时以上抵达"
+              ],
+              [
+                "下一程",
+                "CTS → ICN · 飞往首尔仁川中转"
+              ]
+            ],
+            "tip": "把北海道的甜味和毛茸茸的雪之妖精塞进行李，正式和日本道别。"
+          }
         },
         {
           "id": "d6-incheon",
@@ -2330,8 +2918,43 @@ window.JAPAN_JOURNI_BOOK = {
               "caption": "味道真挺不错这个脏脏包",
               "code": ""
             }
+          ],
+          "placeCard": {
+            "tag": "OVERNIGHT HUB · ICN",
+            "name": "仁川国際空港 免费转机休息区",
+            "jp": "인천광역시 중구 공항로 272",
+            "rating": "★ 4.5",
+            "ratingLabel": "33K+ 评价",
+            "rows": [
+              [
+                "开放时间",
+                "24 小时 · 二楼免费躺椅与充电区"
+              ],
+              [
+                "夜宵惊喜",
+                "意外好吃的机场脏脏包"
+              ],
+              [
+                "实用体验",
+                "动线清晰、灯光柔和，过夜非常友好"
+              ]
+            ],
+            "tip": "在异国机场的凌晨慢慢沉淀这六天的雪与灯火，等待最后一班黎明航班。"
+          },
+          "stickers": [
+            {
+              "img": "assets/craft/sticker-plane.webp",
+              "caption": "仁川跨夜候机",
+              "anim": "float",
+              "sound": "fold"
+            }
           ]
         }
+      ],
+      "aura": [
+        "#76c7c4",
+        "#9ac3df",
+        "#d9b5c4"
       ]
     },
     {
@@ -2395,15 +3018,73 @@ window.JAPAN_JOURNI_BOOK = {
               "html": "顺利搭上飞机，顺利抵达上海之类的，都是不必多说的话题了(不过如果要细究起来，我这篇日志通篇都是废话)。在上海浦东机场我和同伴道别，各回各家，这次日本行似乎就这么画上句号了。我觉得有点草率，但是当时只觉得非常累。不知道各位如何，但是这是我第一次的<mark>毕业旅行。</mark>虽然有各种各样不完美的地方，但还是实现了一些心愿的。而且更重要的是经历了这个过程。有很多东西都不会在未来想起，大部分也不会成为自己的财富，但是经历过的事情还是独一无二，证明自己活过的痕迹。"
             }
           ],
-          "photos": [
+          "photos": [],
+          "placeCard": {
+            "tag": "JOURNEY COMPLETE · 02.12",
+            "name": "毕业旅行 · 平安落地上海",
+            "jp": "ICN 首尔仁川 → PVG 上海浦东",
+            "rating": "7 DAYS",
+            "ratingLabel": "2 国 4 城闭环",
+            "rows": [
+              [
+                "行程跨度",
+                "2026.02.06 – 2026.02.12"
+              ],
+              [
+                "总字数",
+                "31,000+ 完整未删减原稿"
+              ],
+              [
+                "摄影留档",
+                "136 张托管原片 · 10 枚巡礼朱印"
+              ]
+            ],
+            "tip": "或许很多细节终会被遗忘，但亲身走过的风雪，都是自己活过的证据。"
+          },
+          "stickers": [
             {
-              "src": "https://i0.hdslb.com/bfs/openplatform/52ff780085714396d4434925ef6b3594cd861a1e.webp",
-              "alt": "仁川国际机场的清晨 · 相机原片",
-              "caption": "仁川国际机场的清晨 · 相机原片",
-              "code": ""
+              "img": "assets/craft/sticker-plane.webp",
+              "caption": "平安落地 ✈",
+              "anim": "float",
+              "sound": "fold"
             }
-          ]
+          ],
+          "widget": {
+            "type": "boardingPass",
+            "id": "bp-home",
+            "date": "12 FEB 2026",
+            "from": "ICN",
+            "fromSub": "SEOUL INCHEON",
+            "to": "PVG",
+            "toSub": "SHANGHAI PUDONG",
+            "meta": [
+              [
+                "STATUS",
+                "HOMEBOUND"
+              ],
+              [
+                "DURATION",
+                "7 DAYS · 4 CITIES"
+              ],
+              [
+                "MEMORY",
+                "UNFORGETTABLE"
+              ]
+            ],
+            "stampText": "ARRIVED · 平安落地",
+            "stubLines": [
+              "2026.02.12 MORNING",
+              "GRADUATION TRIP",
+              "END OF JOURNEY"
+            ],
+            "nextChapter": "dayx"
+          }
         }
+      ],
+      "aura": [
+        "#e8b486",
+        "#b3c3db",
+        "#e2c99f"
       ]
     },
     {
@@ -2489,7 +3170,8 @@ window.JAPAN_JOURNI_BOOK = {
             "flapText": "“为了不让任何伤感的情绪出现，我唐突地在最后放一点羊宫妃那。”——点击掀开硫酸纸。",
             "stampId": "dayx-finish",
             "stampLabel": "全十章\n阅读完结",
-            "uncropped": true
+            "uncropped": true,
+            "sideSpread": true
           }
         },
         {
@@ -2515,6 +3197,11 @@ window.JAPAN_JOURNI_BOOK = {
             "type": "colophonAtlas"
           }
         }
+      ],
+      "aura": [
+        "#6987ba",
+        "#d8a86c",
+        "#d47c6a"
       ]
     }
   ]

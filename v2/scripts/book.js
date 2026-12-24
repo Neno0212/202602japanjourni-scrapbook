@@ -280,7 +280,7 @@
     return `
       <figure class="photo-plate reveal ${extraClass}">
         <div class="photo-mount">
-          <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
+          <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="eager" decoding="async" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
         </div>
         <figcaption><span>${figLabel} — ${escAttr(p.caption || p.alt)}</span><code>${escAttr(p.code || 'ARCHIVE')}</code></figcaption>
       </figure>`;
@@ -289,24 +289,108 @@
   function renderContactFilmstrip(photos, counter) {
     const startNo = counter.n + 1;
     const endNo = counter.n + photos.length;
-    const cards = photos.map((p) => {
+    const cards = photos.map((p, idx) => {
       counter.n += 1;
       const frame = `${String(counter.n).padStart(2, '0')}A`;
       return `
-        <div class="film-contact-card">
-          <div class="film-frame-code"><span>▸ ${frame}</span><span>35MM CONTACT</span></div>
-          ${renderPhotoPlate(p, counter.n)}
-        </div>`;
+        <figure class="film-contact-card" style="--frame-index:${idx};">
+          <div class="film-frame-code"><span>▸ ${frame}</span><span>KODAK 400</span></div>
+          <div class="film-neg-frame">
+            <img src="${escAttr(p.src)}" alt="${escAttr(p.alt)}" loading="lazy" data-zoom data-caption="${escAttr(p.caption || p.alt)}">
+            <i class="film-neg-tint" aria-hidden="true"></i>
+          </div>
+          <figcaption class="film-neg-meta">
+            <b>${String(counter.n).padStart(2, '0')}</b>
+            <span>${escAttr(p.caption || p.alt)}</span>
+          </figcaption>
+        </figure>`;
     }).join('');
     return `
-      <div class="film-contact-wrap reveal">
+      <div class="film-contact-wrap reveal" data-film-roll>
         <div class="film-contact-head">
-          <span><b>35MM ROLL</b> · PLATE ${String(startNo).padStart(2, '0')}–${String(endNo).padStart(2, '0')}（${photos.length} 帧）</span>
-          <span>左右滑动 →</span>
+          <span><b>35MM NEGATIVE ROLL</b> · PLATE ${String(startNo).padStart(2, '0')}–${String(endNo).padStart(2, '0')}（${photos.length} 帧）</span>
+          <div class="film-head-actions">
+            <button type="button" class="film-develop-btn" data-film-develop aria-pressed="false">显影全卷 ☀</button>
+            <span class="film-scroll-hint">悬停单帧显影 · 左右滑 →</span>
+          </div>
         </div>
-        <div class="film-sprockets" aria-hidden="true"></div>
-        <div class="film-contact-strip">${cards}</div>
+        <div class="film-carrier">
+          <div class="film-sprockets" aria-hidden="true"></div>
+          <div class="film-contact-strip">${cards}</div>
+          <div class="film-sprockets" aria-hidden="true"></div>
+        </div>
       </div>`;
+  }
+
+  function renderPlaceCard(card) {
+    if (!card) return '';
+    return `
+      <aside class="place-guide-card">
+        <div class="place-guide-top">
+          <span class="place-guide-tag">${escAttr(card.tag)}</span>
+          <span class="place-rating-badge"><b>${escAttr(card.rating)}</b><small>${escAttr(card.ratingLabel)}</small></span>
+        </div>
+        <h4 class="place-guide-name">${escAttr(card.name)}</h4>
+        <p class="place-guide-jp">${escAttr(card.jp)}</p>
+        <dl class="place-guide-dl">
+          ${(card.rows || []).map(([k, v]) => `<div><dt>${escAttr(k)}</dt><dd>${escAttr(v)}</dd></div>`).join('')}
+        </dl>
+        ${card.tip ? `<p class="place-guide-tip">${escAttr(card.tip)}</p>` : ''}
+      </aside>`;
+  }
+
+  function renderStickers(stickers) {
+    if (!stickers || !stickers.length) return '';
+    return `
+      <div class="techo-craft-sticker-tray">
+        ${stickers.map((st, idx) => `
+          <button type="button" class="craft-sticker-btn anim-${escAttr(st.anim || 'wobble')}" data-craft-sticker data-sound="${escAttr(st.sound || 'fold')}" style="--st-rot:${idx % 2 === 0 ? '-3deg' : '3.5deg'};" title="轻点互动小贴纸">
+            <img src="${escAttr(st.img)}" alt="${escAttr(st.caption)}" loading="lazy">
+            <span>${escAttr(st.caption)}</span>
+          </button>`).join('')}
+      </div>`;
+  }
+
+  function renderStampEmblem(id) {
+    const icons = {
+      'narita-t2': '<path d="M5 19 L19 5 M12 6 L19 5 L18 12 M7 17 L4 15 M9 19 L7 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.5" cy="8.5" r="2.2" stroke="currentColor" stroke-width="1.3"/>',
+      'tokyo-tower': '<path d="M12 2.5 V5 M10.2 5 H13.8 L16.2 21 M10.2 5 L7.8 21 M8.6 15.5 H15.4 M9.5 10.5 H14.5 M6 21 H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+      'shinjuku-gyoen': '<path d="M3.5 11 L12 5 L20.5 11 M6 11 V19 M18 11 V19 M4 19 H20 M9.5 14 V16.5 M14.5 14 V16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 2.5 L6 4.5 M12 1.8 L11 3.8 M17 2.5 L16 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+      'shinjuku-isetan': '<rect x="4" y="6" width="16" height="14" stroke="currentColor" stroke-width="1.6"/><path d="M9 20 V14.5 A3 3 0 0 1 15 14.5 V20 M7 9.5 H9.5 M14.5 9.5 H17 M12 3 V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+      'akiba-radio': '<rect x="5" y="4" width="14" height="16" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="M8 9 H16 M8 13 H16 M12 4 V1.8 M9 16.5 H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+      'shibuya-p5': '<path d="M3 7 H21 M3 17 H21 M7 3 V21 M17 3 V21 M9.5 10 H14.5 M9.5 14 H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>',
+      'goryokaku-conan': '<polygon points="12,2.5 14.7,8.8 21.5,9.3 16.3,13.7 17.9,20.4 12,16.8 6.1,20.4 7.7,13.7 2.5,9.3 9.3,8.8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+      'hakodate-mt': '<path d="M3 18 Q8.5 12 12 12 Q15.5 12 21 18 M3 14 Q9 10 12 12 Q15 10 21 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="6.5" r="1.4" fill="currentColor"/><circle cx="7" cy="7.5" r="1" fill="currentColor"/><circle cx="17" cy="7.5" r="1" fill="currentColor"/>',
+      'snow-miku': '<path d="M12 2.5 V21.5 M3.8 7.2 L20.2 16.8 M20.2 7.2 L3.8 16.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.4"/>',
+      'dayx-finish': '<path d="M3 18 L9.5 7.5 L12 10 L14.5 7.5 L21 18 Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 11.5 L12 13 L15.5 11.5" stroke="currentColor" stroke-width="1.3"/>'
+    };
+    const path = icons[id] || '<circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M12 8 V16 M8 12 H16" stroke="currentColor" stroke-width="1.5"/>';
+    return `<svg class="eki-stamp-svg" viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true">${path}</svg>`;
+  }
+
+  function renderEkiStampBtn(stampId, label, locked = false) {
+    const cleanLabel = escAttr(label).replace(/\n/g, '<br>');
+    if (locked) {
+      return `
+        <button type="button" class="eki-stamp-btn is-locked" disabled>
+          <span class="eki-stamp-ring">
+            <svg class="eki-stamp-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <rect x="6" y="11" width="12" height="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8.5 11 V8 A3.5 3.5 0 0 1 15.5 8 V11" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <b>${cleanLabel}</b>
+            <small>NEXT TRIP</small>
+          </span>
+        </button>`;
+    }
+    return `
+      <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(stampId)}" aria-pressed="false">
+        <span class="eki-stamp-ring">
+          ${renderStampEmblem(stampId)}
+          <b>${cleanLabel}</b>
+          <small>点击盖章</small>
+        </span>
+      </button>`;
   }
 
   function renderPhotoGroup(photos, counter = { n: 0, pairFlip: false }) {
@@ -317,9 +401,7 @@
       return `<div class="photo-hero-spread">${renderPhotoPlate(photos[0], nextFig())}</div>`;
     }
     if (photos.length === 2) {
-      const flip = counter.pairFlip ? 'is-flip' : '';
-      counter.pairFlip = !counter.pairFlip;
-      return `<div class="photo-asymmetric ${flip}">${renderPhotoPlate(photos[0], nextFig())}${renderPhotoPlate(photos[1], nextFig())}</div>`;
+      return `<div class="photo-asymmetric" data-photo-pair>${renderPhotoPlate(photos[0], nextFig())}${renderPhotoPlate(photos[1], nextFig())}</div>`;
     }
     if (photos.length === 3) {
       return `
@@ -332,19 +414,14 @@
         </div>`;
     }
     if (photos.length === 4) {
-      const flip1 = counter.pairFlip ? 'is-flip' : '';
-      const flip2 = counter.pairFlip ? '' : 'is-flip';
-      counter.pairFlip = !counter.pairFlip;
       return `
-        <div class="photo-asymmetric ${flip1}">${renderPhotoPlate(photos[0], nextFig())}${renderPhotoPlate(photos[1], nextFig())}</div>
-        <div class="photo-asymmetric ${flip2}">${renderPhotoPlate(photos[2], nextFig())}${renderPhotoPlate(photos[3], nextFig())}</div>`;
+        <div class="photo-asymmetric" data-photo-pair>${renderPhotoPlate(photos[0], nextFig())}${renderPhotoPlate(photos[1], nextFig())}</div>
+        <div class="photo-asymmetric" data-photo-pair>${renderPhotoPlate(photos[2], nextFig())}${renderPhotoPlate(photos[3], nextFig())}</div>`;
     }
 
-    // 5+ photos: curate into alternating editorial spreads and swipeable 35mm contact filmstrips
+    // 5+ photos: curate into balanced spreads and authentic 35mm negative filmstrips
     let html = '';
-    const flip = counter.pairFlip ? 'is-flip' : '';
-    counter.pairFlip = !counter.pairFlip;
-    html += `<div class="photo-asymmetric ${flip}">${photos.slice(0, 2).map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>`;
+    html += `<div class="photo-asymmetric" data-photo-pair>${photos.slice(0, 2).map((p) => renderPhotoPlate(p, nextFig())).join('')}</div>`;
     const rest = photos.slice(2);
     if (rest.length <= 6) {
       html += renderContactFilmstrip(rest, counter);
@@ -379,6 +456,28 @@
       </div>`;
   }
 
+  function renderVellumCore(w) {
+    return `
+      <div class="vellum-wrap ${w.sideSpread ? 'is-side-spread' : ''}">
+        <div class="vellum-stage reveal ${w.uncropped ? 'is-uncropped' : ''}" data-vellum-stage="${escAttr(w.id)}">
+          <span class="vellum-tape vellum-tape-l" aria-hidden="true"></span>
+          <span class="vellum-tape vellum-tape-r" aria-hidden="true"></span>
+          <div class="vellum-base">
+            <img src="${escAttr(w.img)}" alt="${escAttr(w.alt)}" loading="lazy" data-zoom data-caption="${escAttr(w.alt)}">
+          </div>
+          <div class="vellum-flap" data-vellum-toggle role="button" tabindex="0" aria-label="掀起半透明硫酸纸护页">
+            <div class="vellum-flap-top"><span>VELLUM OVERLAY · 半透明硫酸纸</span><span>${escAttr(w.coord)}</span></div>
+            <div class="vellum-flap-center"><h4>${escAttr(w.flapTitle)}</h4><p>${escAttr(w.flapText)}</p></div>
+            <span class="vellum-flap-corner">沿顶部纸胶带折痕掀起 ↗</span>
+          </div>
+        </div>
+        <div class="vellum-controls">
+          <span>硫酸纸护页 · 隐约透出底层原片</span>
+          <button type="button" class="vellum-toggle-btn" data-vellum-btn="${escAttr(w.id)}">掀开硫酸纸 ↗</button>
+        </div>
+      </div>`;
+  }
+
   function renderWidget(w) {
     if (!w) return '';
     switch (w.type) {
@@ -403,39 +502,24 @@
                   <div class="pass-top" style="padding-bottom:8px;"><span>STUB / 副券</span><span>01A</span></div>
                   <p style="margin:12px 0 8px;font-family:var(--mono);font-size:10px;color:#6d665c;line-height:1.6;">${w.stubLines.map(escAttr).join('<br>')}</p>
                 </div>
-                <div><div class="pass-barcode" aria-hidden="true"></div><div class="pass-tear-cta">沿虚线撕票登机 ✂</div></div>
+                <div><div class="pass-barcode" aria-hidden="true"></div><div class="pass-tear-cta">沿虚线撕票检票 ✂</div></div>
               </div>
             </article>
           </div>`;
 
       case 'vellumStamp':
         return `
-          <div class="vellum-stage reveal ${w.uncropped ? 'is-uncropped' : ''}" data-vellum-stage="${escAttr(w.id)}">
-            <div class="vellum-base">
-              <img src="${escAttr(w.img)}" alt="${escAttr(w.alt)}" loading="lazy" data-zoom data-caption="${escAttr(w.alt)}">
-            </div>
-            <div class="vellum-flap" data-vellum-toggle role="button" tabindex="0" aria-label="掀起半透明硫酸纸护页">
-              <div class="vellum-flap-top"><span>VELLUM OVERLAY · 硫酸纸护页</span><span>${escAttr(w.coord)}</span></div>
-              <div class="vellum-flap-center"><h4>${escAttr(w.flapTitle)}</h4><p>${escAttr(w.flapText)}</p></div>
-              <span class="vellum-flap-corner">点击沿顶部掀起硫酸纸 ↗</span>
-            </div>
-          </div>
-          <div class="vellum-controls">
-            <span>硫酸纸护页机关 · 沿顶部折痕轻轻掀起</span>
-            <button type="button" class="vellum-toggle-btn" data-vellum-btn="${escAttr(w.id)}">掀开硫酸纸 ↗</button>
-          </div>
+          ${w.sideSpread ? '' : renderVellumCore(w)}
           <div class="stamp-station reveal">
             <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 圣地巡礼 · ANITABI</p>
+              <p>PILGRIMAGE EKI-STAMP / 圣地巡礼駅スタンプ · ANITABI</p>
               <h4>${escAttr(w.flapTitle)}</h4>
-              <small>点击右侧虚线圆印「咚」一下盖下朱红印章，同步收入全书集章册。</small>
+              <small>点击右侧实体朱印「咚」一下落印，同步收入全书巡礼集章册。</small>
               ${w.anitabi ? `<div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ 打开 Anitabi 精准坐标</a></div>` : ''}
             </div>
             <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
-                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
-              </button>
-              ${w.lockedLabel ? `<button type="button" class="eki-stamp-btn is-locked" disabled><span>${escAttr(w.lockedLabel).replace(/\n/g, '<br>')}<small>NEXT TRIP</small></span></button>` : ''}
+              ${renderEkiStampBtn(w.stampId, w.stampLabel, false)}
+              ${w.lockedLabel ? renderEkiStampBtn('', w.lockedLabel, true) : ''}
             </div>
           </div>`;
 
@@ -443,15 +527,13 @@
         return `
           <div class="stamp-station reveal">
             <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 圣地巡礼 · ANITABI</p>
+              <p>PILGRIMAGE EKI-STAMP / 圣地巡礼駅スタンプ · ANITABI</p>
               <h4>${escAttr(w.title)}</h4>
               <small>${escAttr(w.desc)}</small>
               <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 圣地坐标</a></div>
             </div>
             <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
-                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
-              </button>
+              ${renderEkiStampBtn(w.stampId, w.stampLabel, false)}
             </div>
           </div>`;
 
@@ -524,25 +606,15 @@
 
       case 'towerStamp':
         return `
-          <div class="elevation-card reveal" style="margin-top:26px;">
-            <p class="sidenote-label">HEIGHT COMPARISON / 为什么不上 250m Top Deck？</p>
-            <p style="margin:0;font-size:13px;color:var(--page-muted);">在东京塔里看不到东京塔，况且“我也不肘击琴酒”。</p>
-            <div class="elevation-bars">
-              <div class="elev-col"><span>150m</span><div class="elev-bar is-visited" style="height:60%;"></div><small>Main Deck · 已登</small></div>
-              <div class="elev-col"><span>250m</span><div class="elev-bar is-skipped" style="height:100%;"></div><small>Top Deck · 跳过</small></div>
-              <div class="elev-col"><span>250m</span><div class="elev-bar is-visited" style="height:100%;"></div><small>六本木 TCV · 含塔</small></div>
-            </div>
-          </div>
           <div class="stamp-station reveal">
             <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 东京塔</p>
+              <p>PILGRIMAGE EKI-STAMP / 东京塔</p>
               <h4>《漆黑的追踪者》&amp;《幽灵线：东京》</h4>
+              <small>在 150m Main Deck 盖下第一夜的赤红铁塔朱印。</small>
               <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 东京塔坐标</a></div>
             </div>
             <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
-                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
-              </button>
+              ${renderEkiStampBtn(w.stampId, w.stampLabel, false)}
             </div>
           </div>`;
 
@@ -593,14 +665,12 @@
           </div>
           <div class="stamp-station reveal">
             <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 秋葉原</p>
+              <p>PILGRIMAGE EKI-STAMP / 秋葉原</p>
               <h4>ラジオ会館 · 《命运石之门》</h4>
               <small>时空机器砸落楼顶、改变世界的地方。</small>
             </div>
             <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
-                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
-              </button>
+              ${renderEkiStampBtn(w.stampId, w.stampLabel, false)}
             </div>
           </div>`;
 
@@ -623,14 +693,12 @@
           </div>
           <div class="stamp-station reveal">
             <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 函馆五棱郭</p>
+              <p>PILGRIMAGE EKI-STAMP / 函馆五棱郭</p>
               <h4>《名侦探柯南：百万美元的五棱星》</h4>
               <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 五棱郭坐标</a></div>
             </div>
             <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
-                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
-              </button>
+              ${renderEkiStampBtn(w.stampId, w.stampLabel, false)}
             </div>
           </div>`;
 
@@ -679,14 +747,12 @@
           </div>
           <div class="stamp-station reveal">
             <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 函馆山</p>
+              <p>PILGRIMAGE EKI-STAMP / 函馆山</p>
               <h4>世界三大夜景 · 一期一会</h4>
               <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 函馆山坐标</a></div>
             </div>
             <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
-                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
-              </button>
+              ${renderEkiStampBtn(w.stampId, w.stampLabel, false)}
             </div>
           </div>`;
 
@@ -702,14 +768,12 @@
           </div>
           <div class="stamp-station reveal">
             <div class="stamp-station-info">
-              <p>PILGRIMAGE STAMP / 新千歳空港 4F</p>
+              <p>PILGRIMAGE EKI-STAMP / 新千歳空港 4F</p>
               <h4>雪ミク スカイタウン</h4>
               <div class="stamp-links"><a href="${escAttr(w.anitabi)}" target="_blank" rel="noopener noreferrer">↗ Anitabi 新千岁坐标</a></div>
             </div>
             <div class="eki-stamp-pad">
-              <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(w.stampId)}" aria-pressed="false">
-                <span>${escAttr(w.stampLabel).replace(/\n/g, '<br>')}<small>点击盖章</small></span>
-              </button>
+              ${renderEkiStampBtn(w.stampId, w.stampLabel, false)}
             </div>
           </div>`;
 
@@ -724,17 +788,15 @@
           <div class="stamp-atlas-grid reveal">
             ${STAMP_CATALOG.map((s) => `
               <div class="stamp-atlas-card">
-                <button type="button" class="eki-stamp-btn" data-stamp-id="${escAttr(s.id)}" aria-pressed="false">
-                  <span>${escAttr(s.label)}<small>点击盖章</small></span>
-                </button>
+                ${renderEkiStampBtn(s.id, s.label, false)}
                 <p><strong>${escAttr(s.work)}</strong><br><a href="${escAttr(s.anitabi)}" target="_blank" rel="noopener noreferrer">Anitabi ↗</a></p>
               </div>`).join('')}
             <div class="stamp-atlas-card">
-              <button type="button" class="eki-stamp-btn is-locked" disabled><span>成田 T1<br>下次补完<small>NEXT TRIP</small></span></button>
+              ${renderEkiStampBtn('', '成田 T1\n下次补完', true)}
               <p><strong>白色相簿2 展望台</strong><br>入境延误留下的约定</p>
             </div>
             <div class="stamp-atlas-card">
-              <button type="button" class="eki-stamp-btn is-locked" disabled><span>池袋<br>下次补完<small>NEXT TRIP</small></span></button>
+              ${renderEkiStampBtn('', '池袋\n下次补完', true)}
               <p><strong>MyGO!!!!! 圣地</strong><br>下一次东京必去</p>
             </div>
           </div>`;
@@ -811,7 +873,15 @@
     if (!ch || !stageEl) return;
     window.__v2Book.chapterId = ch.id;
 
-    // Highlight chapter tab & glide Liquid Glass droplet smoothly
+    // Update top-of-page chapter cover chromatic aura smoothly
+    if (Array.isArray(ch.aura) && ch.aura.length >= 3) {
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--aura-1', ch.aura[0]);
+      rootStyle.setProperty('--aura-2', ch.aura[1]);
+      rootStyle.setProperty('--aura-3', ch.aura[2]);
+    }
+
+    // Highlight chapter tab & glide underline smoothly
     $$('[data-ch-btn]').forEach((b) => b.classList.toggle('is-active', b.dataset.chBtn === ch.id));
     $('.chapter-tab.is-active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     requestAnimationFrame(syncChapterGlider);
@@ -907,7 +977,8 @@
 
     const plateCounter = { n: 0, pairFlip: false };
     const sectionsHtml = ch.sections.map((s) => {
-      const hasSidebar = Boolean(s.sidenote || s.ticket || s.scribble);
+      const isSideVellum = Boolean(s.widget?.type === 'vellumStamp' && s.widget.sideSpread);
+      const hasSidebar = Boolean(s.sidenote || s.ticket || s.scribble || s.placeCard || (s.stickers && s.stickers.length));
       const videosHtml = (s.videos || []).map((vUrl) => `
         <figure class="video-plate reveal">
           <div class="video-plate-frame">
@@ -915,6 +986,31 @@
           </div>
           <figcaption><span>旅途实拍影像 · BILIBILI ARCHIVE</span><span>16:9</span></figcaption>
         </figure>`).join('');
+
+      let bodyHtml = '';
+      if (isSideVellum) {
+        bodyHtml = `
+          <div class="editorial-grid is-vellum-spread">
+            <div class="grid-prose prose reveal">${renderBlocks(s.blocks)}</div>
+            <div class="grid-side-vellum reveal">
+              ${renderVellumCore(s.widget)}
+            </div>
+          </div>`;
+      } else if (hasSidebar) {
+        bodyHtml = `
+          <div class="editorial-grid">
+            <div class="grid-prose prose reveal">${renderBlocks(s.blocks)}</div>
+            <aside class="grid-side reveal">
+              ${s.ticket ? renderTicket(s.ticket) : ''}
+              ${s.placeCard ? renderPlaceCard(s.placeCard) : ''}
+              ${s.sidenote ? `<div class="sidenote"><p class="sidenote-label">${escAttr(s.sidenote.label)}</p><h4>${escAttr(s.sidenote.title)}</h4><p>${escAttr(s.sidenote.text)}</p></div>` : ''}
+              ${s.stickers ? renderStickers(s.stickers) : ''}
+              ${s.scribble ? `<div class="margin-scribble">${escAttr(s.scribble)}</div>` : ''}
+            </aside>
+          </div>`;
+      } else {
+        bodyHtml = `<div class="prose reveal" style="max-width:740px;">${renderBlocks(s.blocks)}</div>`;
+      }
 
       return `
         <section class="spread" id="${escAttr(s.id)}" data-scene="${escAttr(s.id)}" data-mood="${escAttr(s.mood || ch.mood)}" data-weather="${escAttr(s.weather || ch.weather)}">
@@ -924,16 +1020,7 @@
             <p class="chapter-sub">${escAttr(s.sub)}</p>
           </header>
 
-          ${hasSidebar ? `
-            <div class="editorial-grid">
-              <div class="grid-prose prose reveal">${renderBlocks(s.blocks)}</div>
-              <aside class="grid-side reveal">
-                ${s.ticket ? renderTicket(s.ticket) : ''}
-                ${s.sidenote ? `<div class="sidenote" style="margin-top:${s.ticket ? '20px' : '0'};"><p class="sidenote-label">${escAttr(s.sidenote.label)}</p><h4>${escAttr(s.sidenote.title)}</h4><p>${escAttr(s.sidenote.text)}</p></div>` : ''}
-                ${s.scribble ? `<div class="margin-scribble">${escAttr(s.scribble)}</div>` : ''}
-              </aside>
-            </div>` : `
-            <div class="prose reveal" style="max-width:680px;">${renderBlocks(s.blocks)}</div>`}
+          ${bodyHtml}
 
           ${s.quote ? `
             <div class="dawn-quote-stage reveal" id="dawnQuoteStage">
@@ -982,7 +1069,7 @@
       b.addEventListener('click', () => loadChapter(b.dataset.flipCh, true));
     });
 
-    // Re-bind Lightbox images, thumbnail rail & 3D specular sheen
+    // Re-bind Lightbox images & thumbnail rail
     zoomableImgs = $$('[data-zoom]', stageEl);
     buildLightboxThumbs();
     zoomableImgs.forEach((img, idx) => {
@@ -991,6 +1078,53 @@
       img.addEventListener('click', () => openLightbox(idx));
       img.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(idx); }
+      });
+    });
+
+    // Aspect-aware photo pair balancing so mixed landscape + portrait pairs align optically
+    $$('[data-photo-pair]', stageEl).forEach((pair) => {
+      const imgs = $$('img', pair);
+      if (imgs.length !== 2) return;
+      const updateTracks = () => {
+        const r0 = imgs[0].naturalWidth && imgs[0].naturalHeight ? imgs[0].naturalWidth / imgs[0].naturalHeight : 0;
+        const r1 = imgs[1].naturalWidth && imgs[1].naturalHeight ? imgs[1].naturalWidth / imgs[1].naturalHeight : 0;
+        if (!r0 || !r1) return;
+        const p0 = r0 < 0.92;
+        const p1 = r1 < 0.92;
+        pair.classList.remove('pair-lp', 'pair-pl', 'pair-pp');
+        if (!p0 && p1) pair.classList.add('pair-lp');
+        else if (p0 && !p1) pair.classList.add('pair-pl');
+        else if (p0 && p1) pair.classList.add('pair-pp');
+      };
+      imgs.forEach((im) => {
+        if (im.complete && im.naturalWidth) updateTracks();
+        else im.addEventListener('load', updateTracks, { once: true });
+      });
+    });
+
+    // 35mm Negative Filmstrip: Develop All <-> Negative toggle
+    $$('[data-film-roll]', stageEl).forEach((roll) => {
+      const btn = $('[data-film-develop]', roll);
+      btn?.addEventListener('click', () => {
+        const developed = roll.classList.toggle('is-developed');
+        btn.setAttribute('aria-pressed', String(developed));
+        btn.textContent = developed ? '恢复负片 🎞' : '显影全卷 ☀';
+        audio?.playFoldClick();
+      });
+    });
+
+    // Interactive Die-Cut Paper Stickers
+    $$('[data-craft-sticker]', stageEl).forEach((stBtn) => {
+      stBtn.addEventListener('click', () => {
+        stBtn.classList.remove('is-popped');
+        void stBtn.offsetWidth;
+        stBtn.classList.add('is-popped');
+        const snd = stBtn.dataset.sound;
+        if (snd === 'alarm') audio?.playAlarmChime();
+        else if (snd === 'beep') audio?.playFocusBeep();
+        else if (snd === 'stamp') audio?.playStampThud();
+        else audio?.playFoldClick();
+        setTimeout(() => stBtn.classList.remove('is-popped'), 700);
       });
     });
 
@@ -1006,9 +1140,10 @@
         card.classList.add('is-torn');
         audio?.playPaperRip();
         markDiscovered(card.dataset.boardingCard);
-        if (hint) hint.textContent = nextCh ? '已检票撕票 · 再点一次登机进入下一章 ↓' : '已检票撕票 · 保持松弛候机中';
+        const nextObj = CHAPTERS.find((c) => c.id === nextCh);
+        if (hint) hint.textContent = nextCh ? `已检票撕票 · 再点一次前往 ${nextObj ? nextObj.shortTitle : '下一章'} ↓` : '已检票撕票 · 保持松弛候机中';
         const cta = card.querySelector('.pass-tear-cta');
-        if (cta && nextCh) cta.textContent = '已登机 · 进入 DAY 01 →';
+        if (cta && nextCh) cta.textContent = `已检票 · 前往 ${nextObj ? nextObj.tabNum : '下一章'} →`;
         setTimeout(() => audio?.playStampThud(), 220);
       };
       $$('[data-tear-trigger]', card).forEach((el) => el.addEventListener('click', tear));
@@ -1028,13 +1163,17 @@
       btn?.addEventListener('click', toggle);
     });
 
-    // 3. Stamps (in current chapter & Day X Atlas)
+    // 3. Stamps (in current chapter & Day X Atlas) with physical stamp-down & ink-bloom pulse
     $$('[data-stamp-id]', stageEl).forEach((btn) => {
       if (btn.classList.contains('is-locked')) return;
       btn.addEventListener('click', () => {
         const id = btn.dataset.stampId;
         collected[id] = !collected[id];
         if (collected[id]) {
+          btn.classList.remove('is-just-stamped');
+          void btn.offsetWidth;
+          btn.classList.add('is-just-stamped');
+          setTimeout(() => btn.classList.remove('is-just-stamped'), 760);
           audio?.playStampThud();
           markDiscovered(`stamp-${id}`);
         }
